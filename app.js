@@ -171,18 +171,37 @@ function colorName(hex, lang = ui.lang) {
 }
 
 function priceOf(d, lang = ui.lang) {
-  const P = CONFIG.prices;
+  const P = CONFIG.prices, S = CONFIG.priceSheet;
   const L = (k, v) => t("price." + k, v, lang);
-  const lines = [[L("keychain", { shape: shapeName(d.shape, lang) }), P.base]];
-  if (P.style[d.style]) lines.push([L("style", { style: lab("style", d.style, lang) }), P.style[d.style]]);
-  for (const a of activeAddins(d)) if (a.price) lines.push([tr(a, "name", lang), a.price]);
-  if (P.edge[d.edge]) lines.push([L("edge", { edge: lab("edge", d.edge, lang) }), P.edge[d.edge]]);
-  if (P.hardware[d.hardware]) lines.push([lab("hardware", d.hardware, lang), P.hardware[d.hardware]]);
-  if (P.tassel[d.tassel.type]) lines.push([L("tassel", { t: lab("tassel", d.tassel.type, lang) }), P.tassel[d.tassel.type]]);
-  if (d.tassel.type !== "none" && d.tassel.ombre) lines.push([L("ombre"), P.ombre]);
-  if (d.paint.length && P.paint) lines.push([L("paint"), P.paint]);
-  if (P.extra[d.extra]) lines.push([lab("extra", d.extra, lang), P.extra[d.extra]]);
-  if (d.second) lines.push([L("matching", { l: d.second }), P.secondKeychain]);
+  if (!S) {   // no price sheet loaded: the old example prices
+    const lines = [[L("keychain", { shape: shapeName(d.shape, lang) }), P.base]];
+    if (P.style[d.style]) lines.push([L("style", { style: lab("style", d.style, lang) }), P.style[d.style]]);
+    for (const a of activeAddins(d)) if (a.price) lines.push([tr(a, "name", lang), a.price]);
+    if (P.edge[d.edge]) lines.push([L("edge", { edge: lab("edge", d.edge, lang) }), P.edge[d.edge]]);
+    if (P.hardware[d.hardware]) lines.push([lab("hardware", d.hardware, lang), P.hardware[d.hardware]]);
+    if (P.tassel[d.tassel.type]) lines.push([L("tassel", { t: lab("tassel", d.tassel.type, lang) }), P.tassel[d.tassel.type]]);
+    if (d.tassel.type !== "none" && d.tassel.ombre) lines.push([L("ombre"), P.ombre]);
+    if (d.paint.length && P.paint) lines.push([L("paint"), P.paint]);
+    if (P.extra[d.extra]) lines.push([lab("extra", d.extra, lang), P.extra[d.extra]]);
+    if (d.second) lines.push([L("matching", { l: d.second }), P.secondKeychain]);
+    return { lines, total: lines.reduce((s, l) => s + l[1], 0) };
+  }
+  // prices from Anna's sheet (prices.js)
+  const base = S.shape[d.shape] != null ? S.shape[d.shape] : (/^[A-Z]$/.test(d.shape) && S.shape.LETTER != null ? S.shape.LETTER : P.base);
+  const lines = [[L("keychain", { shape: shapeName(d.shape, lang) }), base]];
+  const add = (name, v) => { if (v) lines.push([name, v]); };
+  add(L("style", { style: lab("style", d.style, lang) }), S.style[d.style]);
+  const cm = d.cm && S.perCm2[d.shape]; if (cm) add((lang === "th" ? "ขนาด " : lang === "ru" ? "Размер " : "Size ") + d.cm.w + " × " + d.cm.h + " cm", Math.round(d.cm.w * d.cm.h * S.perCm2[d.shape]));
+  const gl = new Set((d.crush || []).map((c) => c[0])); if (d.style === "gradient" && d.gradient && d.gradient.glitter !== "none") gl.add("g-" + d.gradient.glitter);
+  for (const g of gl) { const v = S.glitter[g]; const n = (CONFIG.glitters.find((x) => x.id === g) || {}).name || g.replace("g-", "Glitter: "); add((lang === "en" ? "Glitter · " : "") + n, v); }
+  for (const a of activeAddins(d)) add(tr(a, "name", lang), S.addin[a.id] != null ? S.addin[a.id] : a.price || 0);
+  add(L("edge", { edge: lab("edge", d.edge, lang) }), S.edge[d.edge]);
+  add(lab("hardware", d.hardware, lang), S.hardware[d.hardware]);
+  add(L("tassel", { t: lab("tassel", d.tassel.type, lang) }), S.tassel[d.tassel.type]);
+  if (d.tassel.type !== "none" && d.tassel.ombre) add(L("ombre"), S.ombre);
+  if (d.paint.length) add(L("paint"), S.paint);
+  add(lab("extra", d.extra, lang), S.extra[d.extra]);
+  if (d.second) add(L("matching", { l: d.second }), S.secondKeychain);
   return { lines, total: lines.reduce((s, l) => s + l[1], 0) };
 }
 

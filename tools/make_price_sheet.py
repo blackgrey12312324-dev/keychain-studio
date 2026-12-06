@@ -1,0 +1,86 @@
+"""Creates Resincraftcode-PRICES.xlsx from the app's real item list (run once, or again when new items are added).
+Anna fills the yellow cells. tools/sheet_to_prices.py turns the filled sheet into prices.js for the app."""
+import json, sys
+from openpyxl import Workbook
+from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+from openpyxl.worksheet.datavalidation import DataValidation
+D = json.load(open(sys.argv[1])); OUT = sys.argv[2]
+P = D["prices"]
+Y = PatternFill("solid", fgColor="FFF3B0"); H = PatternFill("solid", fgColor="0E3F57"); G = PatternFill("solid", fgColor="EEF3F4")
+thin = Side(style="thin", color="C8D3D6"); B = Border(left=thin, right=thin, top=thin, bottom=thin)
+wb = Workbook()
+
+def sheet(name, headers, rows, widths, note=None):
+    ws = wb.create_sheet(name)
+    r0 = 1
+    if note:
+        ws.cell(1, 1, note).font = Font(italic=True, color="5C7480"); ws.merge_cells(start_row=1, start_column=1, end_row=1, end_column=len(headers)); ws.row_dimensions[1].height = 34
+        ws.cell(1, 1).alignment = Alignment(wrap_text=True, vertical="top"); r0 = 2
+    for c, h in enumerate(headers, 1):
+        x = ws.cell(r0, c, h); x.font = Font(bold=True, color="FFFFFF"); x.fill = H; x.alignment = Alignment(horizontal="center"); x.border = B
+    for i, row in enumerate(rows, r0 + 1):
+        for c, v in enumerate(row, 1):
+            x = ws.cell(i, c, v); x.border = B
+            if c == len(headers): x.fill = Y; x.number_format = '#,##0" ฿"'; x.alignment = Alignment(horizontal="right")
+            elif c > 1 and headers[c - 1] in ("ID", "Section", "Size"): x.fill = G; x.font = Font(color="7A8A90")
+    for c, w in enumerate(widths, 1): ws.column_dimensions[chr(64 + c)].width = w
+    ws.freeze_panes = ws.cell(r0 + 1, 1)
+    return ws
+
+# ---- Start here
+ws = wb.active; ws.title = "START HERE"
+lines = [
+ ("How this price sheet works", True),
+ ("1. Fill ONLY the yellow cells (prices in Thai baht). Leave a cell empty = 0 baht (free / included).", False),
+ ("2. Total price of an order = Base price of the item + Style + Glitter + Charms/flowers + Edge + Chain + Tassel + Extras + Size.", False),
+ ("3. Example: Letter keychain 150 + Swirled ink 20 + Gold glitter 10 + Frog charm 20 + Tassel 10 = 210 ฿", False),
+ ("4. When you are finished, send me the file (or tell me the Google Sheet link). I read it and put every price into the app.", False),
+ ("5. Show prices on the website: change the cell below to YES when you want customers to see prices (NO keeps them hidden).", False),
+ ("", False),
+ ("Show prices in the app?", True),
+ ("NO", False),
+ ("", False),
+ ("Sheets:  Base items · Styles · Glitter · Charms and flowers · Chain · Tassel · Edge · Extras · Sizes (boards and canvases)", False),
+]
+for i, (t, b) in enumerate(lines, 1):
+    c = ws.cell(i, 1, t); c.font = Font(bold=b, size=14 if i == 1 else 11, color="0E3F57" if b else "000000"); c.alignment = Alignment(wrap_text=True, vertical="top")
+ws["A9"].fill = Y; ws["A9"].font = Font(bold=True, size=12); ws["A9"].border = B
+dv = DataValidation(type="list", formula1='"YES,NO"', allow_blank=False); ws.add_data_validation(dv); dv.add("A9")
+ws.column_dimensions["A"].width = 110
+
+# ---- Base items
+def section(s):
+    i = s["id"]
+    if len(i) == 1: return "Keychains · letters"
+    if i.startswith("game") or i == "domino-set": return "Games"
+    if s.get("wood") or i.startswith("board"): return "Wooden boards"
+    if i.startswith("canvas"): return "Canvases"
+    if i in ("pen", "bookmark", "feather", "comb", "comb-moon", "hairpin", "blade") or i.startswith("bm-"): return "Accessories"
+    if i in ("bowl", "bowl-big", "tray-round", "coaster", "soap", "wood-coaster", "coaster-set"): return "Dining and kitchen"
+    return "Keychains · shapes"
+rows = [(s.get("name", s["id"]), s["id"], section(s), s.get("size") or "", P.get("shape", {}).get(s["id"], P["base"] if section(s).startswith("Keychains") else "")) for s in D["shapes"]]
+rows.append(("Letter keychain (any letter A–Z)", "LETTER", "Keychains · letters", "", P["base"]))
+rows.sort(key=lambda r: (r[2], r[0]))
+sheet("Base items", ["Item", "ID", "Section", "Size", "Base price"], rows, [34, 20, 24, 10, 16], "Base price of each item BEFORE glitter, charms and other extras. (Boards and canvases: see the Sizes sheet too.)")
+# ---- Styles
+sheet("Styles", ["Style", "ID", "Extra price"], [("Clear (no colour)", "clear", P["style"]["clear"]), ("Smooth blend (gradient)", "gradient", P["style"]["gradient"]), ("Swirled ink", "ink", P["style"]["ink"]), ("Sea style (ocean)", "ocean", P["style"]["ocean"])], [30, 14, 16], "Added to the base price.")
+# ---- Glitter
+gl = [(g["name"], g["id"], "") for g in D["glitters"]]
+gl += [("Gradient glitter: fine", "g-fine", ""), ("Gradient glitter: chunky", "g-chunky", ""), ("Gradient glitter: holographic", "g-holo", "")]
+gl.append(("Gold leaf flakes (foil)", "goldleaf", ""))
+sheet("Glitter", ["Glitter", "ID", "Price"], gl, [32, 14, 14], "Price when this glitter is used in a piece. Counted ONCE per colour, however much is used.")
+# ---- Charms and flowers
+groups = {"": "Other", "small": "Mini figures", "charms": "Charms", "flowers": "Pressed flowers", "paperflowers": "Paper flowers", "dried": "Dried flowers", "nature": "Nature", "trees": "Trees", "sea": "Sea shells and animals", "lights": "Lights"}
+ad = sorted(D["addins"], key=lambda a: (groups.get(a["group"], a["group"]), a["name"]))
+sheet("Charms and flowers", ["Item", "ID", "Section", "Price each"], [(a["name"], a["id"], groups.get(a["group"], a["group"]), a["price"] or "") for a in ad], [38, 20, 24, 14], "Price for ONE of this item inside a piece.")
+# ---- chain, tassel, edge, extras
+sheet("Chain", ["Hardware", "ID", "Price"], [(k, k, v or "") for k, v in P["hardware"].items()], [30, 14, 14], "Key ring and chain options. (ring = plain ring, ringchain = ring with chain, ...)")
+sheet("Tassel", ["Tassel", "ID", "Price"], [(k, k, v or "") for k, v in P["tassel"].items()] + [("Ombre tassel (extra)", "ombre", P["ombre"])], [30, 14, 14])
+sheet("Edge", ["Edge", "ID", "Price"], [(k, k, v or "") for k, v in P["edge"].items()], [30, 14, 14], "Coloured or metal edge around the piece.")
+ex = [(k, k, v or "") for k, v in P["extra"].items()] + [("Customer paints on it", "paint", P["paint"]), ("Matching second keychain", "secondKeychain", P["secondKeychain"]), ("Different back side", "back-different", P["back"]["different"])]
+sheet("Extras", ["Extra", "ID", "Price"], ex, [34, 18, 14])
+# ---- sizes
+sizes = [("Wooden board / tray", "board-rect", ""), ("Canvas", "canvas-rect", "")]
+ws = sheet("Sizes", ["Item", "ID", "Price per cm²"], sizes, [34, 18, 18], "Boards and canvases have a size in cm. The app adds: width × height × this price per cm². Example: 40 × 25 cm board at 0.5 ฿ per cm² = 500 ฿. Leave empty to use only the base price.")
+wb.save(OUT)
+print("saved", OUT)
