@@ -1542,23 +1542,23 @@ const GALLERY_DESIGNS = {
   "g-domino": { cat: "statues", shape: "domino-set", f(d) { gradLook(d, ["#1F6BC0", "#7F9CC0", "#C89B2E"], "diagonal"); } },
   "g-ruffle-bowl": { cat: "kitchen", shape: "bowl", f(d) { gradLook(d, ["#E6E0D8", "#F3EBDD", "#C89B2E"], "diagonal"); sprinkle(d, "goldleaf", 30, "rb"); } },
   "g-lychee-bowl": { cat: "kitchen", shape: "bowl", f(d) { gradLook(d, ["#D9959C", "#C97080", "#D9959C"], "center"); } },
-  "g-pinkboard": { cat: "cutting", shape: "board-rect", f(d) { d.cm = { w: 20, h: 20 }; gradLook(d, ["#D9742E", "#B04855", "#D9959C"], "down"); sprinkle(d, "gold", 60, "pb"); d.partial = 0.55; d.partialAngle = 14; } },
-  "g-coffee-art": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 20, h: 20 }; inkLook(d, ["#8A5F3C", "#E6E0D8", "#B8693F"], [[0, .45, .3, 26], [1, .55, .55, 22], [2, .42, .78, 16]]); } },
+  "g-pinkboard": { cat: "cutting", shape: "board-rect", f(d) { d.cm = { w: 30, h: 40 }; gradLook(d, ["#D9742E", "#B04855", "#D9959C"], "down"); sprinkle(d, "gold", 60, "pb"); d.partial = 0.55; d.partialAngle = 14; } },
+  "g-coffee-art": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 30, h: 40 }; inkLook(d, ["#8A5F3C", "#E6E0D8", "#B8693F"], [[0, .45, .3, 26], [1, .55, .55, 22], [2, .42, .78, 16]]); } },
   "g-beach-lounger": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 30, h: 40 }; d.style = "ocean"; d.ocean = Object.assign({}, d.ocean, { sand: "low", size: "medium", dir: "flat" }); d.addins = AI(["sea-shell-scallop"]); } },
-  "g-feather-canvas": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 40, h: 50 }; gradLook(d, ["#3A5F55", "#4C8A7C", "#C89B2E"], "diagonal"); sprinkle(d, "goldleaf", 40, "fc"); } },
-  "g-purple-plate": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 20, h: 20 }; gradLook(d, ["#6A4B94", "#C97080", "#C9A99A"], "diagonal"); sprinkle(d, "rosecopper", 60, "pp"); } },
-  "g-sea-wide": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 60, h: 60 }; d.style = "ocean"; d.ocean = Object.assign({}, d.ocean, { sand: "low", size: "big", dir: "flat" }); d.addins = AI(["sea-starfish"]); } },
+  "g-feather-canvas": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 50, h: 60 }; gradLook(d, ["#3A5F55", "#4C8A7C", "#C89B2E"], "diagonal"); sprinkle(d, "goldleaf", 40, "fc"); } },
+  "g-purple-plate": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 30, h: 40 }; gradLook(d, ["#6A4B94", "#C97080", "#C9A99A"], "diagonal"); sprinkle(d, "rosecopper", 60, "pp"); } },
+  "g-sea-wide": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 50, h: 60 }; d.style = "ocean"; d.ocean = Object.assign({}, d.ocean, { sand: "low", size: "big", dir: "flat" }); d.addins = AI(["sea-starfish"]); } },
   "g-sea-shells": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 30, h: 40 }; d.style = "ocean"; d.ocean = Object.assign({}, d.ocean, { sand: "middle", size: "medium", dir: "flat" }); d.addins = AI(["sea-starfish", "sea-shell-scallop"]); } },
-  "g-round": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 20, h: 20 }; d.style = "ocean"; d.ocean = Object.assign({}, d.ocean, { sand: "low", size: "calm", dir: "flat" }); } },
-  "g-paint3": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 40, h: 50 }; inkLook(d, ["#6A4B94", "#C89B2E", "#E6E0D8"], [[0, .45, .3, 26], [1, .55, .55, 22], [2, .42, .78, 16]]); } },
-  "g-paint4": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 40, h: 50 }; inkLook(d, ["#3A5F55", "#C89B2E", "#E6E0D8"], [[0, .45, .3, 26], [1, .55, .55, 22], [2, .42, .78, 16]]); } },
-  "g-canvas": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 40, h: 50 }; d.style = "ocean"; d.ocean = Object.assign({}, d.ocean, { sand: "low", size: "medium", dir: "flat" }); d.addins = AI(["sea-starfish"]); } },
-  "g-plum": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 40, h: 50 }; inkLook(d, ["#8E3560", "#6A4B94", "#E6E0D8"], [[0, .45, .3, 26], [1, .55, .55, 22], [2, .42, .78, 16]]); } },
+  "g-round": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 30, h: 40 }; d.style = "ocean"; d.ocean = Object.assign({}, d.ocean, { sand: "low", size: "calm", dir: "flat" }); } },
+  "g-paint3": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 50, h: 60 }; inkLook(d, ["#6A4B94", "#C89B2E", "#E6E0D8"], [[0, .45, .3, 26], [1, .55, .55, 22], [2, .42, .78, 16]]); } },
+  "g-paint4": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 50, h: 60 }; inkLook(d, ["#3A5F55", "#C89B2E", "#E6E0D8"], [[0, .45, .3, 26], [1, .55, .55, 22], [2, .42, .78, 16]]); } },
+  "g-canvas": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 50, h: 60 }; d.style = "ocean"; d.ocean = Object.assign({}, d.ocean, { sand: "low", size: "medium", dir: "flat" }); d.addins = AI(["sea-starfish"]); } },
+  "g-plum": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 50, h: 60 }; inkLook(d, ["#8E3560", "#6A4B94", "#E6E0D8"], [[0, .45, .3, 26], [1, .55, .55, 22], [2, .42, .78, 16]]); } },
   "g-mosaic-bookmark": { cat: "accessories", shape: "bookmark", f(d) { inkLook(d, ["#6A4B94", "#1F6BC0", "#3A5F55"], [[0, .45, .3, 24], [1, .58, .52, 22], [2, .42, .76, 16]]); sprinkle(d, "clear", 40, "mb"); d.tassel = Object.assign(d.tassel, { type: "silk", photo: "greyblue" }); d.hardware = "ringchain"; } },
   "g-purple-pen": { cat: "accessories", shape: "pen", f(d) { inkLook(d, ["#6A4B94", "#9A9A92", "#E6E0D8"], [[0, .45, .3, 24], [1, .58, .52, 22], [2, .42, .76, 16]]); } },
   "g-wood-ocean-stand": { cat: "kitchen", shape: "wood-coaster", f(d) { d.style = "ocean"; d.ocean = Object.assign({}, d.ocean, { sand: "none", size: "medium", dir: "flat" }); d.addins = AI(["sea-starfish"]); d.partial = 0.55; d.partialSide = "left"; } },
-  "g-night-round": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 20, h: 20 }; inkLook(d, ["#14151A", "#4A5090", "#6A4B94"], [[0, .45, .3, 24], [1, .58, .52, 22], [2, .42, .76, 16]]); sprinkle(d, "gunmetal", 40, "nr"); } },
-  "g-night-coaster": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 20, h: 20 }; inkLook(d, ["#6A4B94", "#4A5090", "#14151A"], [[0, .45, .3, 24], [1, .58, .52, 22], [2, .42, .76, 16]]); d.deco = "natural"; d.addins = AI(["tree-small"]); sprinkle(d, "clear", 30, "nc"); } },
+  "g-night-round": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 30, h: 40 }; inkLook(d, ["#14151A", "#4A5090", "#6A4B94"], [[0, .45, .3, 24], [1, .58, .52, 22], [2, .42, .76, 16]]); sprinkle(d, "gunmetal", 40, "nr"); } },
+  "g-night-coaster": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 30, h: 40 }; inkLook(d, ["#6A4B94", "#4A5090", "#14151A"], [[0, .45, .3, 24], [1, .58, .52, 22], [2, .42, .76, 16]]); d.deco = "natural"; d.addins = AI(["tree-small"]); sprinkle(d, "clear", 30, "nc"); } },
   "g-birthday-canvas": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 60, h: 90 }; inkLook(d, ["#6A4B94", "#7F9CC0", "#E6E0D8"], [[0, .45, .3, 24], [1, .58, .52, 22], [2, .42, .76, 16]]); d.deco = "natural"; d.addins = AI(["flower-pink", "flower-blue"]); sprinkle(d, "clear", 120, "bc"); sprinkle(d, "cobalt", 50, "bc2"); } },
   "g-key-e": { cat: "keychains", shape: "E", f(d) { d.style = "clear"; d.picked = []; d.deco = "charms"; d.addins = AI(["charm-pistol", "charm-ak", "charm-ak-mini", "charm-m4"]); sprinkle(d, "goldleaf", 200, "ke"); sprinkle(d, "gold", 50, "ke2"); d.tassel = Object.assign(d.tassel, { type: "silk", photo: "gold" }); d.hardware = "ringchain"; } },
   "g-key-a-star": { cat: "keychains", shape: "A", f(d) { inkLook(d, ["#B8693F", "#8A5F3C", "#D9959C"], [[0, .5, .35, 22], [1, .55, .7, 20], [2, .4, .55, 12]]); sprinkle(d, "copper", 40, "ka"); d.tassel = Object.assign(d.tassel, { type: "silk", photo: "orange" }); d.hardware = "ringchain"; } },
@@ -1923,7 +1923,7 @@ const STEP_VIEWS = [
     const icon = (id) => { const i = ICON[id]; return i ? `<i class="mold-ico">${i === "COMB" ? COMB : i === "MOON" ? MOON : i}</i>` : ""; };
     const byIds = (ids) => ids.map((id) => CONFIG.shapes.find((x) => x.id === id)).filter(Boolean)
       .map((sh) => card(icon(sh.id) + tr(sh, "name"), sh.id, design.shape === sh.id)).join("");
-const SIZE_CHOICES = [[20, 20], [30, 40], [40, 50], [50, 60], [60, 60], [60, 90], [70, 90], [80, 100], [100, 100]];
+const SIZE_CHOICES = [[30, 40], [50, 60], [60, 90], [80, 100]];
     const ROUND_CHOICES = [15, 30];
     const sizeButtons = (cm) => { const one = (w, h, round) => { const k = 34 / Math.max(w, h), on = !!design.round === round && cm.w === w && cm.h === h; return `<button type="button" class="size-opt ${on ? "on" : ""}" data-cm-set="${w}x${h}${round ? "r" : ""}" aria-pressed="${on}"><i class="${round ? "rnd" : ""}" style="width:${(w * k).toFixed(0)}px;height:${(h * k).toFixed(0)}px"></i><b>${round ? "⌀ " + w : w + " × " + h}</b><span>cm</span></button>`; };
       const L = (en, th, ru) => ({ th, ru }[ui.lang] || en);

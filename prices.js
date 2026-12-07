@@ -189,26 +189,16 @@ CONFIG.priceSheet = {
   "charm": 20.0
  },
  "size": {
-  "canvas-rect|20x20": 0,
   "canvas-rect|30x40": 0,
-  "canvas-rect|40x50": 0,
   "canvas-rect|50x60": 0,
-  "canvas-rect|60x60": 0,
   "canvas-rect|60x90": 0,
-  "canvas-rect|70x90": 0,
   "canvas-rect|80x100": 0,
-  "canvas-rect|100x100": 0,
   "canvas-rect|15x15r": 0,
   "canvas-rect|30x30r": 0,
-  "board-rect|20x20": 0,
   "board-rect|30x40": 0,
-  "board-rect|40x50": 0,
   "board-rect|50x60": 0,
-  "board-rect|60x60": 0,
   "board-rect|60x90": 0,
-  "board-rect|70x90": 0,
   "board-rect|80x100": 0,
-  "board-rect|100x100": 0,
   "board-rect|15x15r": 0,
   "board-rect|30x30r": 0
  }
