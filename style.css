@@ -1591,3 +1591,5 @@ body[data-page="design"] .cards.presets, .cards:has(.rl-pair) { grid-template-co
 .size-opt.on { background: #0E3F57; color: #fff; border-color: #0E3F57; }
 .size-opt.on i { border-color: #fff; background: rgba(255,255,255,.25); }
 .size-opt.on span { color: rgba(255,255,255,.8); }
+.size-opt i.rnd { border-radius: 50%; }
+.size-rect.rnd { border-radius: 50%; }

@@ -191,7 +191,7 @@ function priceOf(d, lang = ui.lang) {
   const lines = [[L("keychain", { shape: shapeName(d.shape, lang) }), base]];
   const add = (name, v) => { if (v) lines.push([name, v]); };
   add(L("style", { style: lab("style", d.style, lang) }), S.style[d.style]);
-  if (d.cm) add((lang === "th" ? "ขนาด " : lang === "ru" ? "Размер " : "Size ") + d.cm.w + " × " + d.cm.h + " cm", S.size[d.shape + "|" + d.cm.w + "x" + d.cm.h]);
+  if (d.cm) add((lang === "th" ? "ขนาด " : lang === "ru" ? "Размер " : "Size ") + d.cm.w + " × " + d.cm.h + " cm", S.size[d.shape + "|" + d.cm.w + "x" + d.cm.h + (d.round ? "r" : "")]);
   const gl = new Set((d.crush || []).map((c) => c[0])); if (d.style === "gradient" && d.gradient && d.gradient.glitter !== "none") gl.add("g-" + d.gradient.glitter);
   for (const g of gl) { const v = S.glitter[g]; const n = (CONFIG.glitters.find((x) => x.id === g) || {}).name || g.replace("g-", "Glitter: "); add((lang === "en" ? "Glitter · " : "") + n, v); }
   for (const a of activeAddins(d)) add(tr(a, "name", lang), S.addin[a.id] != null ? S.addin[a.id] : a.price || 0);
@@ -256,7 +256,7 @@ function summaryLines(d, lang = ui.lang) {
   }
   if (CUP_SHAPES.includes(d.shape) && (d.qty || 1) > 1) L.push([lang === "en" ? "Quantity" : t("ui.qtyH", null, lang), `${d.qty} identical`]);
   if (d.shape === "game-ttt" || d.shape === "game-chess") { if (d.crush && d.crush.length) L.push([S("glitter") || "Glitter", "yes"]); return L; }
-  if ((d.shape === "board-rect" || d.shape === "canvas-rect") && d.cm) L.push([lang === "en" ? "Size" : t("ui.cmTitle", null, lang), `${d.cm.w} × ${d.cm.h} cm`]);
+  if ((d.shape === "board-rect" || d.shape === "canvas-rect") && d.cm) L.push([lang === "en" ? "Size" : t("ui.cmTitle", null, lang), (d.round ? "⌀ " + d.cm.w + " cm (round)" : `${d.cm.w} × ${d.cm.h} cm`)]);
   const det = styleDetails(d, lang);
   L.push([S("style"), lab("style", d.style, lang) + (det ? " (" + det + ")" : "")]);
   if (d.style !== "clear" && d.style !== "ocean") L.push([S("colours"), d.colors.map((c) => colorName(c, lang)).join(", ")]);
@@ -369,6 +369,7 @@ function syncBoard(d) {
   const cm = d.cm || { w: 30, h: 40 }, sh = CONFIG.shapes.find((x) => x.id === d.shape);
   const s = Math.min(240 / cm.w, 280 / cm.h), w = cm.w * s, h = cm.h * s, x0 = 150 - w / 2, y0 = 270 - h / 2, x1 = x0 + w, y1 = y0 + h, r = Math.min(6, w / 6, h / 6);
   sh.d = `M${(x0 + r).toFixed(1)} ${y0.toFixed(1)} H${(x1 - r).toFixed(1)} Q${x1.toFixed(1)} ${y0.toFixed(1)} ${x1.toFixed(1)} ${(y0 + r).toFixed(1)} V${(y1 - r).toFixed(1)} Q${x1.toFixed(1)} ${y1.toFixed(1)} ${(x1 - r).toFixed(1)} ${y1.toFixed(1)} H${(x0 + r).toFixed(1)} Q${x0.toFixed(1)} ${y1.toFixed(1)} ${x0.toFixed(1)} ${(y1 - r).toFixed(1)} V${(y0 + r).toFixed(1)} Q${x0.toFixed(1)} ${y0.toFixed(1)} ${(x0 + r).toFixed(1)} ${y0.toFixed(1)} Z`;
+  if (d.round) { const rr = w / 2, cx = 150, cy = (y0 + y1) / 2; sh.d = `M${(cx - rr).toFixed(1)} ${cy.toFixed(1)} A${rr.toFixed(1)} ${rr.toFixed(1)} 0 1 0 ${(cx + rr).toFixed(1)} ${cy.toFixed(1)} A${rr.toFixed(1)} ${rr.toFixed(1)} 0 1 0 ${(cx - rr).toFixed(1)} ${cy.toFixed(1)} Z`; }
   sh.t = Math.round(y0); sh.b = Math.round(y1); sh.pin = sh.t;
   maskCache = {};
 }
@@ -1923,10 +1924,13 @@ const STEP_VIEWS = [
     const byIds = (ids) => ids.map((id) => CONFIG.shapes.find((x) => x.id === id)).filter(Boolean)
       .map((sh) => card(icon(sh.id) + tr(sh, "name"), sh.id, design.shape === sh.id)).join("");
 const SIZE_CHOICES = [[20, 20], [30, 40], [40, 50], [50, 60], [60, 60], [60, 90], [70, 90], [80, 100], [100, 100]];
-    const sizeButtons = (cm) => `<div class="size-grid">${SIZE_CHOICES.map(([w, h]) => { const k = 34 / Math.max(w, h); return `<button type="button" class="size-opt ${cm.w === w && cm.h === h ? "on" : ""}" data-cm-set="${w}x${h}" aria-pressed="${cm.w === w && cm.h === h}"><i style="width:${(w * k).toFixed(0)}px;height:${(h * k).toFixed(0)}px"></i><b>${w} × ${h}</b><span>cm</span></button>`; }).join("")}</div>`;
+    const ROUND_CHOICES = [15, 30];
+    const sizeButtons = (cm) => { const one = (w, h, round) => { const k = 34 / Math.max(w, h), on = !!design.round === round && cm.w === w && cm.h === h; return `<button type="button" class="size-opt ${on ? "on" : ""}" data-cm-set="${w}x${h}${round ? "r" : ""}" aria-pressed="${on}"><i class="${round ? "rnd" : ""}" style="width:${(w * k).toFixed(0)}px;height:${(h * k).toFixed(0)}px"></i><b>${round ? "⌀ " + w : w + " × " + h}</b><span>cm</span></button>`; };
+      const L = (en, th, ru) => ({ th, ru }[ui.lang] || en);
+      return `<div class="size-grid">${SIZE_CHOICES.map(([w, h]) => one(w, h, false)).join("")}</div><span class="field-label" style="margin-top:12px;display:block">${L("Round", "ทรงกลม", "Круглые")}</span><div class="size-grid">${ROUND_CHOICES.map((w) => one(w, w, true)).join("")}</div>`; };
     const sizeEditor = (title, ids, key, extra = "") => {
       const cm = design.cm || { w: 30, h: 40 };
-      return `<div class="field size-box"><div class="size-prev" id="size-prev"><div class="size-rect" id="size-rect" style="aspect-ratio:${cm.w} / ${cm.h}"><b>${cm.w} × ${cm.h} cm</b></div></div><span class="field-label">${U("cmTitle")}</span>${sizeButtons(cm)}${extra}</div>`;
+      return `<div class="field size-box"><div class="size-prev" id="size-prev"><div class="size-rect ${design.round ? "rnd" : ""}" id="size-rect" style="aspect-ratio:${cm.w} / ${cm.h}"><b>${design.round ? "⌀ " + cm.w : cm.w + " × " + cm.h} cm</b></div></div><span class="field-label">${U("cmTitle")}</span>${sizeButtons(cm)}${extra}</div>`;
     };
     const cupCards = () => {
       const one = (id, label) => {
@@ -3137,8 +3141,8 @@ els.panel.addEventListener("click", (e) => {
 els.panel.addEventListener("click", (e) => {
   const b = e.target.closest("[data-cm-set]");
   if (!b) return;
-  const [w, h] = b.dataset.cmSet.split("x").map(Number);
-  design.cm = { w, h };
+  const round = b.dataset.cmSet.endsWith("r"), [w, h] = b.dataset.cmSet.replace("r", "").split("x").map(Number);
+  design.cm = { w, h }; design.round = round;
   renderPanel(); renderPreview(); renderBarSummary();
 });
 

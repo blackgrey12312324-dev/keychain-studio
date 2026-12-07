@@ -81,7 +81,8 @@ ex = [(k, k, v or "") for k, v in P["extra"].items()] + [("Customer paints on it
 sheet("Extras", ["Extra", "ID", "Price"], ex, [34, 18, 14])
 # ---- sizes (fixed choices)
 SZ = [(20, 20), (30, 40), (40, 50), (50, 60), (60, 60), (60, 90), (70, 90), (80, 100), (100, 100)]
-rows = [(f"Canvas {w} × {h} cm", f"canvas-rect|{w}x{h}", "") for w, h in SZ] + [(f"Wooden board {w} × {h} cm", f"board-rect|{w}x{h}", "") for w, h in SZ]
+RD = [15, 30]
+rows = [(f"Canvas {w} × {h} cm", f"canvas-rect|{w}x{h}", "") for w, h in SZ] + [(f"Canvas ROUND ⌀ {w} cm", f"canvas-rect|{w}x{w}r", "") for w in RD] + [(f"Wooden board {w} × {h} cm", f"board-rect|{w}x{h}", "") for w, h in SZ] + [(f"Wooden board ROUND ⌀ {w} cm", f"board-rect|{w}x{w}r", "") for w in RD]
 sheet("Sizes", ["Item", "ID", "Price"], rows, [36, 24, 14], "Canvases and wooden boards come in these fixed sizes only. The price here is ADDED to the base price. (Put the full price in this column and leave Base price empty, or the other way round.)")
 wb.save(OUT)
 print("saved", OUT)
