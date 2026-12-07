@@ -23,7 +23,7 @@ P = {
   "show": show, "shape": shape, "style": style, "glitter": gl, "addin": ad,
   "hardware": hw, "tassel": {k: v for k, v in tas.items() if k != "ombre"}, "ombre": tas.get("ombre", 0),
   "edge": edge, "paint": ex.get("paint", 0), "secondKeychain": ex.get("secondKeychain", 0), "backDifferent": ex.get("back-different", 0),
-  "extra": {k: v for k, v in ex.items() if k not in ("paint", "secondKeychain", "back-different")}, "perCm2": size,
+  "extra": {k: v for k, v in ex.items() if k not in ("paint", "secondKeychain", "back-different")}, "size": size,
 }
 js = "/* GENERATED from Resincraftcode-PRICES.xlsx by tools/sheet_to_prices.py - do not edit by hand */\nCONFIG.priceSheet = " + json.dumps(P, indent=1, ensure_ascii=False) + ";\n"
 js += "if (CONFIG.priceSheet) { CONFIG.showPrices = CONFIG.priceSheet.show; }\n"

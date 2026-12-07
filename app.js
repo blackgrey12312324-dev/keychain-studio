@@ -191,7 +191,7 @@ function priceOf(d, lang = ui.lang) {
   const lines = [[L("keychain", { shape: shapeName(d.shape, lang) }), base]];
   const add = (name, v) => { if (v) lines.push([name, v]); };
   add(L("style", { style: lab("style", d.style, lang) }), S.style[d.style]);
-  const cm = d.cm && S.perCm2[d.shape]; if (cm) add((lang === "th" ? "ขนาด " : lang === "ru" ? "Размер " : "Size ") + d.cm.w + " × " + d.cm.h + " cm", Math.round(d.cm.w * d.cm.h * S.perCm2[d.shape]));
+  if (d.cm) add((lang === "th" ? "ขนาด " : lang === "ru" ? "Размер " : "Size ") + d.cm.w + " × " + d.cm.h + " cm", S.size[d.shape + "|" + d.cm.w + "x" + d.cm.h]);
   const gl = new Set((d.crush || []).map((c) => c[0])); if (d.style === "gradient" && d.gradient && d.gradient.glitter !== "none") gl.add("g-" + d.gradient.glitter);
   for (const g of gl) { const v = S.glitter[g]; const n = (CONFIG.glitters.find((x) => x.id === g) || {}).name || g.replace("g-", "Glitter: "); add((lang === "en" ? "Glitter · " : "") + n, v); }
   for (const a of activeAddins(d)) add(tr(a, "name", lang), S.addin[a.id] != null ? S.addin[a.id] : a.price || 0);
@@ -1541,14 +1541,14 @@ const GALLERY_DESIGNS = {
   "g-domino": { cat: "statues", shape: "domino-set", f(d) { gradLook(d, ["#1F6BC0", "#7F9CC0", "#C89B2E"], "diagonal"); } },
   "g-ruffle-bowl": { cat: "kitchen", shape: "bowl", f(d) { gradLook(d, ["#E6E0D8", "#F3EBDD", "#C89B2E"], "diagonal"); sprinkle(d, "goldleaf", 30, "rb"); } },
   "g-lychee-bowl": { cat: "kitchen", shape: "bowl", f(d) { gradLook(d, ["#D9959C", "#C97080", "#D9959C"], "center"); } },
-  "g-pinkboard": { cat: "cutting", shape: "board-rect", f(d) { d.cm = { w: 40, h: 25 }; gradLook(d, ["#D9742E", "#B04855", "#D9959C"], "down"); sprinkle(d, "gold", 60, "pb"); d.partial = 0.55; d.partialAngle = 14; } },
-  "g-coffee-art": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 30, h: 30 }; inkLook(d, ["#8A5F3C", "#E6E0D8", "#B8693F"], [[0, .45, .3, 26], [1, .55, .55, 22], [2, .42, .78, 16]]); } },
+  "g-pinkboard": { cat: "cutting", shape: "board-rect", f(d) { d.cm = { w: 20, h: 20 }; gradLook(d, ["#D9742E", "#B04855", "#D9959C"], "down"); sprinkle(d, "gold", 60, "pb"); d.partial = 0.55; d.partialAngle = 14; } },
+  "g-coffee-art": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 20, h: 20 }; inkLook(d, ["#8A5F3C", "#E6E0D8", "#B8693F"], [[0, .45, .3, 26], [1, .55, .55, 22], [2, .42, .78, 16]]); } },
   "g-beach-lounger": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 30, h: 40 }; d.style = "ocean"; d.ocean = Object.assign({}, d.ocean, { sand: "low", size: "medium", dir: "flat" }); d.addins = AI(["sea-shell-scallop"]); } },
   "g-feather-canvas": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 40, h: 50 }; gradLook(d, ["#3A5F55", "#4C8A7C", "#C89B2E"], "diagonal"); sprinkle(d, "goldleaf", 40, "fc"); } },
-  "g-purple-plate": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 30, h: 30 }; gradLook(d, ["#6A4B94", "#C97080", "#C9A99A"], "diagonal"); sprinkle(d, "rosecopper", 60, "pp"); } },
-  "g-sea-wide": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 60, h: 40 }; d.style = "ocean"; d.ocean = Object.assign({}, d.ocean, { sand: "low", size: "big", dir: "flat" }); d.addins = AI(["sea-starfish"]); } },
+  "g-purple-plate": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 20, h: 20 }; gradLook(d, ["#6A4B94", "#C97080", "#C9A99A"], "diagonal"); sprinkle(d, "rosecopper", 60, "pp"); } },
+  "g-sea-wide": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 60, h: 60 }; d.style = "ocean"; d.ocean = Object.assign({}, d.ocean, { sand: "low", size: "big", dir: "flat" }); d.addins = AI(["sea-starfish"]); } },
   "g-sea-shells": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 30, h: 40 }; d.style = "ocean"; d.ocean = Object.assign({}, d.ocean, { sand: "middle", size: "medium", dir: "flat" }); d.addins = AI(["sea-starfish", "sea-shell-scallop"]); } },
-  "g-round": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 30, h: 30 }; d.style = "ocean"; d.ocean = Object.assign({}, d.ocean, { sand: "low", size: "calm", dir: "flat" }); } },
+  "g-round": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 20, h: 20 }; d.style = "ocean"; d.ocean = Object.assign({}, d.ocean, { sand: "low", size: "calm", dir: "flat" }); } },
   "g-paint3": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 40, h: 50 }; inkLook(d, ["#6A4B94", "#C89B2E", "#E6E0D8"], [[0, .45, .3, 26], [1, .55, .55, 22], [2, .42, .78, 16]]); } },
   "g-paint4": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 40, h: 50 }; inkLook(d, ["#3A5F55", "#C89B2E", "#E6E0D8"], [[0, .45, .3, 26], [1, .55, .55, 22], [2, .42, .78, 16]]); } },
   "g-canvas": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 40, h: 50 }; d.style = "ocean"; d.ocean = Object.assign({}, d.ocean, { sand: "low", size: "medium", dir: "flat" }); d.addins = AI(["sea-starfish"]); } },
@@ -1556,9 +1556,9 @@ const GALLERY_DESIGNS = {
   "g-mosaic-bookmark": { cat: "accessories", shape: "bookmark", f(d) { inkLook(d, ["#6A4B94", "#1F6BC0", "#3A5F55"], [[0, .45, .3, 24], [1, .58, .52, 22], [2, .42, .76, 16]]); sprinkle(d, "clear", 40, "mb"); d.tassel = Object.assign(d.tassel, { type: "silk", photo: "greyblue" }); d.hardware = "ringchain"; } },
   "g-purple-pen": { cat: "accessories", shape: "pen", f(d) { inkLook(d, ["#6A4B94", "#9A9A92", "#E6E0D8"], [[0, .45, .3, 24], [1, .58, .52, 22], [2, .42, .76, 16]]); } },
   "g-wood-ocean-stand": { cat: "kitchen", shape: "wood-coaster", f(d) { d.style = "ocean"; d.ocean = Object.assign({}, d.ocean, { sand: "none", size: "medium", dir: "flat" }); d.addins = AI(["sea-starfish"]); d.partial = 0.55; d.partialSide = "left"; } },
-  "g-night-round": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 30, h: 30 }; inkLook(d, ["#14151A", "#4A5090", "#6A4B94"], [[0, .45, .3, 24], [1, .58, .52, 22], [2, .42, .76, 16]]); sprinkle(d, "gunmetal", 40, "nr"); } },
-  "g-night-coaster": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 15, h: 15 }; inkLook(d, ["#6A4B94", "#4A5090", "#14151A"], [[0, .45, .3, 24], [1, .58, .52, 22], [2, .42, .76, 16]]); d.deco = "natural"; d.addins = AI(["tree-small"]); sprinkle(d, "clear", 30, "nc"); } },
-  "g-birthday-canvas": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 30, h: 80 }; inkLook(d, ["#6A4B94", "#7F9CC0", "#E6E0D8"], [[0, .45, .3, 24], [1, .58, .52, 22], [2, .42, .76, 16]]); d.deco = "natural"; d.addins = AI(["flower-pink", "flower-blue"]); sprinkle(d, "clear", 120, "bc"); sprinkle(d, "cobalt", 50, "bc2"); } },
+  "g-night-round": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 20, h: 20 }; inkLook(d, ["#14151A", "#4A5090", "#6A4B94"], [[0, .45, .3, 24], [1, .58, .52, 22], [2, .42, .76, 16]]); sprinkle(d, "gunmetal", 40, "nr"); } },
+  "g-night-coaster": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 20, h: 20 }; inkLook(d, ["#6A4B94", "#4A5090", "#14151A"], [[0, .45, .3, 24], [1, .58, .52, 22], [2, .42, .76, 16]]); d.deco = "natural"; d.addins = AI(["tree-small"]); sprinkle(d, "clear", 30, "nc"); } },
+  "g-birthday-canvas": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 60, h: 90 }; inkLook(d, ["#6A4B94", "#7F9CC0", "#E6E0D8"], [[0, .45, .3, 24], [1, .58, .52, 22], [2, .42, .76, 16]]); d.deco = "natural"; d.addins = AI(["flower-pink", "flower-blue"]); sprinkle(d, "clear", 120, "bc"); sprinkle(d, "cobalt", 50, "bc2"); } },
   "g-key-e": { cat: "keychains", shape: "E", f(d) { d.style = "clear"; d.picked = []; d.deco = "charms"; d.addins = AI(["charm-pistol", "charm-ak", "charm-ak-mini", "charm-m4"]); sprinkle(d, "goldleaf", 200, "ke"); sprinkle(d, "gold", 50, "ke2"); d.tassel = Object.assign(d.tassel, { type: "silk", photo: "gold" }); d.hardware = "ringchain"; } },
   "g-key-a-star": { cat: "keychains", shape: "A", f(d) { inkLook(d, ["#B8693F", "#8A5F3C", "#D9959C"], [[0, .5, .35, 22], [1, .55, .7, 20], [2, .4, .55, 12]]); sprinkle(d, "copper", 40, "ka"); d.tassel = Object.assign(d.tassel, { type: "silk", photo: "orange" }); d.hardware = "ringchain"; } },
   "g-key-k": { cat: "keychains", shape: "K", f(d) { inkLook(d, ["#1F6BC0", "#7F9CC0", "#E6E0D8"], [[0, .45, .35, 20], [1, .55, .65, 16], [2, .4, .5, 12]]); d.hardware = "none"; } },
@@ -1922,11 +1922,11 @@ const STEP_VIEWS = [
     const icon = (id) => { const i = ICON[id]; return i ? `<i class="mold-ico">${i === "COMB" ? COMB : i === "MOON" ? MOON : i}</i>` : ""; };
     const byIds = (ids) => ids.map((id) => CONFIG.shapes.find((x) => x.id === id)).filter(Boolean)
       .map((sh) => card(icon(sh.id) + tr(sh, "name"), sh.id, design.shape === sh.id)).join("");
+const SIZE_CHOICES = [[20, 20], [30, 40], [40, 50], [50, 60], [60, 60], [60, 90], [70, 90], [80, 100], [100, 100]];
+    const sizeButtons = (cm) => `<div class="size-grid">${SIZE_CHOICES.map(([w, h]) => { const k = 34 / Math.max(w, h); return `<button type="button" class="size-opt ${cm.w === w && cm.h === h ? "on" : ""}" data-cm-set="${w}x${h}" aria-pressed="${cm.w === w && cm.h === h}"><i style="width:${(w * k).toFixed(0)}px;height:${(h * k).toFixed(0)}px"></i><b>${w} × ${h}</b><span>cm</span></button>`; }).join("")}</div>`;
     const sizeEditor = (title, ids, key, extra = "") => {
       const cm = design.cm || { w: 30, h: 40 };
-      const num = (k, v) => `<label class="cm-field"><span>${U(k === "w" ? "cmWidth" : "cmHeight")}</span><input type="number" inputmode="decimal" min="10" max="200" step="1" data-cm="${k}" value="${v}"><b>cm</b></label><input type="range" min="10" max="200" step="1" data-cm="${k}" value="${v}" aria-label="${U(k === "w" ? "cmWidth" : "cmHeight")}">`;
-      const rec = [[20, 20], [30, 40], [40, 50], [50, 70], [60, 90]].map(([w, h]) => `<button type="button" class="chip" data-cm-set="${w}x${h}">${w} × ${h}</button>`).join("");
-      return `<div class="field size-box"><div class="size-prev" id="size-prev"><div class="size-rect" id="size-rect" style="aspect-ratio:${cm.w} / ${cm.h}"><b>${cm.w} × ${cm.h} cm</b></div></div><span class="field-label">${U("cmTitle")}</span><div class="cm-row">${num("w", cm.w)}</div><div class="cm-row">${num("h", cm.h)}</div><div class="chips"><span class="small-note">${U("cmRecommended")}</span>${rec}</div>${extra}</div>`;
+      return `<div class="field size-box"><div class="size-prev" id="size-prev"><div class="size-rect" id="size-rect" style="aspect-ratio:${cm.w} / ${cm.h}"><b>${cm.w} × ${cm.h} cm</b></div></div><span class="field-label">${U("cmTitle")}</span>${sizeButtons(cm)}${extra}</div>`;
     };
     const cupCards = () => {
       const one = (id, label) => {
@@ -1953,10 +1953,8 @@ const STEP_VIEWS = [
       body = group(U("grpGames"), byIds(["game-ttt", "game-chess", "domino-set"]), "games")+ `<p class="small-note">${U("moreSoon")}</p>`;
     } else if (ui.cat === "cutting") {
       const cm = design.cm || { w: 30, h: 40 };
-      const num = (k, v) => `<label class="cm-field"><span>${U(k === "w" ? "cmWidth" : "cmHeight")}</span><input type="number" inputmode="decimal" min="10" max="200" step="1" data-cm="${k}" value="${v}"><b>cm</b></label><input type="range" min="10" max="200" step="1" data-cm="${k}" value="${v}" aria-label="${U(k === "w" ? "cmWidth" : "cmHeight")}">`;
-      const rec = [[30, 20], [40, 25], [50, 30], [60, 40]].map(([w, h]) => `<button type="button" class="chip" data-cm-set="${w}x${h}">${w} × ${h}</button>`).join("");
       body = `<div class="field size-box">
-          <span class="field-label">${U("cmTitle")}</span><div class="cm-row">${num("w", cm.w)}</div><div class="cm-row">${num("h", cm.h)}</div><div class="chips"><span class="small-note">${U("cmRecommended")}</span>${rec}</div><p class="small-note">${U("cmNote")}</p>
+          <span class="field-label">${U("cmTitle")}</span>${sizeButtons(cm)}
         </div>${(() => { const L = (en, th, ru) => ({ th, ru }[ui.lang] || en), cur = design.partial ? (design.partialSide || "top") + (design.partialAngle ? "-diag" : "") : "full"; const o = [["full", L("Resin on the whole board", "เรซิ่นทั้งแผ่น", "Смола на всей доске")], ["top", L("Top part only", "เฉพาะด้านบน", "Только верх")], ["left", L("Left part only", "เฉพาะด้านซ้าย", "Только слева")], ["right", L("Right part only", "เฉพาะด้านขวา", "Только справа")], ["top-diag", L("Top, diagonal edge", "ด้านบน ขอบเฉียง", "Верх, диагональ")], ["left-diag", L("Left, diagonal edge", "ด้านซ้าย ขอบเฉียง", "Слева, диагональ")]]; return `<div class="field"><span class="field-label">${L("Where is the resin?", "เรซิ่นอยู่ตรงไหน", "Где смола?")}</span><div class="chips">${o.map(([k, n]) => `<button type="button" class="chip ${cur === k ? "on" : ""}" data-cover="${k}">${n}</button>`).join("")}</div></div>`; })()}${field(U("customShapeCard"), `<input type="file" accept="image/*" id="shape-photo">${ui.photo ? `<img class="ref-photo" src="${ui.photo}" alt="">` : ""}`, U("customShapeNote2"))}`;
     } else if (ui.cat === "gift") {
       body = `<div class="big-cards">` + group(U("grpPhoto"), `<a class="card" href="collage.html"><span class="card-art has-photo"><img src="images/real/g-collage.jpg" alt=""></span><span class="card-name">${U("uploadPhotos")}</span></a>` + byIds(["frame-oval"]), "photo") + `</div><p class="small-note">${U("photoNote")}</p>`;

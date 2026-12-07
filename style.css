@@ -1580,3 +1580,14 @@ body[data-page="design"] .cards.presets, .cards:has(.rl-pair) { grid-template-co
 .hc-chip:hover { transform: translateY(-1px); background: #F1F8F9; }
 .hc-chip.on { background: #0E3F57; color: #fff; border-color: #0E3F57; }
 @media (max-width: 560px) { .hc-title { min-width: 100%; } }
+
+/* fixed size choices for canvases and boards */
+.size-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; margin-top: 8px; }
+.size-opt { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; padding: 10px 6px 8px; min-height: 92px; border-radius: 14px; border: 1.5px solid rgba(14,63,87,.22); background: #fff; color: #0E3F57; cursor: pointer; font: inherit; transition: transform .12s, border-color .12s, background .12s; }
+.size-opt i { display: block; border: 2px solid #19708A; border-radius: 3px; background: linear-gradient(135deg, #E3F2F3, #CFE6EA); }
+.size-opt b { font: 600 .92rem Jost, sans-serif; }
+.size-opt span { font-size: .7rem; color: #5C7480; margin-top: -3px; }
+.size-opt:hover { transform: translateY(-2px); background: #F1F8F9; }
+.size-opt.on { background: #0E3F57; color: #fff; border-color: #0E3F57; }
+.size-opt.on i { border-color: #fff; background: rgba(255,255,255,.25); }
+.size-opt.on span { color: rgba(255,255,255,.8); }

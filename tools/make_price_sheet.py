@@ -79,8 +79,9 @@ sheet("Tassel", ["Tassel", "ID", "Price"], [(k, k, v or "") for k, v in P["tasse
 sheet("Edge", ["Edge", "ID", "Price"], [(k, k, v or "") for k, v in P["edge"].items()], [30, 14, 14], "Coloured or metal edge around the piece.")
 ex = [(k, k, v or "") for k, v in P["extra"].items()] + [("Customer paints on it", "paint", P["paint"]), ("Matching second keychain", "secondKeychain", P["secondKeychain"]), ("Different back side", "back-different", P["back"]["different"])]
 sheet("Extras", ["Extra", "ID", "Price"], ex, [34, 18, 14])
-# ---- sizes
-sizes = [("Wooden board / tray", "board-rect", ""), ("Canvas", "canvas-rect", "")]
-ws = sheet("Sizes", ["Item", "ID", "Price per cm²"], sizes, [34, 18, 18], "Boards and canvases have a size in cm. The app adds: width × height × this price per cm². Example: 40 × 25 cm board at 0.5 ฿ per cm² = 500 ฿. Leave empty to use only the base price.")
+# ---- sizes (fixed choices)
+SZ = [(20, 20), (30, 40), (40, 50), (50, 60), (60, 60), (60, 90), (70, 90), (80, 100), (100, 100)]
+rows = [(f"Canvas {w} × {h} cm", f"canvas-rect|{w}x{h}", "") for w, h in SZ] + [(f"Wooden board {w} × {h} cm", f"board-rect|{w}x{h}", "") for w, h in SZ]
+sheet("Sizes", ["Item", "ID", "Price"], rows, [36, 24, 14], "Canvases and wooden boards come in these fixed sizes only. The price here is ADDED to the base price. (Put the full price in this column and leave Base price empty, or the other way round.)")
 wb.save(OUT)
 print("saved", OUT)
