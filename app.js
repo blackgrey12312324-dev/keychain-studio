@@ -80,7 +80,7 @@ function catOf(shape) {
   if (["bookmark", "bm-paw", "bm-bunny", "bm-cat", "feather", "comb", "comb-moon", "hairpin", "pen", "blade"].includes(shape) || c.tex === "glass" || /^bm-/.test(shape)) return "accessories";
   if (shape === "frame-oval") return "gift";
   if (shape === "canvas-rect") return "paint";
-  if (["board", "wood-round", "wood-slice", "wood-tray", "board-rect", "board-whale", "board-whale-tail"].includes(shape)) return "cutting";
+  if (["board", "wood-round", "wood-slice", "wood-tray", "board-rect", "board-whale", "board-whale-tail", "wood-coaster"].includes(shape)) return "cutting";
   if (["game-ttt", "game-chess", "domino-set"].includes(shape)) return "statues";
   return "kitchen";
 }
@@ -1556,7 +1556,7 @@ const GALLERY_DESIGNS = {
   "g-plum": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 50, h: 60 }; inkLook(d, ["#8E3560", "#6A4B94", "#E6E0D8"], [[0, .45, .3, 26], [1, .55, .55, 22], [2, .42, .78, 16]]); } },
   "g-mosaic-bookmark": { cat: "accessories", shape: "bookmark", f(d) { inkLook(d, ["#6A4B94", "#1F6BC0", "#3A5F55"], [[0, .45, .3, 24], [1, .58, .52, 22], [2, .42, .76, 16]]); sprinkle(d, "clear", 40, "mb"); d.tassel = Object.assign(d.tassel, { type: "silk", photo: "greyblue" }); d.hardware = "ringchain"; } },
   "g-purple-pen": { cat: "accessories", shape: "pen", f(d) { inkLook(d, ["#6A4B94", "#9A9A92", "#E6E0D8"], [[0, .45, .3, 24], [1, .58, .52, 22], [2, .42, .76, 16]]); } },
-  "g-wood-ocean-stand": { cat: "kitchen", shape: "wood-coaster", f(d) { d.style = "ocean"; d.ocean = Object.assign({}, d.ocean, { sand: "none", size: "medium", dir: "flat" }); d.addins = AI(["sea-starfish"]); d.partial = 0.55; d.partialSide = "left"; } },
+  "g-wood-ocean-stand": { cat: "cutting", shape: "wood-coaster", f(d) { d.style = "ocean"; d.ocean = Object.assign({}, d.ocean, { sand: "none", size: "medium", dir: "flat" }); d.addins = AI(["sea-starfish"]); d.partial = 0.55; d.partialSide = "left"; } },
   "g-night-round": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 30, h: 40 }; inkLook(d, ["#14151A", "#4A5090", "#6A4B94"], [[0, .45, .3, 24], [1, .58, .52, 22], [2, .42, .76, 16]]); sprinkle(d, "gunmetal", 40, "nr"); } },
   "g-night-coaster": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 30, h: 40 }; inkLook(d, ["#6A4B94", "#4A5090", "#14151A"], [[0, .45, .3, 24], [1, .58, .52, 22], [2, .42, .76, 16]]); d.deco = "natural"; d.addins = AI(["tree-small"]); sprinkle(d, "clear", 30, "nc"); } },
   "g-birthday-canvas": { cat: "paint", shape: "canvas-rect", f(d) { d.cm = { w: 60, h: 90 }; inkLook(d, ["#6A4B94", "#7F9CC0", "#E6E0D8"], [[0, .45, .3, 24], [1, .58, .52, 22], [2, .42, .76, 16]]); d.deco = "natural"; d.addins = AI(["flower-pink", "flower-blue"]); sprinkle(d, "clear", 120, "bc"); sprinkle(d, "cobalt", 50, "bc2"); } },
@@ -1932,13 +1932,13 @@ const SIZE_CHOICES = [[30, 40], [50, 60], [60, 90], [80, 100]];
       const cm = design.cm || { w: 30, h: 40 };
       return `<div class="field size-box"><div class="size-prev" id="size-prev"><div class="size-rect ${design.round ? "rnd" : ""}" id="size-rect" style="aspect-ratio:${cm.w} / ${cm.h}"><b>${design.round ? "⌀ " + cm.w : cm.w + " × " + cm.h} cm</b></div></div><span class="field-label">${U("cmTitle")}</span>${sizeButtons(cm)}${extra}</div>`;
     };
-    const cupCards = () => {
-      const one = (id, label) => {
+    const cupOne = (id, label) => {
         const sh = CONFIG.shapes.find((x) => x.id === id); if (!sh) return "";
         const on = design.shape === id, d = merge(copy(design), { shape: id, hardware: "none" }), n = on ? design.qty || 1 : 1;
         return `<div class="card cupcard ${on ? "on" : ""}"><button type="button" class="cup-art" aria-pressed="${on}" data-action="mold" data-shape="${id}"><span class="card-art">${renderPiece(d)}</span><span class="card-name">${label}</span></button><div class="qty sm"><button type="button" data-qty="-1" aria-label="-" ${n <= 1 ? "disabled" : ""}>−</button><b>${n}</b><button type="button" data-qty="1" aria-label="+" ${n >= 50 ? "disabled" : ""}>+</button></div></div>`;
       };
-      return one("coaster", tr(CONFIG.shapes.find((x) => x.id === "coaster"), "name")) + one("wood-coaster", tr(CONFIG.shapes.find((x) => x.id === "wood-coaster") || {}, "name")) + byIds(["coaster-set"]);
+    const cupCards = () => {
+      return cupOne("coaster", tr(CONFIG.shapes.find((x) => x.id === "coaster"), "name")) + byIds(["coaster-set"]);
     };
     const group = (title, html, key = "") => `<h3 class="mold-group" ${key ? `id="grp-${key}"` : ""}>${title}</h3><div class="cards molds">${html}</div>`;
     const isL = isLetter(design.shape) || isNumber(design.shape);
@@ -1957,7 +1957,10 @@ const SIZE_CHOICES = [[30, 40], [50, 60], [60, 90], [80, 100]];
       body = group(U("grpGames"), byIds(["game-ttt", "game-chess", "domino-set"]), "games")+ `<p class="small-note">${U("moreSoon")}</p>`;
     } else if (ui.cat === "cutting") {
       const cm = design.cm || { w: 30, h: 40 };
-      body = `<div class="field size-box">
+      const cupPick = group((({ th: "แท่นรองแก้วไม้", ru: "Деревянная подставка" })[ui.lang]) || "Wooden cup stand", cupOne("wood-coaster", tr(CONFIG.shapes.find((x) => x.id === "wood-coaster") || {}, "name")), "woodcup");
+      const boardPick = `<h3 class="mold-group">${(({ th: "เขียงไม้", ru: "Разделочная доска" })[ui.lang]) || "Wooden cutting board"}</h3><div class="cards molds"><button type="button" class="card ${design.shape === "wood-coaster" ? "" : "on"}" data-action="mold" data-shape="board-rect"><span class="card-art">${renderPiece(merge(copy(design), { shape: "board-rect", hardware: "none" }))}</span><span class="card-name">${(({ th: "เขียง", ru: "Доска" })[ui.lang]) || "Board"}</span></button></div>`;
+      if (design.shape === "wood-coaster") body = boardPick + cupPick; else
+      body = boardPick + cupPick + `<div class="field size-box">
           <span class="field-label">${U("cmTitle")}</span>${sizeButtons(cm)}
         </div>${(() => { const L = (en, th, ru) => ({ th, ru }[ui.lang] || en), cur = design.partial ? (design.partialSide || "top") + (design.partialAngle ? "-diag" : "") : "full"; const o = [["full", L("Resin on the whole board", "เรซิ่นทั้งแผ่น", "Смола на всей доске")], ["top", L("Top part only", "เฉพาะด้านบน", "Только верх")], ["left", L("Left part only", "เฉพาะด้านซ้าย", "Только слева")], ["right", L("Right part only", "เฉพาะด้านขวา", "Только справа")], ["top-diag", L("Top, diagonal edge", "ด้านบน ขอบเฉียง", "Верх, диагональ")], ["left-diag", L("Left, diagonal edge", "ด้านซ้าย ขอบเฉียง", "Слева, диагональ")]]; return `<div class="field"><span class="field-label">${L("Where is the resin?", "เรซิ่นอยู่ตรงไหน", "Где смола?")}</span><div class="chips">${o.map(([k, n]) => `<button type="button" class="chip ${cur === k ? "on" : ""}" data-cover="${k}">${n}</button>`).join("")}</div></div>`; })()}${field(U("customShapeCard"), `<input type="file" accept="image/*" id="shape-photo">${ui.photo ? `<img class="ref-photo" src="${ui.photo}" alt="">` : ""}`, U("customShapeNote2"))}`;
     } else if (ui.cat === "gift") {
