@@ -1879,7 +1879,20 @@ function helperView() {
       <div class="helper-row"><button type="button" class="btn btn-ink" data-action="helpergo">${T("Suggest 5 options", "แนะนำ 5 แบบ", "Предложить 5 вариантов")}</button><span class="small-note">${ui.listening ? T("Listening… tap the microphone to stop", "กำลังฟัง… แตะไมโครโฟนเพื่อหยุด", "Слушаю… нажми на микрофон, чтобы остановить") : T("Press Enter to send, Shift+Enter for a new line", "กด Enter เพื่อส่ง Shift+Enter ขึ้นบรรทัดใหม่", "Enter — отправить, Shift+Enter — новая строка")}</span></div><p class="small-note" id="mic-note">${ui.micMsg || ""}</p></div>
     ${opts.length ? `<p class="small-note">${T("Understood as", "เข้าใจว่า", "Понял как")}: <b>${audN ? (sp.aud === "adult" ? T("made for you", "ทำให้คุณ", "для тебя") : T("a gift for ", "ของขวัญสำหรับ ", "подарок для ") + esc(audN)) : T("your idea", "ไอเดียของคุณ", "твоя идея")}</b>${sp.likes.length ? " · " + T("likes", "ชอบ", "любит") + " " + esc(sp.likes.join(", ")) : ""} · ${T("colours", "สี", "цвета")}: ${esc(sp.names.join(", "))}${sp.dark ? " (" + T("dark", "เข้ม", "тёмные") + ")" : ""} · ${T("suggested", "แนะนำ", "предлагаю")}: ${esc([...new Set(ui.helperTitles.map((x) => x.split(" · ")[0].toLowerCase()))].join(", "))}</p>
     ${opts.length && sp.gift ? `<div class="cards presets first-row">${helperPhotoCard(T, sp)}</div>` : ""}
-    <div class="cards presets">${opts.map((d, i) => `<div class="card"><div class="card-art rl-pair"><figure><img src="images/real/${ui.helperKeys[i]}.jpg" alt="" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none';this.closest('.rl-pair').classList.add('solo')"><figcaption>${(ui.helperRecol[i] ? T("Anna's, other colours", "ผลงานจริง สีต่างกัน", "Работа Анны, др. цвета") : T("Made by Anna", "ผลงานจริง", "Работа Анны"))}</figcaption></figure><figure><span class="rl-svg">${renderPiece(d)}</span><figcaption>${T("In your colours", "สีที่คุณเลือก", "В твоих цветах")}</figcaption></figure></div><span class="card-name">${T("Option", "แบบที่", "Вариант")} ${i + 1}: ${esc(ui.helperTitles[i])}</span><div class="card-actions"><button type="button" class="btn btn-ink small" data-action="helperpick" data-i="${i}" data-go="edit">${U("changeIt")}</button><button type="button" class="btn btn-line small" data-action="helperpick" data-i="${i}" data-go="review">${U("orderThis")}</button></div></div>`).join("")}${sp.gift ? "" : helperPhotoCard(T, sp)}</div>` : ""}`;
+    <div class="cards presets">${opts.map((d, i) => `<div class="card"><div class="card-art rl-pair"><figure><img src="images/real/${ui.helperKeys[i]}.jpg" alt="" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none';this.closest('.rl-pair').classList.add('solo')"><figcaption>${(ui.helperRecol[i] ? T("Anna's, other colours", "ผลงานจริง สีต่างกัน", "Работа Анны, др. цвета") : T("Made by Anna", "ผลงานจริง", "Работа Анны"))}</figcaption></figure><figure><span class="rl-svg">${renderPiece(d)}</span><figcaption>${T("In your colours", "สีที่คุณเลือก", "В твоих цветах")}</figcaption></figure></div><span class="card-name">${T("Option", "แบบที่", "Вариант")} ${i + 1}: ${esc(ui.helperTitles[i])}</span><div class="card-actions"><button type="button" class="btn btn-ink small" data-action="helperpick" data-i="${i}" data-go="edit">${U("changeIt")}</button><button type="button" class="btn btn-line small" data-action="helperpick" data-i="${i}" data-go="review">${U("orderThis")}</button></div></div>`).join("")}${sp.gift ? "" : helperPhotoCard(T, sp)}<div class="contact-card slim"><b>${T("Not sure which one? Ask Anna for the best match", "ไม่แน่ใจ? ให้แอนนาช่วยเลือกแบบที่เหมาะที่สุด", "Не уверен(а)? Анна подберёт лучший вариант")}</b><span>${T("Tell her who it is for and what they like, and she will advise you.", "บอกแอนนาว่าให้ใครและเขาชอบอะไร แอนนาจะแนะนำให้", "Расскажи ей, для кого и что нравится, и она подскажет.")}</span><a class="btn btn-ink small" href="${igLink()}" target="_blank" rel="noopener" data-action="contactanna">${T("Contact Anna for advice", "ติดต่อแอนนาเพื่อขอคำแนะนำ", "Написать Анне за советом")}</a></div></div>` : ""}`;
+}
+function contactMessage() {
+  if (ui.helper) return "Hi Anna! I need your advice on the best match: " + (ui.helperText || "a gift") + " 💛";
+  const what = design.shape === "game-chess" ? "a chess set" : "a canvas" + (design.cm ? " " + (design.round ? "⌀ " + design.cm.w : design.cm.w + " × " + design.cm.h) + " cm" : "");
+  return "Hi Anna! I would like to discuss " + what + ". Colours, glitter, charms and any photos I will send here 💛";
+}
+function contactCard() {
+  const L = (en, th, ru) => ({ th, ru }[ui.lang] || en);
+  const chess = design.shape === "game-chess";
+  return `<div class="contact-card"><h3>${L("Let's discuss the details with Anna", "ปรึกษารายละเอียดกับแอนนา", "Обсудим детали с Анной")}</h3>
+    <p>${chess ? L("Every chess set is made to order. Anna will ask about the colours, glitter and size, and give you her advice on what looks best.", "หมากรุกทำตามสั่งทุกชุด แอนนาจะถามเรื่องสี กากเพชร และขนาด และให้คำแนะนำว่าแบบไหนสวยที่สุด", "Каждые шахматы делаются на заказ. Анна расспросит о цветах, блёстках и размере и подскажет, что будет смотреться лучше всего.") : L("Every canvas is painted to order. Tell Anna the size, colours and ideas, send your photos, and she will advise you what works best.", "แคนวาสทุกชิ้นทำตามสั่ง บอกแอนนาเรื่องขนาด สี และไอเดีย ส่งรูปของคุณ แล้วแอนนาจะแนะนำแบบที่เหมาะที่สุด", "Каждый холст пишется на заказ. Расскажи Анне размер, цвета и идеи, пришли фото, и она подскажет, что подойдёт лучше всего.")}</p>
+    <a class="btn btn-ink" href="${igLink()}" target="_blank" rel="noopener" data-action="contactanna">${L("Contact Anna", "ติดต่อแอนนา", "Написать Анне")}</a>
+    <p class="small-note">${L("Your message is copied, just paste it in the chat.", "คัดลอกข้อความให้แล้ว แค่วางในแชท", "Сообщение скопировано, просто вставь его в чат.")}</p></div>`;
 }
 const STEP_VIEWS = [
   // 0 Ready-made
@@ -1975,7 +1988,7 @@ const SIZE_CHOICES = [[30, 40], [50, 60], [60, 90], [80, 100]];
     const refs = (CONFIG.references && CONFIG.references[ui.cat]) || [];
     const refHtml = refs.length ? `<section class="example-work"><div class="ex-head"><h3>${U("refTitle")}</h3><p>${U("refSub")}</p></div><div class="refs">${refs.map((r) => { const key = r.img.split("/").pop().replace(/\.\w+$/, ""); const pre = CONFIG.presets.find((p) => p.photo === r.img); const href = GALLERY_DESIGNS[key] ? `design.html?gallery=${key}` : pre ? `design.html?preset=${pre.id}` : ""; const img = `<img src="${r.img}" alt="" decoding="async">`; return `<figure>${href ? `<a href="${href}" class="ex-link">${img}<span class="ex-open">${U("seeDigital")}</span></a>` : img}<figcaption>${esc(r.cap)}</figcaption></figure>`; }).join("")}</div></section>` : "";
     return `<button type="button" class="btn btn-line small" data-action="cat" data-id="">${U("catBack")}</button>
-      <h2>${U("sMoldH")}</h2><p class="hint">${U("sMoldP")}</p>${body}${refHtml}`;
+      <h2>${U("sMoldH")}</h2><p class="hint">${U("sMoldP")}</p>${body}${contactOnly(design) ? contactCard() : ""}${refHtml}`;
   },
 
   // 2 Letter
@@ -2330,7 +2343,7 @@ function renderPanel() {
   startCatSlides();
   els.back.hidden = ui.step === 0;
   $("bigview").hidden = ui.step < 3;
-  els.next.hidden = ui.step === LAST || ui.step === 0 || (ui.step === 1 && !(ui.chosen || (ui.cat && catOf(design.shape) === ui.cat)));
+  els.next.hidden = ui.step === LAST || ui.step === 0 || contactOnly(design) || (ui.step === 1 && !(ui.chosen || (ui.cat && catOf(design.shape) === ui.cat)));
   const bc = $("bar-cart"), bb = $("bar-buy");
   if (bc) { bc.hidden = bb.hidden = ui.step !== LAST; bc.textContent = U("addCart"); bb.textContent = U("buyNow"); }
   els.next.textContent = ui.step === 0 ? U("startDesigning") : ui.step === LAST - 1 ? U("toReview") : U("next");
@@ -2619,6 +2632,8 @@ els.panel.addEventListener("click", (e) => {
     picks.length = 0; mixed.forEach((m) => picks.push(m));
     ui.helperRecol = picks.map((p) => !!p.k && !(sp0.autoCol && !sp0.gender && !sp0.dark)); ui.helperKeys = picks.map((p) => p.k); ui.helperOpts = picks.map((p, idx) => helperCharmUp(sp0, helperRecolor(sp0, p.d, idx), idx)); ui.helperTitles = picks.map((p, k) => helperTitle2(p) + (ui.helperOpts[k]._theme ? " · " + ui.helperOpts[k]._theme.slice(0, 2).join(", ").toLowerCase() + " (" + (({ th: "ตามธีม", ru: "по теме" })[ui.lang] || "theme pick") + ")" : ""));
     renderPanel(); return;
+  } else if (action === "contactanna") {
+    copyText(contactMessage()).catch(() => {}); return;
   } else if (action === "helperpick") {
     const d = ui.helperOpts[Number(el.dataset.i)]; if (!d) return;
     design = copy(d); ui.helper = false; ui.cat = catOf(design.shape); ui.chosen = true; ui.visited = new Set([0, 1, 2, 3]);
@@ -3042,7 +3057,8 @@ els.steps.addEventListener("click", (e) => {
   if (b) go(Number(b.dataset.step));
 });
 // Clear resin and ink dye: things inside (charms, flowers) come before glitter and sprinkles.
-const stepOrder = () => (design.shape === "frame-oval" ? [0, 1, INSIDE_STEP, COLOURS_STEP, GLITTER_STEP_NO, LAST] : design.style === "clear" ? [0, 1, 2, 3, 7, 6, 8, 9, 10] : design.style === "ink" ? [0, 1, 2, 3, 4, 5, 7, 6, 8, 9, 10] : null);
+const contactOnly = (d) => d && (d.shape === "game-chess" || d.shape === "canvas-rect");
+const stepOrder = () => (contactOnly(design) ? [0, 1] : design.shape === "frame-oval" ? [0, 1, INSIDE_STEP, COLOURS_STEP, GLITTER_STEP_NO, LAST] : design.style === "clear" ? [0, 1, 2, 3, 7, 6, 8, 9, 10] : design.style === "ink" ? [0, 1, 2, 3, 4, 5, 7, 6, 8, 9, 10] : null);
 function neighbour(dir) {
   const o = stepOrder();
   if (!o) return ui.step + dir;
