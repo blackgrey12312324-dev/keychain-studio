@@ -1610,3 +1610,4 @@ body[data-page="design"] .cards.presets, .cards:has(.rl-pair) { grid-template-co
 .shop-price b.ask { font-size: 1rem; color: #D9742E; }
 .buy.ask { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
 .buy.ask .btn { text-decoration: none; }
+.ask-badge { display: inline-block; margin: 2px 0 8px; padding: 3px 12px; border-radius: 999px; background: #FFE9D6; color: #B25A1F; font: 600 .8rem Jost, sans-serif; border: 1px solid #E8934A; }

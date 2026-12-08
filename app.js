@@ -187,8 +187,8 @@ function priceOf(d, lang = ui.lang) {
     return { lines, total: lines.reduce((s, l) => s + l[1], 0) };
   }
   // prices from Anna's sheet (prices.js)
-  if (d.shape === "board-rect") {   // wooden cutting boards: one fixed price per size, whatever the design
-    const v = d.cm ? S.size["board-rect|" + d.cm.w + "x" + d.cm.h] : 0;
+  if (d.shape === "board-rect" || d.shape === "canvas-rect") {   // boards and canvases: one fixed price per size, whatever the design
+    const v = d.cm ? S.size[d.shape + "|" + d.cm.w + "x" + d.cm.h + (d.round ? "r" : "")] : 0;
     const lines = [[shapeName(d.shape, lang) + (d.cm ? " " + d.cm.w + " × " + d.cm.h + " cm" : ""), v || 0]];
     return { lines, total: v || 0 };
   }
@@ -1888,15 +1888,16 @@ function helperView() {
     <div class="cards presets">${opts.map((d, i) => `<div class="card"><div class="card-art rl-pair"><figure><img src="images/real/${ui.helperKeys[i]}.jpg" alt="" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none';this.closest('.rl-pair').classList.add('solo')"><figcaption>${(ui.helperRecol[i] ? T("Anna's, other colours", "ผลงานจริง สีต่างกัน", "Работа Анны, др. цвета") : T("Made by Anna", "ผลงานจริง", "Работа Анны"))}</figcaption></figure><figure><span class="rl-svg">${renderPiece(d)}</span><figcaption>${T("In your colours", "สีที่คุณเลือก", "В твоих цветах")}</figcaption></figure></div><span class="card-name">${T("Option", "แบบที่", "Вариант")} ${i + 1}: ${esc(ui.helperTitles[i])}</span><div class="card-actions"><button type="button" class="btn btn-ink small" data-action="helperpick" data-i="${i}" data-go="edit">${U("changeIt")}</button><button type="button" class="btn btn-line small" data-action="helperpick" data-i="${i}" data-go="review">${U("orderThis")}</button></div></div>`).join("")}${sp.gift ? "" : helperPhotoCard(T, sp)}<div class="contact-card slim"><b>${T("Not sure which one? Ask Anna for the best match", "ไม่แน่ใจ? ให้แอนนาช่วยเลือกแบบที่เหมาะที่สุด", "Не уверен(а)? Анна подберёт лучший вариант")}</b><span>${T("Tell her who it is for and what they like, and she will advise you.", "บอกแอนนาว่าให้ใครและเขาชอบอะไร แอนนาจะแนะนำให้", "Расскажи ей, для кого и что нравится, и она подскажет.")}</span><a class="btn btn-ink small" href="${igLink()}" target="_blank" rel="noopener" data-action="contactanna">${T("Contact Anna for advice", "ติดต่อแอนนาเพื่อขอคำแนะนำ", "Написать Анне за советом")}</a></div></div>` : ""}`;
 }
 function contactMessage() {
+  if (ui.cat === "gift") return "Hi Anna! I would like to discuss a personalized gift. I will send my photos and ideas here 💛";
   if (ui.helper) return "Hi Anna! I need your advice on the best match: " + (ui.helperText || "a gift") + " 💛";
   const what = design.shape === "game-chess" ? "a chess set" : /^bowl/.test(design.shape) ? "a seafood bowl (the price depends on the size)" : "a canvas" + (design.cm ? " " + (design.round ? "⌀ " + design.cm.w : design.cm.w + " × " + design.cm.h) + " cm" : "");
   return "Hi Anna! I would like to discuss " + what + ". Colours, glitter, charms and any photos I will send here 💛";
 }
-function contactCard() {
+function contactCard(kind) {
   const L = (en, th, ru) => ({ th, ru }[ui.lang] || en);
   const chess = design.shape === "game-chess", bowl = /^bowl/.test(design.shape);
   return `<div class="contact-card"><h3>${L("Let's discuss the details with Anna", "ปรึกษารายละเอียดกับแอนนา", "Обсудим детали с Анной")}</h3>
-    <p>${bowl ? L("Seafood bowls come in different sizes, and the price depends on the size. Tell Anna what you have in mind and she will advise you.", "ชามซีฟู้ดมีหลายขนาด ราคาขึ้นอยู่กับขนาด บอกแอนนาว่าต้องการแบบไหน แอนนาจะแนะนำให้", "Чаши бывают разных размеров, цена зависит от размера. Расскажи Анне, что ты хочешь, и она подскажет.") : chess ? L("Every chess set is made to order. Anna will ask about the colours, glitter and size, and give you her advice on what looks best.", "หมากรุกทำตามสั่งทุกชุด แอนนาจะถามเรื่องสี กากเพชร และขนาด และให้คำแนะนำว่าแบบไหนสวยที่สุด", "Каждые шахматы делаются на заказ. Анна расспросит о цветах, блёстках и размере и подскажет, что будет смотреться лучше всего.") : L("Every canvas is painted to order. Tell Anna the size, colours and ideas, send your photos, and she will advise you what works best.", "แคนวาสทุกชิ้นทำตามสั่ง บอกแอนนาเรื่องขนาด สี และไอเดีย ส่งรูปของคุณ แล้วแอนนาจะแนะนำแบบที่เหมาะที่สุด", "Каждый холст пишется на заказ. Расскажи Анне размер, цвета и идеи, пришли фото, и она подскажет, что подойдёт лучше всего.")}</p>
+    <p>${kind === "gift" ? L("Personalized gifts and photo pieces are always made to order. Send Anna your photos and ideas and she will advise what works best and tell you the price.", "ของขวัญทำเองและงานรูปภาพทำตามสั่งเสมอ ส่งรูปและไอเดียให้แอนนา แล้วแอนนาจะแนะนำและบอกราคา", "Персональные подарки и работы с фото всегда делаются на заказ. Пришли Анне фото и идеи, и она подскажет, что подойдёт, и назовёт цену.") : bowl ? L("Seafood bowls come in different sizes, and the price depends on the size. Tell Anna what you have in mind and she will advise you.", "ชามซีฟู้ดมีหลายขนาด ราคาขึ้นอยู่กับขนาด บอกแอนนาว่าต้องการแบบไหน แอนนาจะแนะนำให้", "Чаши бывают разных размеров, цена зависит от размера. Расскажи Анне, что ты хочешь, и она подскажет.") : chess ? L("Every chess set is made to order. Anna will ask about the colours, glitter and size, and give you her advice on what looks best.", "หมากรุกทำตามสั่งทุกชุด แอนนาจะถามเรื่องสี กากเพชร และขนาด และให้คำแนะนำว่าแบบไหนสวยที่สุด", "Каждые шахматы делаются на заказ. Анна расспросит о цветах, блёстках и размере и подскажет, что будет смотреться лучше всего.") : L("Every canvas is painted to order. Tell Anna the size, colours and ideas, send your photos, and she will advise you what works best.", "แคนวาสทุกชิ้นทำตามสั่ง บอกแอนนาเรื่องขนาด สี และไอเดีย ส่งรูปของคุณ แล้วแอนนาจะแนะนำแบบที่เหมาะที่สุด", "Каждый холст пишется на заказ. Расскажи Анне размер, цвета и идеи, пришли фото, и она подскажет, что подойдёт лучше всего.")}</p>
     <a class="btn btn-ink" href="${igLink()}" target="_blank" rel="noopener" data-action="contactanna">${L("Contact Anna", "ติดต่อแอนนา", "Написать Анне")}</a>
     <p class="small-note">${L("Your message is copied, just paste it in the chat.", "คัดลอกข้อความให้แล้ว แค่วางในแชท", "Сообщение скопировано, просто вставь его в чат.")}</p></div>`;
 }
@@ -1996,7 +1997,7 @@ const SIZE_CHOICES = [[30, 40], [50, 60], [60, 90], [80, 100]];
     const refs = (CONFIG.references && CONFIG.references[ui.cat]) || [];
     const refHtml = refs.length ? `<section class="example-work"><div class="ex-head"><h3>${U("refTitle")}</h3><p>${U("refSub")}</p></div><div class="refs">${refs.map((r) => { const key = r.img.split("/").pop().replace(/\.\w+$/, ""); const pre = CONFIG.presets.find((p) => p.photo === r.img); const href = GALLERY_DESIGNS[key] ? `design.html?gallery=${key}` : pre ? `design.html?preset=${pre.id}` : ""; const img = `<img src="${r.img}" alt="" decoding="async">`; return `<figure>${href ? `<a href="${href}" class="ex-link">${img}<span class="ex-open">${U("seeDigital")}</span></a>` : img}<figcaption>${esc(r.cap)}</figcaption></figure>`; }).join("")}</div></section>` : "";
     return `<button type="button" class="btn btn-line small" data-action="cat" data-id="">${U("catBack")}</button>
-      <h2>${U("sMoldH")}</h2><p class="hint">${U("sMoldP")}</p>${body}${contactOnly(design) ? contactCard() : ""}${refHtml}`;
+      <h2>${U("sMoldH")}</h2><p class="hint">${U("sMoldP")}</p>${body}${contactOnly(design) ? contactCard() : ui.cat === "gift" ? contactCard("gift") : ""}${refHtml}`;
   },
 
   // 2 Letter
