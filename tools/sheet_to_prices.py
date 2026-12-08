@@ -24,15 +24,17 @@ ws = wb["Shop items"]
 for r in range(3, ws.max_row + 1):
     k = ws.cell(r, 2).value
     if not k: continue
-    pr = num(ws.cell(r, 5).value); sz = str(ws.cell(r, 4).value or "").strip()
-    if pr or sz: shop[str(k)] = {"price": pr, "size": sz}
+    raw = ws.cell(r, 5).value; ask = str(raw or "").strip().lower() in ("ask", "discuss", "contact")
+    pr = 0 if ask else num(raw); sz = str(ws.cell(r, 4).value or "").strip()
+    if pr or sz or ask: shop[str(k)] = {"price": pr, "size": sz, "ask": ask}
 shop = {}
 ws = wb["Shop items"]
 for r in range(3, ws.max_row + 1):
     k = ws.cell(r, 2).value
     if not k: continue
-    pr = num(ws.cell(r, 5).value); sz = str(ws.cell(r, 4).value or "").strip()
-    if pr or sz: shop[str(k)] = {"price": pr, "size": sz}
+    raw = ws.cell(r, 5).value; ask = str(raw or "").strip().lower() in ("ask", "discuss", "contact")
+    pr = 0 if ask else num(raw); sz = str(ws.cell(r, 4).value or "").strip()
+    if pr or sz or ask: shop[str(k)] = {"price": pr, "size": sz, "ask": ask}
 P = {
   "show": show, "shape": shape, "style": style, "glitter": gl, "addin": ad,
   "hardware": hw, "tassel": {k: v for k, v in tas.items() if k != "ombre"}, "ombre": tas.get("ombre", 0),

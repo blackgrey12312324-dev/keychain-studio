@@ -53,6 +53,7 @@ function buyBtns(id, name, img, section) {
   const key = (img || "").split("/").pop().replace(/\.\w+$/, "");
   const dig = DIGITAL.includes(key) && section !== "preset" ? `<a class="dig-link" href="design.html?gallery=${key}">${t("shop.digital", null)}</a>` : "";
   const sp = (CONFIG.priceSheet && CONFIG.priceSheet.shop || {})[key];
+  if (sp && sp.ask) return `<div class="buy ask"><div class="shop-price"><b class="ask">${({ th: "ปรึกษากับแอนนา", ru: "Обсудить с Анной" }[ui.lang]) || "Discuss with Anna"}</b>${sp.size ? `<span>${esc(sp.size)}</span>` : ""}</div><a class="btn btn-ink small" href="${igLink()}" target="_blank" rel="noopener" data-askmsg="${esc(name)}">${({ th: "ติดต่อแอนนา", ru: "Написать Анне" }[ui.lang]) || "Contact Anna"}</a></div>`;
   const tag = sp ? `<div class="shop-price">${sp.price ? `<b>${CONFIG.currency}${sp.price.toLocaleString("en-US")}</b>` : ""}${sp.size ? `<span>${esc(sp.size)}</span>` : ""}</div>` : "";
   const pr = sp && sp.price ? ` data-price="${sp.price}"` : "";
   return `<div class="buy">${tag}<button type="button" class="btn btn-line small" data-buy="cart" data-name="${esc(name)}" data-img="${esc(img)}" data-id="${esc(id)}" data-sec="${esc(section)}"${pr}>${t("shop.addCart", null)}</button><button type="button" class="btn btn-ink small" data-buy="now" data-name="${esc(name)}" data-img="${esc(img)}" data-id="${esc(id)}" data-sec="${esc(section)}"${pr}>${t("shop.buyNow", null)}</button>${dig}</div>`;
@@ -62,6 +63,8 @@ function buyItem(el) {
   return { title: el.dataset.name, sub: el.dataset.sec === "preset" ? "Ready-made keychain" : el.dataset.sec, thumb: `<img src="${el.dataset.img}" alt="">`, text: `From the shop (${el.dataset.sec === "preset" ? "Keychains" : el.dataset.sec}): ${el.dataset.name}${el.dataset.price ? " — " + CONFIG.currency + Number(el.dataset.price).toLocaleString("en-US") : ""}${link}` };
 }
 document.addEventListener("click", (e) => {
+  const ask = e.target.closest("[data-askmsg]");
+  if (ask) { copyText("Hi Anna! I would like to discuss: " + ask.dataset.askmsg + " 💛").catch(() => {}); return; }
   const b = e.target.closest("[data-buy]");
   if (!b) return;
   const item = buyItem(b);

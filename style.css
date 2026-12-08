@@ -1607,3 +1607,6 @@ body[data-page="design"] .cards.presets, .cards:has(.rl-pair) { grid-template-co
 .shop-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 6px 0 8px; }
 .shop-price b { font: 700 1.15rem Jost, sans-serif; color: #0E3F57; }
 .shop-price span { font-size: .82rem; color: #5C7480; background: #EAF3F4; border-radius: 999px; padding: 2px 10px; }
+.shop-price b.ask { font-size: 1rem; color: #D9742E; }
+.buy.ask { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.buy.ask .btn { text-decoration: none; }

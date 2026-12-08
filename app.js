@@ -1537,7 +1537,7 @@ const GALLERY_DESIGNS = {
   "g-round-pendant": { cat: "keychains", shape: "circle", f(d) { d.style = "ocean"; d.ocean = Object.assign({}, d.ocean, { sand: "low", size: "medium", dir: "flat" }); d.addins = AI(["sea-starfish"]); d.hardware = "ringchain"; } },
   "g-key-es": { cat: "keychains", shape: "E", f(d) { d.style = "ocean"; d.ocean = Object.assign({}, d.ocean, { sand: "middle", size: "medium", dir: "flat" }); d.addins = AI(["sea-starfish"]); d.hardware = "ringchain"; } },
   "g-feather": { cat: "accessories", shape: "feather", f(d) { gradLook(d, ["#E6E0D8", "#F3EBDD", "#C89B2E"], "down"); sprinkle(d, "goldleaf", 25, "gf"); } },
-  "g-chess-sand": { cat: "statues", shape: "game-chess", f(d) { d.style = "gradient"; d.chess = { a: { c1: "#8A5F3C", c2: "", foil: false }, b: { c1: "#7F9CC0", c2: "#9A9A92", foil: false } }; } },
+  "g-chess-sand": { cat: "cutting", shape: "wood-coaster", f(d) { d.style = "ocean"; d.ocean = Object.assign({}, d.ocean, { sand: "low", size: "medium", dir: "flat" }); d.addins = AI(["sea-starfish"]); d.partial = 0.7; d.partialSide = "left"; } },
   "g-gold-chess": { cat: "statues", shape: "game-chess", f(d) { d.style = "gradient"; d.chess = { a: { c1: "#E6E0D8", c2: "", foil: true }, b: { c1: "#14151A", c2: "", foil: true } }; } },
   "g-domino": { cat: "statues", shape: "domino-set", f(d) { gradLook(d, ["#1F6BC0", "#7F9CC0", "#C89B2E"], "diagonal"); } },
   "g-ruffle-bowl": { cat: "kitchen", shape: "bowl", f(d) { gradLook(d, ["#E6E0D8", "#F3EBDD", "#C89B2E"], "diagonal"); sprinkle(d, "goldleaf", 30, "rb"); } },

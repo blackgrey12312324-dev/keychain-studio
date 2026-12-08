@@ -88,13 +88,17 @@ sheet("Sizes", ["Item", "ID", "Price"], rows, [36, 24, 14], "Canvases and wooden
 # ---- shop items (the finished pieces for sale in the shop)
 import os
 SHOP = json.load(open(os.environ["SHOP_JSON"])) if os.environ.get("SHOP_JSON") else []
-PRE = {"g-fruit-bowl": (1000, ""), "g-tail": (1500, ""), "g-canvas": (10000, "80 × 100 cm"), "g-round": (700, ""), "g-coaster-sea": (150, "1 cup stand"), "g-paddle": (300, ""), "g-bookmark": (150, ""), "g-platter": (1500, ""), "g-sea-shells": (500, "30 × 40 cm")}
+PRE = {"g-fruit-bowl": (1000, ""), "g-tail": (1500, ""), "g-canvas": (10000, "80 × 100 cm"), "g-round": (700, ""), "g-coaster-sea": (150, "1 cup stand"), "g-paddle": (300, ""), "g-bookmark": (150, ""), "g-platter": (1500, ""), "g-sea-shells": (500, "30 × 40 cm"),
+ "g-purple-pen": (250, ""), "g-pen-blue": (250, ""), "g-pen-ink": (250, ""), "g-pen": (250, ""),
+ "g-gold-chess": ("ASK", "Made to order"), "g-domino": (750, ""), "g-wood-ocean-stand": (450, ""), "g-chess-sand": (350, ""),
+ "g-coaster-ink": (200, "per cup stand"), "g-coaster-stone": (200, "per cup stand"), "g-paint1": (350, ""), "g-ruffle-bowl": (450, ""), "g-lychee-bowl": (450, ""), "g-nuts-dish": (450, ""), "g-tealight": (100, ""),
+ "g-pinkboard": (2000, ""), "g-tree": (2700, "")}
 KEYCH = {"pink-heartbeat", "golden-hour", "andaman-bloom", "froggy-pond", "phuket-shoreline", "g-key-w", "g-round-pendant", "g-key-es", "g-key-e", "g-key-a-star", "g-key-k", "g-key-tail"}
 rows = []
 for it in SHOP:
     k = it["key"]; pr, sz = PRE.get(k, (150, "") if k in KEYCH else ("", ""))
     rows.append((it["name"], k, it["sec"] if it["sec"] != "preset" else "Ready-made keychain", sz, pr))
-ws = sheet("Shop items", ["Item", "ID", "Section", "Size (shown in the shop)", "Price"], rows, [44, 24, 26, 24, 14], "The finished pieces for sale in the shop. Price and size are shown on the shop card. Leave the price empty to show no price.")
+ws = sheet("Shop items", ["Item", "ID", "Section", "Size (shown in the shop)", "Price"], rows, [44, 24, 26, 24, 14], "The finished pieces for sale in the shop. Price and size are shown on the shop card. Leave the price empty to show no price. Type ASK to show Discuss with Anna instead of a price.")
 for r in range(3, ws.max_row + 1): ws.cell(r, 4).fill = Y
 wb.save(OUT)
 print("saved", OUT)
