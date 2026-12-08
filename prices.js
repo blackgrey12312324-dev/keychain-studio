@@ -328,11 +328,6 @@ CONFIG.priceSheet = {
    "size": "",
    "ask": false
   },
-  "g-gold-chess": {
-   "price": 0,
-   "size": "Made to order",
-   "ask": true
-  },
   "g-domino": {
    "price": 750.0,
    "size": "",
@@ -392,6 +387,51 @@ CONFIG.priceSheet = {
    "price": 2700.0,
    "size": "",
    "ask": false
+  },
+  "g-sea-wide": {
+   "price": 10000.0,
+   "size": "100 × 80 cm",
+   "ask": false
+  },
+  "g-beach-lounger": {
+   "price": 250.0,
+   "size": "15 × 15 cm",
+   "ask": false
+  },
+  "g-paint3": {
+   "price": 350.0,
+   "size": "30 × 40 cm",
+   "ask": false
+  },
+  "g-paint4": {
+   "price": 350.0,
+   "size": "30 × 40 cm",
+   "ask": false
+  },
+  "g-plum": {
+   "price": 1500.0,
+   "size": "⌀ 30 cm",
+   "ask": false
+  },
+  "g-feather-canvas": {
+   "price": 500.0,
+   "size": "100 × 40 cm",
+   "ask": false
+  },
+  "g-night-round": {
+   "price": 750.0,
+   "size": "⌀ 15 cm",
+   "ask": false
+  },
+  "g-night-coaster": {
+   "price": 100.0,
+   "size": "",
+   "ask": false
+  },
+  "g-birthday-canvas": {
+   "price": 0,
+   "size": "Made to order",
+   "ask": true
   }
  }
 };

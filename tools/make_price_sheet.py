@@ -92,7 +92,8 @@ PRE = {"g-fruit-bowl": (1000, ""), "g-tail": (1500, ""), "g-canvas": (10000, "80
  "g-purple-pen": (250, ""), "g-pen-blue": (250, ""), "g-pen-ink": (250, ""), "g-pen": (250, ""),
  "g-gold-chess": ("ASK", "Made to order"), "g-domino": (750, ""), "g-wood-ocean-stand": (450, ""), "g-chess-sand": (350, ""),
  "g-coaster-ink": (200, "per cup stand"), "g-coaster-stone": (200, "per cup stand"), "g-paint1": (350, ""), "g-ruffle-bowl": (450, ""), "g-lychee-bowl": (450, ""), "g-nuts-dish": (450, ""), "g-tealight": (100, ""),
- "g-pinkboard": (2000, ""), "g-tree": (2700, "")}
+ "g-pinkboard": (2000, ""), "g-tree": (2700, ""),
+ "g-sea-wide": (10000, "100 × 80 cm"), "g-beach-lounger": (250, "15 × 15 cm"), "g-paint3": (350, "30 × 40 cm"), "g-paint4": (350, "30 × 40 cm"), "g-plum": (1500, "⌀ 30 cm"), "g-feather-canvas": (500, "100 × 40 cm"), "g-night-round": (750, "⌀ 15 cm"), "g-night-coaster": (100, ""), "g-birthday-canvas": ("ASK", "Made to order")}
 KEYCH = {"pink-heartbeat", "golden-hour", "andaman-bloom", "froggy-pond", "phuket-shoreline", "g-key-w", "g-round-pendant", "g-key-es", "g-key-e", "g-key-a-star", "g-key-k", "g-key-tail"}
 rows = []
 for it in SHOP:
