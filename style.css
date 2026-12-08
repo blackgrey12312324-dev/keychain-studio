@@ -1603,3 +1603,7 @@ body[data-page="design"] .cards.presets, .cards:has(.rl-pair) { grid-template-co
 .contact-card.slim span { grid-column: 1; color: #3b5360; font-size: .9rem; }
 .contact-card.slim .btn { grid-column: 2; grid-row: 1 / span 2; }
 @media (max-width: 560px) { .contact-card.slim { grid-template-columns: 1fr; } .contact-card.slim .btn { grid-column: 1; grid-row: auto; } }
+
+.shop-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 6px 0 8px; }
+.shop-price b { font: 700 1.15rem Jost, sans-serif; color: #0E3F57; }
+.shop-price span { font-size: .82rem; color: #5C7480; background: #EAF3F4; border-radius: 999px; padding: 2px 10px; }

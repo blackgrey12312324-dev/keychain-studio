@@ -84,5 +84,17 @@ SZ = [(30, 40), (50, 60), (60, 90), (80, 100)]
 RD = [15, 30]
 rows = [(f"Canvas {w} × {h} cm", f"canvas-rect|{w}x{h}", "") for w, h in SZ] + [(f"Canvas ROUND ⌀ {w} cm", f"canvas-rect|{w}x{w}r", "") for w in RD] + [(f"Wooden board {w} × {h} cm", f"board-rect|{w}x{h}", "") for w, h in SZ] + [(f"Wooden board ROUND ⌀ {w} cm", f"board-rect|{w}x{w}r", "") for w in RD]
 sheet("Sizes", ["Item", "ID", "Price"], rows, [36, 24, 14], "Canvases and wooden boards come in these fixed sizes only. The price here is ADDED to the base price. (Put the full price in this column and leave Base price empty, or the other way round.)")
+
+# ---- shop items (the finished pieces for sale in the shop)
+import os
+SHOP = json.load(open(os.environ["SHOP_JSON"])) if os.environ.get("SHOP_JSON") else []
+PRE = {"g-fruit-bowl": (1000, ""), "g-tail": (1500, ""), "g-canvas": (10000, "80 × 100 cm"), "g-round": (700, ""), "g-coaster-sea": (150, "1 cup stand"), "g-paddle": (300, ""), "g-bookmark": (150, ""), "g-platter": (1500, ""), "g-sea-shells": (500, "30 × 40 cm")}
+KEYCH = {"pink-heartbeat", "golden-hour", "andaman-bloom", "froggy-pond", "phuket-shoreline", "g-key-w", "g-round-pendant", "g-key-es", "g-key-e", "g-key-a-star", "g-key-k", "g-key-tail"}
+rows = []
+for it in SHOP:
+    k = it["key"]; pr, sz = PRE.get(k, (150, "") if k in KEYCH else ("", ""))
+    rows.append((it["name"], k, it["sec"] if it["sec"] != "preset" else "Ready-made keychain", sz, pr))
+ws = sheet("Shop items", ["Item", "ID", "Section", "Size (shown in the shop)", "Price"], rows, [44, 24, 26, 24, 14], "The finished pieces for sale in the shop. Price and size are shown on the shop card. Leave the price empty to show no price.")
+for r in range(3, ws.max_row + 1): ws.cell(r, 4).fill = Y
 wb.save(OUT)
 print("saved", OUT)

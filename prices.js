@@ -201,6 +201,92 @@ CONFIG.priceSheet = {
   "board-rect|80x100": 0,
   "board-rect|15x15r": 0,
   "board-rect|30x30r": 0
+ },
+ "shop": {
+  "g-fruit-bowl": {
+   "price": 1000.0,
+   "size": ""
+  },
+  "g-tail": {
+   "price": 1500.0,
+   "size": ""
+  },
+  "g-canvas": {
+   "price": 10000.0,
+   "size": "80 × 100 cm"
+  },
+  "g-round": {
+   "price": 700.0,
+   "size": ""
+  },
+  "g-coaster-sea": {
+   "price": 150.0,
+   "size": "1 cup stand"
+  },
+  "g-paddle": {
+   "price": 300.0,
+   "size": ""
+  },
+  "g-bookmark": {
+   "price": 150.0,
+   "size": ""
+  },
+  "g-platter": {
+   "price": 1500.0,
+   "size": ""
+  },
+  "g-sea-shells": {
+   "price": 500.0,
+   "size": "30 × 40 cm"
+  },
+  "pink-heartbeat": {
+   "price": 150.0,
+   "size": ""
+  },
+  "golden-hour": {
+   "price": 150.0,
+   "size": ""
+  },
+  "andaman-bloom": {
+   "price": 150.0,
+   "size": ""
+  },
+  "froggy-pond": {
+   "price": 150.0,
+   "size": ""
+  },
+  "phuket-shoreline": {
+   "price": 150.0,
+   "size": ""
+  },
+  "g-key-w": {
+   "price": 150.0,
+   "size": ""
+  },
+  "g-round-pendant": {
+   "price": 150.0,
+   "size": ""
+  },
+  "g-key-es": {
+   "price": 150.0,
+   "size": ""
+  },
+  "g-key-e": {
+   "price": 150.0,
+   "size": ""
+  },
+  "g-key-a-star": {
+   "price": 150.0,
+   "size": ""
+  },
+  "g-key-k": {
+   "price": 150.0,
+   "size": ""
+  },
+  "g-key-tail": {
+   "price": 150.0,
+   "size": ""
+  }
  }
 };
 if (CONFIG.priceSheet) { CONFIG.showPrices = CONFIG.priceSheet.show; }

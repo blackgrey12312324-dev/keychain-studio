@@ -52,11 +52,14 @@ const DIGITAL = ["g-beach-lounger", "g-birthday-canvas", "g-bookmark", "g-canvas
 function buyBtns(id, name, img, section) {
   const key = (img || "").split("/").pop().replace(/\.\w+$/, "");
   const dig = DIGITAL.includes(key) && section !== "preset" ? `<a class="dig-link" href="design.html?gallery=${key}">${t("shop.digital", null)}</a>` : "";
-  return `<div class="buy"><button type="button" class="btn btn-line small" data-buy="cart" data-name="${esc(name)}" data-img="${esc(img)}" data-id="${esc(id)}" data-sec="${esc(section)}">${t("shop.addCart", null)}</button><button type="button" class="btn btn-ink small" data-buy="now" data-name="${esc(name)}" data-img="${esc(img)}" data-id="${esc(id)}" data-sec="${esc(section)}">${t("shop.buyNow", null)}</button>${dig}</div>`;
+  const sp = (CONFIG.priceSheet && CONFIG.priceSheet.shop || {})[key];
+  const tag = sp ? `<div class="shop-price">${sp.price ? `<b>${CONFIG.currency}${sp.price.toLocaleString("en-US")}</b>` : ""}${sp.size ? `<span>${esc(sp.size)}</span>` : ""}</div>` : "";
+  const pr = sp && sp.price ? ` data-price="${sp.price}"` : "";
+  return `<div class="buy">${tag}<button type="button" class="btn btn-line small" data-buy="cart" data-name="${esc(name)}" data-img="${esc(img)}" data-id="${esc(id)}" data-sec="${esc(section)}"${pr}>${t("shop.addCart", null)}</button><button type="button" class="btn btn-ink small" data-buy="now" data-name="${esc(name)}" data-img="${esc(img)}" data-id="${esc(id)}" data-sec="${esc(section)}"${pr}>${t("shop.buyNow", null)}</button>${dig}</div>`;
 }
 function buyItem(el) {
   const link = el.dataset.sec === "preset" ? `\nOpen the design: ${location.href.split("#")[0].replace(/[^/]*$/, "")}design.html?preset=${el.dataset.id}` : "";
-  return { title: el.dataset.name, sub: el.dataset.sec === "preset" ? "Ready-made keychain" : el.dataset.sec, thumb: `<img src="${el.dataset.img}" alt="">`, text: `From the shop (${el.dataset.sec === "preset" ? "Keychains" : el.dataset.sec}): ${el.dataset.name}${link}` };
+  return { title: el.dataset.name, sub: el.dataset.sec === "preset" ? "Ready-made keychain" : el.dataset.sec, thumb: `<img src="${el.dataset.img}" alt="">`, text: `From the shop (${el.dataset.sec === "preset" ? "Keychains" : el.dataset.sec}): ${el.dataset.name}${el.dataset.price ? " — " + CONFIG.currency + Number(el.dataset.price).toLocaleString("en-US") : ""}${link}` };
 }
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-buy]");
