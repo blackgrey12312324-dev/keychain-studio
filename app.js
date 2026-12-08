@@ -187,12 +187,18 @@ function priceOf(d, lang = ui.lang) {
     return { lines, total: lines.reduce((s, l) => s + l[1], 0) };
   }
   // prices from Anna's sheet (prices.js)
-  const base = S.shape[d.shape] != null ? S.shape[d.shape] : (/^[A-Z]$/.test(d.shape) && S.shape.LETTER != null ? S.shape.LETTER : P.base);
-  const lines = [[L("keychain", { shape: shapeName(d.shape, lang) }), base]];
+  if (d.shape === "board-rect") {   // wooden cutting boards: one fixed price per size, whatever the design
+    const v = d.cm ? S.size["board-rect|" + d.cm.w + "x" + d.cm.h] : 0;
+    const lines = [[shapeName(d.shape, lang) + (d.cm ? " " + d.cm.w + " × " + d.cm.h + " cm" : ""), v || 0]];
+    return { lines, total: v || 0 };
+  }
+  const base = S.shape[d.shape] != null ? S.shape[d.shape] : (/^[A-Z0-9]$/.test(d.shape) && S.shape.LETTER != null ? S.shape.LETTER : 0);
+  const lines = [[catOf(d.shape) === "keychains" ? L("keychain", { shape: shapeName(d.shape, lang) }) : shapeName(d.shape, lang), base]];
   const add = (name, v) => { if (v) lines.push([name, v]); };
   add(L("style", { style: lab("style", d.style, lang) }), S.style[d.style]);
   if (d.cm) add((lang === "th" ? "ขนาด " : lang === "ru" ? "Размер " : "Size ") + d.cm.w + " × " + d.cm.h + " cm", S.size[d.shape + "|" + d.cm.w + "x" + d.cm.h + (d.round ? "r" : "")]);
   const gl = new Set((d.crush || []).map((c) => c[0])); if (d.style === "gradient" && d.gradient && d.gradient.glitter !== "none") gl.add("g-" + d.gradient.glitter);
+  if (gl.size && S.glitterAny) add(lang === "th" ? "กากเพชร" : lang === "ru" ? "Блёстки" : "Glitter", S.glitterAny);
   for (const g of gl) { const v = S.glitter[g]; const n = (CONFIG.glitters.find((x) => x.id === g) || {}).name || g.replace("g-", "Glitter: "); add((lang === "en" ? "Glitter · " : "") + n, v); }
   for (const a of activeAddins(d)) add(tr(a, "name", lang), S.addin[a.id] != null ? S.addin[a.id] : a.price || 0);
   add(L("edge", { edge: lab("edge", d.edge, lang) }), S.edge[d.edge]);
@@ -1883,14 +1889,14 @@ function helperView() {
 }
 function contactMessage() {
   if (ui.helper) return "Hi Anna! I need your advice on the best match: " + (ui.helperText || "a gift") + " 💛";
-  const what = design.shape === "game-chess" ? "a chess set" : "a canvas" + (design.cm ? " " + (design.round ? "⌀ " + design.cm.w : design.cm.w + " × " + design.cm.h) + " cm" : "");
+  const what = design.shape === "game-chess" ? "a chess set" : /^bowl/.test(design.shape) ? "a seafood bowl (the price depends on the size)" : "a canvas" + (design.cm ? " " + (design.round ? "⌀ " + design.cm.w : design.cm.w + " × " + design.cm.h) + " cm" : "");
   return "Hi Anna! I would like to discuss " + what + ". Colours, glitter, charms and any photos I will send here 💛";
 }
 function contactCard() {
   const L = (en, th, ru) => ({ th, ru }[ui.lang] || en);
-  const chess = design.shape === "game-chess";
+  const chess = design.shape === "game-chess", bowl = /^bowl/.test(design.shape);
   return `<div class="contact-card"><h3>${L("Let's discuss the details with Anna", "ปรึกษารายละเอียดกับแอนนา", "Обсудим детали с Анной")}</h3>
-    <p>${chess ? L("Every chess set is made to order. Anna will ask about the colours, glitter and size, and give you her advice on what looks best.", "หมากรุกทำตามสั่งทุกชุด แอนนาจะถามเรื่องสี กากเพชร และขนาด และให้คำแนะนำว่าแบบไหนสวยที่สุด", "Каждые шахматы делаются на заказ. Анна расспросит о цветах, блёстках и размере и подскажет, что будет смотреться лучше всего.") : L("Every canvas is painted to order. Tell Anna the size, colours and ideas, send your photos, and she will advise you what works best.", "แคนวาสทุกชิ้นทำตามสั่ง บอกแอนนาเรื่องขนาด สี และไอเดีย ส่งรูปของคุณ แล้วแอนนาจะแนะนำแบบที่เหมาะที่สุด", "Каждый холст пишется на заказ. Расскажи Анне размер, цвета и идеи, пришли фото, и она подскажет, что подойдёт лучше всего.")}</p>
+    <p>${bowl ? L("Seafood bowls come in different sizes, and the price depends on the size. Tell Anna what you have in mind and she will advise you.", "ชามซีฟู้ดมีหลายขนาด ราคาขึ้นอยู่กับขนาด บอกแอนนาว่าต้องการแบบไหน แอนนาจะแนะนำให้", "Чаши бывают разных размеров, цена зависит от размера. Расскажи Анне, что ты хочешь, и она подскажет.") : chess ? L("Every chess set is made to order. Anna will ask about the colours, glitter and size, and give you her advice on what looks best.", "หมากรุกทำตามสั่งทุกชุด แอนนาจะถามเรื่องสี กากเพชร และขนาด และให้คำแนะนำว่าแบบไหนสวยที่สุด", "Каждые шахматы делаются на заказ. Анна расспросит о цветах, блёстках и размере и подскажет, что будет смотреться лучше всего.") : L("Every canvas is painted to order. Tell Anna the size, colours and ideas, send your photos, and she will advise you what works best.", "แคนวาสทุกชิ้นทำตามสั่ง บอกแอนนาเรื่องขนาด สี และไอเดีย ส่งรูปของคุณ แล้วแอนนาจะแนะนำแบบที่เหมาะที่สุด", "Каждый холст пишется на заказ. Расскажи Анне размер, цвета и идеи, пришли фото, и она подскажет, что подойдёт лучше всего.")}</p>
     <a class="btn btn-ink" href="${igLink()}" target="_blank" rel="noopener" data-action="contactanna">${L("Contact Anna", "ติดต่อแอนนา", "Написать Анне")}</a>
     <p class="small-note">${L("Your message is copied, just paste it in the chat.", "คัดลอกข้อความให้แล้ว แค่วางในแชท", "Сообщение скопировано, просто вставь его в чат.")}</p></div>`;
 }
@@ -1938,9 +1944,10 @@ const STEP_VIEWS = [
       .map((sh) => card(icon(sh.id) + tr(sh, "name"), sh.id, design.shape === sh.id)).join("");
 const SIZE_CHOICES = [[30, 40], [50, 60], [60, 90], [80, 100]];
     const ROUND_CHOICES = [15, 30];
-    const sizeButtons = (cm) => { const one = (w, h, round) => { const k = 34 / Math.max(w, h), on = !!design.round === round && cm.w === w && cm.h === h; return `<button type="button" class="size-opt ${on ? "on" : ""}" data-cm-set="${w}x${h}${round ? "r" : ""}" aria-pressed="${on}"><i class="${round ? "rnd" : ""}" style="width:${(w * k).toFixed(0)}px;height:${(h * k).toFixed(0)}px"></i><b>${round ? "⌀ " + w : w + " × " + h}</b><span>cm</span></button>`; };
+    const BOARD_CHOICES = [[30, 40], [50, 60], [80, 100]];
+    const sizeButtons = (cm, board) => { const one = (w, h, round) => { const k = 34 / Math.max(w, h), on = !!design.round === round && cm.w === w && cm.h === h; return `<button type="button" class="size-opt ${on ? "on" : ""}" data-cm-set="${w}x${h}${round ? "r" : ""}" aria-pressed="${on}"><i class="${round ? "rnd" : ""}" style="width:${(w * k).toFixed(0)}px;height:${(h * k).toFixed(0)}px"></i><b>${round ? "⌀ " + w : w + " × " + h}</b><span>cm</span></button>`; };
       const L = (en, th, ru) => ({ th, ru }[ui.lang] || en);
-      return `<div class="size-grid">${SIZE_CHOICES.map(([w, h]) => one(w, h, false)).join("")}</div><span class="field-label" style="margin-top:12px;display:block">${L("Round", "ทรงกลม", "Круглые")}</span><div class="size-grid">${ROUND_CHOICES.map((w) => one(w, w, true)).join("")}</div>`; };
+      return `<div class="size-grid">${(board ? BOARD_CHOICES : SIZE_CHOICES).map(([w, h]) => one(w, h, false)).join("")}</div>${board ? "" : `<span class="field-label" style="margin-top:12px;display:block">${L("Round", "ทรงกลม", "Круглые")}</span><div class="size-grid">${ROUND_CHOICES.map((w) => one(w, w, true)).join("")}</div>`}`; };
     const sizeEditor = (title, ids, key, extra = "") => {
       const cm = design.cm || { w: 30, h: 40 };
       return `<div class="field size-box"><div class="size-prev" id="size-prev"><div class="size-rect ${design.round ? "rnd" : ""}" id="size-rect" style="aspect-ratio:${cm.w} / ${cm.h}"><b>${design.round ? "⌀ " + cm.w : cm.w + " × " + cm.h} cm</b></div></div><span class="field-label">${U("cmTitle")}</span>${sizeButtons(cm)}${extra}</div>`;
@@ -1969,12 +1976,13 @@ const SIZE_CHOICES = [[30, 40], [50, 60], [60, 90], [80, 100]];
     } else if (ui.cat === "statues") {
       body = group(U("grpGames"), byIds(["game-ttt", "game-chess", "domino-set"]), "games")+ `<p class="small-note">${U("moreSoon")}</p>`;
     } else if (ui.cat === "cutting") {
+      if (design.shape === "board-rect" && (design.round || !BOARD_CHOICES.some(([w, h]) => design.cm && design.cm.w === w && design.cm.h === h))) { design.round = false; design.cm = { w: 30, h: 40 }; }
       const cm = design.cm || { w: 30, h: 40 };
       const cupPick = group((({ th: "แท่นรองแก้วไม้", ru: "Деревянная подставка" })[ui.lang]) || "Wooden cup stand", cupOne("wood-coaster", tr(CONFIG.shapes.find((x) => x.id === "wood-coaster") || {}, "name")), "woodcup");
       const boardPick = `<h3 class="mold-group">${(({ th: "เขียงไม้", ru: "Разделочная доска" })[ui.lang]) || "Wooden cutting board"}</h3><div class="cards molds"><button type="button" class="card ${design.shape === "wood-coaster" ? "" : "on"}" data-action="mold" data-shape="board-rect"><span class="card-art">${renderPiece(merge(copy(design), { shape: "board-rect", hardware: "none" }))}</span><span class="card-name">${(({ th: "เขียง", ru: "Доска" })[ui.lang]) || "Board"}</span></button></div>`;
       if (design.shape === "wood-coaster") body = boardPick + cupPick; else
       body = boardPick + cupPick + `<div class="field size-box">
-          <span class="field-label">${U("cmTitle")}</span>${sizeButtons(cm)}
+          <span class="field-label">${U("cmTitle")}</span>${sizeButtons(cm, true)}
         </div>${(() => { const L = (en, th, ru) => ({ th, ru }[ui.lang] || en), cur = design.partial ? (design.partialSide || "top") + (design.partialAngle ? "-diag" : "") : "full"; const o = [["full", L("Resin on the whole board", "เรซิ่นทั้งแผ่น", "Смола на всей доске")], ["top", L("Top part only", "เฉพาะด้านบน", "Только верх")], ["left", L("Left part only", "เฉพาะด้านซ้าย", "Только слева")], ["right", L("Right part only", "เฉพาะด้านขวา", "Только справа")], ["top-diag", L("Top, diagonal edge", "ด้านบน ขอบเฉียง", "Верх, диагональ")], ["left-diag", L("Left, diagonal edge", "ด้านซ้าย ขอบเฉียง", "Слева, диагональ")]]; return `<div class="field"><span class="field-label">${L("Where is the resin?", "เรซิ่นอยู่ตรงไหน", "Где смола?")}</span><div class="chips">${o.map(([k, n]) => `<button type="button" class="chip ${cur === k ? "on" : ""}" data-cover="${k}">${n}</button>`).join("")}</div></div>`; })()}${field(U("customShapeCard"), `<input type="file" accept="image/*" id="shape-photo">${ui.photo ? `<img class="ref-photo" src="${ui.photo}" alt="">` : ""}`, U("customShapeNote2"))}`;
     } else if (ui.cat === "gift") {
       body = `<div class="big-cards">` + group(U("grpPhoto"), `<a class="card" href="collage.html"><span class="card-art has-photo"><img src="images/real/g-collage.jpg" alt=""></span><span class="card-name">${U("uploadPhotos")}</span></a>` + byIds(["frame-oval"]), "photo") + `</div><p class="small-note">${U("photoNote")}</p>`;
@@ -1982,8 +1990,8 @@ const SIZE_CHOICES = [[30, 40], [50, 60], [60, 90], [80, 100]];
       body = group(U("grpCups"), cupCards(), "cups") + `<p class="small-note">${U("cupsNote")}</p>`
         + group(U("grpSoap"), byIds(["soap"]), "soap")
         + group(U("grpBowls"), byIds(["bowl", "bowl-big"]), "bowls") + `<p class="small-note">${U("bowlNote")}</p>`
-        + group(U("grpTrays"), byIds(["tray-round", "tray-oval", "tray-tall"]), "trays") + `<p class="small-note">${U("traysNote")}</p>`
-        + group(U("grpLight"), byIds(["light-holder"]), "light");
+        + group(U("grpTrays"), byIds(["tray-round"]), "trays") + `<p class="small-note">${U("traysNote")}</p>`
+        ;
     }
     const refs = (CONFIG.references && CONFIG.references[ui.cat]) || [];
     const refHtml = refs.length ? `<section class="example-work"><div class="ex-head"><h3>${U("refTitle")}</h3><p>${U("refSub")}</p></div><div class="refs">${refs.map((r) => { const key = r.img.split("/").pop().replace(/\.\w+$/, ""); const pre = CONFIG.presets.find((p) => p.photo === r.img); const href = GALLERY_DESIGNS[key] ? `design.html?gallery=${key}` : pre ? `design.html?preset=${pre.id}` : ""; const img = `<img src="${r.img}" alt="" decoding="async">`; return `<figure>${href ? `<a href="${href}" class="ex-link">${img}<span class="ex-open">${U("seeDigital")}</span></a>` : img}<figcaption>${esc(r.cap)}</figcaption></figure>`; }).join("")}</div></section>` : "";
@@ -3057,7 +3065,7 @@ els.steps.addEventListener("click", (e) => {
   if (b) go(Number(b.dataset.step));
 });
 // Clear resin and ink dye: things inside (charms, flowers) come before glitter and sprinkles.
-const contactOnly = (d) => d && (d.shape === "game-chess" || d.shape === "canvas-rect");
+const contactOnly = (d) => d && (d.shape === "game-chess" || d.shape === "canvas-rect" || ((CONFIG.priceSheet && CONFIG.priceSheet.shapeAsk) || []).includes(d.shape));
 const stepOrder = () => (contactOnly(design) ? [0, 1] : design.shape === "frame-oval" ? [0, 1, INSIDE_STEP, COLOURS_STEP, GLITTER_STEP_NO, LAST] : design.style === "clear" ? [0, 1, 2, 3, 7, 6, 8, 9, 10] : design.style === "ink" ? [0, 1, 2, 3, 4, 5, 7, 6, 8, 9, 10] : null);
 function neighbour(dir) {
   const o = stepOrder();

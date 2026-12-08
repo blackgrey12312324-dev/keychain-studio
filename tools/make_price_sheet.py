@@ -38,7 +38,7 @@ lines = [
  ("5. Show prices on the website: change the cell below to YES when you want customers to see prices (NO keeps them hidden).", False),
  ("", False),
  ("Show prices in the app?", True),
- ("NO", False),
+ ("YES", False),
  ("", False),
  ("Sheets:  Base items · Styles · Glitter · Charms and flowers · Chain · Tassel · Edge · Extras · Sizes (boards and canvases)", False),
 ]
@@ -58,31 +58,36 @@ def section(s):
     if i in ("pen", "bookmark", "feather", "comb", "comb-moon", "hairpin", "blade") or i.startswith("bm-"): return "Accessories"
     if i in ("bowl", "bowl-big", "tray-round", "coaster", "soap", "wood-coaster", "coaster-set"): return "Dining and kitchen"
     return "Keychains · shapes"
-rows = [(s.get("name", s["id"]), s["id"], section(s), s.get("size") or "", P.get("shape", {}).get(s["id"], P["base"] if section(s).startswith("Keychains") else "")) for s in D["shapes"]]
-rows.append(("Letter keychain (any letter A–Z)", "LETTER", "Keychains · letters", "", P["base"]))
+KEY100 = ["heartset", "circle", "curved", "g-dolphin", "halfheart-l", "halfheart-r", "heart", "g-jelly", "g-tail", "oval", "g-paw", "square", "g-shell", "star", "g-starfish", "tag", "pick", "wing"]
+SHAPE_PRICE = {k: 100 for k in KEY100}
+SHAPE_PRICE.update({"pen": 200, "blade": 200, "hairpin": 250, "comb": 250, "comb-moon": 250, "feather": 150, "bookmark": 150, "bm-bunny": 150, "bm-cat": 150, "bm-hearts": 150, "bm-paw": 150, "bm-paws": 150, "bm-pebbles": 150, "bm-glass1": 150, "bm-glass2": 150,
+  "game-ttt": 750, "domino-set": 750, "game-chess": "ASK", "coaster": 150, "coaster-stone": 150, "coaster-set": 750, "soap": 350, "bowl": "ASK", "bowl-big": "ASK", "tray-round": 750})
+REMOVED = {"tray-oval", "tray-tall", "light-holder"}
+rows = [(s.get("name", s["id"]), s["id"], section(s), s.get("size") or "", SHAPE_PRICE.get(s["id"], "")) for s in D["shapes"] if s["id"] not in REMOVED]
+rows.append(("Letter keychain (any letter A–Z)", "LETTER", "Keychains · letters", "", 100))
 rows.sort(key=lambda r: (r[2], r[0]))
 sheet("Base items", ["Item", "ID", "Section", "Size", "Base price"], rows, [34, 20, 24, 10, 16], "Base price of each item BEFORE glitter, charms and other extras. (Boards and canvases: see the Sizes sheet too.)")
 # ---- Styles
-sheet("Styles", ["Style", "ID", "Extra price"], [("Clear (no colour)", "clear", P["style"]["clear"]), ("Smooth blend (gradient)", "gradient", P["style"]["gradient"]), ("Swirled ink", "ink", P["style"]["ink"]), ("Sea style (ocean)", "ocean", P["style"]["ocean"])], [30, 14, 16], "Added to the base price.")
+sheet("Styles", ["Style", "ID", "Extra price"], [("Clear (no colour)", "clear", 0), ("Smooth blend (gradient)", "gradient", 50), ("Swirled ink", "ink", 50), ("Sea style (ocean)", "ocean", 50)], [30, 14, 16], "Added to the base price.")
 # ---- Glitter
-gl = [(g["name"], g["id"], "") for g in D["glitters"]]
+gl = [("ANY GLITTER (flat price, counted once)", "ANY", 30)] + [(g["name"], g["id"], "") for g in D["glitters"]]
 gl += [("Gradient glitter: fine", "g-fine", ""), ("Gradient glitter: chunky", "g-chunky", ""), ("Gradient glitter: holographic", "g-holo", "")]
 gl.append(("Gold leaf flakes (foil)", "goldleaf", ""))
 sheet("Glitter", ["Glitter", "ID", "Price"], gl, [32, 14, 14], "Price when this glitter is used in a piece. Counted ONCE per colour, however much is used.")
 # ---- Charms and flowers
 groups = {"": "Other", "small": "Mini figures", "charms": "Charms", "flowers": "Pressed flowers", "paperflowers": "Paper flowers", "dried": "Dried flowers", "nature": "Nature", "trees": "Trees", "sea": "Sea shells and animals", "lights": "Lights"}
 ad = sorted(D["addins"], key=lambda a: (groups.get(a["group"], a["group"]), a["name"]))
-sheet("Charms and flowers", ["Item", "ID", "Section", "Price each"], [(a["name"], a["id"], groups.get(a["group"], a["group"]), a["price"] or "") for a in ad], [38, 20, 24, 14], "Price for ONE of this item inside a piece.")
+sheet("Charms and flowers", ["Item", "ID", "Section", "Price each"], [(a["name"], a["id"], groups.get(a["group"], a["group"]), 30) for a in ad], [38, 20, 24, 14], "Price for ONE of this item inside a piece.")
 # ---- chain, tassel, edge, extras
-sheet("Chain", ["Hardware", "ID", "Price"], [(k, k, v or "") for k, v in P["hardware"].items()], [30, 14, 14], "Key ring and chain options. (ring = plain ring, ringchain = ring with chain, ...)")
-sheet("Tassel", ["Tassel", "ID", "Price"], [(k, k, v or "") for k, v in P["tassel"].items()] + [("Ombre tassel (extra)", "ombre", P["ombre"])], [30, 14, 14])
-sheet("Edge", ["Edge", "ID", "Price"], [(k, k, v or "") for k, v in P["edge"].items()], [30, 14, 14], "Coloured or metal edge around the piece.")
-ex = [(k, k, v or "") for k, v in P["extra"].items()] + [("Customer paints on it", "paint", P["paint"]), ("Matching second keychain", "secondKeychain", P["secondKeychain"]), ("Different back side", "back-different", P["back"]["different"])]
+sheet("Chain", ["Hardware", "ID", "Price"], [(k, k, 50) for k in P["hardware"]], [30, 14, 14], "Key ring and chain options. (ring = plain ring, ringchain = ring with chain, ...)")
+sheet("Tassel", ["Tassel", "ID", "Price"], [(k, k, 0 if k == "none" else 30) for k in P["tassel"]] + [("Ombre tassel (extra)", "ombre", "")], [30, 14, 14])
+sheet("Edge", ["Edge", "ID", "Price"], [(k, k, "") for k in P["edge"]], [30, 14, 14], "Coloured or metal edge around the piece.")
+ex = [(k, k, "") for k in P["extra"]] + [("Customer paints on it", "paint", ""), ("Matching second keychain", "secondKeychain", ""), ("Different back side", "back-different", "")]
 sheet("Extras", ["Extra", "ID", "Price"], ex, [34, 18, 14])
 # ---- sizes (fixed choices)
 SZ = [(30, 40), (50, 60), (60, 90), (80, 100)]
 RD = [15, 30]
-rows = [(f"Canvas {w} × {h} cm", f"canvas-rect|{w}x{h}", "") for w, h in SZ] + [(f"Canvas ROUND ⌀ {w} cm", f"canvas-rect|{w}x{w}r", "") for w in RD] + [(f"Wooden board {w} × {h} cm", f"board-rect|{w}x{h}", "") for w, h in SZ] + [(f"Wooden board ROUND ⌀ {w} cm", f"board-rect|{w}x{w}r", "") for w in RD]
+rows = [(f"Canvas {w} × {h} cm", f"canvas-rect|{w}x{h}", "") for w, h in SZ] + [(f"Canvas ROUND ⌀ {w} cm", f"canvas-rect|{w}x{w}r", "") for w in RD] + [(f"Wooden cutting board {w} × {h} cm (fixed price, any design)", f"board-rect|{w}x{h}", {(30, 40): 500, (50, 60): 750}.get((w, h), "")) for w, h in [(30, 40), (50, 60), (80, 100)]]
 sheet("Sizes", ["Item", "ID", "Price"], rows, [36, 24, 14], "Canvases and wooden boards come in these fixed sizes only. The price here is ADDED to the base price. (Put the full price in this column and leave Base price empty, or the other way round.)")
 
 # ---- shop items (the finished pieces for sale in the shop)

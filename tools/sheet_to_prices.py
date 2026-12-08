@@ -17,7 +17,12 @@ def table(name, blank_none=False):
         out[str(i)] = num(v)
     return out
 show = str(wb["START HERE"]["A9"].value or "NO").strip().upper() == "YES"
-shape = table("Base items", True); style = table("Styles"); gl = table("Glitter"); ad = table("Charms and flowers")
+shape = table("Base items", True)
+shape_ask = []
+_ws = wb["Base items"]
+for _r in range(2, _ws.max_row + 1):
+    if str(_ws.cell(_r, _ws.max_column).value or "").strip().lower() in ("ask", "discuss", "contact"):
+        shape_ask.append(str(_ws.cell(_r, 2).value)); shape.pop(str(_ws.cell(_r, 2).value), None); style = table("Styles"); gl = table("Glitter"); ad = table("Charms and flowers")
 hw = table("Chain"); tas = table("Tassel"); edge = table("Edge"); ex = table("Extras"); size = table("Sizes")
 shop = {}
 ws = wb["Shop items"]
@@ -39,7 +44,7 @@ P = {
   "show": show, "shape": shape, "style": style, "glitter": gl, "addin": ad,
   "hardware": hw, "tassel": {k: v for k, v in tas.items() if k != "ombre"}, "ombre": tas.get("ombre", 0),
   "edge": edge, "paint": ex.get("paint", 0), "secondKeychain": ex.get("secondKeychain", 0), "backDifferent": ex.get("back-different", 0),
-  "extra": {k: v for k, v in ex.items() if k not in ("paint", "secondKeychain", "back-different")}, "size": size, "shop": shop,
+  "extra": {k: v for k, v in ex.items() if k not in ("paint", "secondKeychain", "back-different")}, "size": size, "shop": shop, "shapeAsk": shape_ask, "glitterAny": gl.pop("ANY", 0),
 }
 js = "/* GENERATED from Resincraftcode-PRICES.xlsx by tools/sheet_to_prices.py - do not edit by hand */\nCONFIG.priceSheet = " + json.dumps(P, indent=1, ensure_ascii=False) + ";\n"
 js += "if (CONFIG.priceSheet) { CONFIG.showPrices = CONFIG.priceSheet.show; }\n"
