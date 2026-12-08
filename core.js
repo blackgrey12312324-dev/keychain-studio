@@ -215,7 +215,7 @@ function renderChrome() {
     const dr = document.createElement("aside");
     dr.id = "cart-drawer"; dr.className = "cart-drawer";
     dr.innerHTML = `<div class="cart-back" data-cart-close></div><div class="cart-panel"><div class="cart-head"><h2>Your cart</h2><button type="button" data-cart-close aria-label="Close">✕</button></div><ul class="cart-list"></ul>
-      <div class="cart-actions" hidden><a class="btn btn-ink wide" href="${igLink()}" target="_blank" rel="noopener" data-cart-dm>Send the order to Anna on Instagram</a><button type="button" class="btn btn-line wide" data-cart-copy>Copy the order text</button><button type="button" class="btn btn-line small" data-cart-clear>Empty the cart</button><p class="small-note">The order text is copied when you tap Send. Paste it into the chat.</p></div></div>`;
+      <p class="pay-note" data-i18n-skip>💛 After you send your order, Anna confirms the price and sends payment details (PromptPay QR or bank transfer) in the chat. Your piece is started once the payment is received.</p><div class="cart-actions" hidden><a class="btn btn-ink wide" href="${igLink()}" target="_blank" rel="noopener" data-cart-dm>Send the order to Anna on Instagram</a><button type="button" class="btn btn-line wide" data-cart-copy>Copy the order text</button><button type="button" class="btn btn-line small" data-cart-clear>Empty the cart</button><p class="small-note">The order text is copied when you tap Send. Paste it into the chat.</p></div></div>`;
     document.body.appendChild(dr);
   }
   renderCart();
