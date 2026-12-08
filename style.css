@@ -1612,3 +1612,8 @@ body[data-page="design"] .cards.presets, .cards:has(.rl-pair) { grid-template-co
 .buy.ask .btn { text-decoration: none; }
 .ask-badge { display: inline-block; margin: 2px 0 8px; padding: 3px 12px; border-radius: 999px; background: #FFE9D6; color: #B25A1F; font: 600 .8rem Jost, sans-serif; border: 1px solid #E8934A; }
 .pay-note { margin: 10px 4px; padding: 10px 12px; border-radius: 12px; background: #FFF6EC; border: 1px solid #F2D2B0; color: #5a4632; font-size: .86rem; line-height: 1.4; }
+
+.plus { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: #E3F2F3; color: #0E5F73; font: 700 .76rem Jost, sans-serif; white-space: nowrap; vertical-align: middle; }
+.price-hint { display: inline-flex; align-items: center; gap: 6px; margin: 4px 0 12px; padding: 8px 14px; border-radius: 999px; background: #FFF6EC; border: 1px solid #F2D2B0; color: #5a4632; font-size: .92rem; }
+.price-hint small { color: #8a755d; }
+.tick .plus { margin-right: 8px; }

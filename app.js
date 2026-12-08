@@ -211,6 +211,11 @@ function priceOf(d, lang = ui.lang) {
   return { lines, total: lines.reduce((s, l) => s + l[1], 0) };
 }
 
+// "+฿30" tag shown next to an option the customer can add
+const SH = () => CONFIG.priceSheet;
+function plus(v) { return SHOW_PRICES && SH() && v ? `<span class="plus">+${CONFIG.currency}${Number(v).toLocaleString("en-US")}</span>` : ""; }
+const addinPrice = (a) => { const S = SH(); return S ? (S.addin[a.id] != null ? S.addin[a.id] : a.price || 0) : a.price || 0; };
+
 function hashText(s) {
   let h = 5381;
   for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
@@ -2025,7 +2030,7 @@ const SIZE_CHOICES = [[30, 40], [50, 60], [60, 90], [80, 100]];
       applyPicked(d);
       return `<button type="button" class="card ${design.style === st ? "on" : ""}" aria-pressed="${design.style === st}" data-set="style" data-value="${st}">
         <span class="card-art">${renderPiece(d)}</span>
-        <span class="card-name">${lab("style", st)}</span>
+        <span class="card-name">${lab("style", st)} ${plus(SH() && SH().style[st])}</span>
         <span class="card-text">${lab("styleText", st)}</span>
       </button>`;
     }).join("")}</div>`,
@@ -2086,7 +2091,7 @@ const SIZE_CHOICES = [[30, 40], [50, 60], [60, 90], [80, 100]];
       `<button type="button" class="chip ${current === v ? "on" : ""}" aria-pressed="${current === v}" data-pour="${key}" data-value="${v}">${U(group)[v]}</button>`).join("")}</div>`;
     return `
     <h2>${U("sGlH")}</h2>
-    <p class="hint">${U("sGlP")}</p>
+    <p class="hint">${U("sGlP")}</p>${SHOW_PRICES && SH() && SH().glitterAny ? `<p class="price-hint">✨ ${(({ th: "เพิ่มกากเพชร", ru: "Добавить блёстки" })[ui.lang]) || "Adding glitter"}: ${plus(SH().glitterAny)} <small>${(({ th: "ครั้งเดียว ไม่ว่าจะใส่เท่าไร", ru: "один раз, сколько бы ни было" })[ui.lang]) || "once, however much you use"}</small></p>` : ""}
     ${field(U("glSize"), `<div class="chips brush-sizes">${["s", "m", "l"].map((v) => `<button type="button" class="chip brush ${ui.pour.size === v ? "on" : ""}" aria-pressed="${ui.pour.size === v}" data-pour="size" data-value="${v}"><span class="brush-dot" style="width:${{ s: 6, m: 16, l: 30 }[v]}px;height:${{ s: 6, m: 16, l: 30 }[v]}px"></span>${U("glSz")[v]}</button>`).join("")}</div>`)}
     <div class="gl-grid">${grid}</div>
     ${cur ? `<p class="gl-hint">${U("glHint", { name: glitterName(cur) })}</p>` : ""}
@@ -2113,7 +2118,8 @@ const SIZE_CHOICES = [[30, 40], [50, 60], [60, 90], [80, 100]];
       <div class="field"><span class="field-label">${U("photoY")}</span><input type="range" min="-150" max="150" step="2" value="${design.photo.y}" data-set="photo.y" data-num="1"></div>
       <button type="button" class="btn btn-line small" data-action="photooff">${U("photoRemove")}</button>` : ""}`, U("photoNote2"))}
 `;
-    const decoPick = `<div class="field"><span class="field-label">${U("decoQ")}</span><div class="cards deco-cards">
+    const eachPrice = (() => { const S = SH(); if (!SHOW_PRICES || !S) return ""; const v = Object.values(S.addin).filter((n) => n > 0); return v.length ? `<p class="price-hint">${(({ th: "ของแต่ละชิ้นที่ใส่", ru: "Каждый добавленный предмет" })[ui.lang]) || "Each item you add"}: ${plus(Math.min(...v))}</p>` : ""; })();
+    const decoPick = `${eachPrice}<div class="field"><span class="field-label">${U("decoQ")}</span><div class="cards deco-cards">
       <button type="button" class="card deco ${design.deco === "natural" ? "on" : ""}" data-action="deco" data-id="natural"><span class="deco-pics charms-pics"><i><img src="images/sea/starfish.png" alt=""></i><i><img src="images/sea/shell-scallop.png" alt=""></i><i><img src="images/flowers/pink.png" alt=""></i><i><img src="images/dried/lavender.png" alt=""></i></span><span class="card-name">${U("decoNat")}</span><span class="card-text">${U("decoNatP")}</span></button>
       <button type="button" class="card deco ${design.deco === "charms" ? "on" : ""}" data-action="deco" data-id="charms"><span class="deco-pics charms-pics"><i><img src="images/small/frog-green.png" alt=""></i><i><img src="images/small/crown-gold.png" alt=""></i><i><img src="images/small/butterfly-teal.png" alt=""></i><i><img src="images/small/rose-pink.png" alt=""></i></span><span class="card-name">${U("decoCharm")}</span><span class="card-text">${U("decoCharmP")}</span></button></div></div>`;
     const decoPick2 = isCup(design.shape) ? decoPick.replace(/<button type="button" class="card deco[^"]*" data-action="deco" data-id="charms">[\s\S]*?<\/button>/, "") : decoPick;
@@ -2130,7 +2136,7 @@ const SIZE_CHOICES = [[30, 40], [50, 60], [60, 90], [80, 100]];
         a = CONFIG.addins.find((x) => x.id === cur) || a0;
         const dots = F.random ? "" : F.ids.map((id, i) => `<button type="button" class="fam-dot ${F.thumb ? "thumb" : ""} ${cur === id ? "on" : ""}" style="background:${F.thumb ? `#fff url(${(CONFIG.addins.find((x) => x.id === id) || {}).img}) center/contain no-repeat` : F.cols[i]}" data-action="variant" data-fam="${fk}" data-id="${id}" aria-label="${esc(F.name)} ${i + 1}"></button>`).join("");
         const sel0 = design.addins[a.id], on0 = !!sel0;
-        return `<div class="addin ${on0 ? "on" : ""}"><button type="button" class="addin-head" data-action="addin" data-id="${a.id}" aria-pressed="${on0}"><span class="em" style="background:#E9F1F0 url(${a.img}) center/contain no-repeat"></span><span class="nm">${tr({ name: F.name, name_th: (PHRASES.th || {})[F.name], name_ru: (PHRASES.ru || {})[F.name] }, "name")}</span><span class="tick">${on0 ? U("added") : U("add")}</span></button>${F.random ? "" : `<div class="fam-dots"><span class="small-note">${F.thumb ? U("pickKind") : U("pickColour")}</span>${dots}</div>`}</div>`;
+        return `<div class="addin ${on0 ? "on" : ""}"><button type="button" class="addin-head" data-action="addin" data-id="${a.id}" aria-pressed="${on0}"><span class="em" style="background:#E9F1F0 url(${a.img}) center/contain no-repeat"></span><span class="nm">${tr({ name: F.name, name_th: (PHRASES.th || {})[F.name], name_ru: (PHRASES.ru || {})[F.name] }, "name")}</span><span class="tick">${plus(SH() && addinPrice(a))}${on0 ? U("added") : U("add")}</span></button>${F.random ? "" : `<div class="fam-dots"><span class="small-note">${F.thumb ? U("pickKind") : U("pickColour")}</span>${dots}</div>`}</div>`;
       }
       const sel = design.addins[a.id];
       const reason = blockedReason(a.id, design);
@@ -2140,7 +2146,7 @@ const SIZE_CHOICES = [[30, 40], [50, 60], [60, 90], [80, 100]];
         <button type="button" class="addin-head" data-action="addin" data-id="${a.id}" aria-pressed="${on}" ${reason ? "disabled" : ""}>
           <span class="em" data-drag="${a.id}" title="${esc(U("dropHint"))}" style="background:#E9F1F0 url(${a.img}) center/contain no-repeat"></span>
           <span class="nm">${tr(a, "name")}${POKE_GROUPS.includes(a.group) ? `<small class="poke">${U("poke3d")}</small>` : ""}</span>
-          <span class="tick">${on ? U("added") : U("add")}</span>
+          <span class="tick">${plus(addinPrice(a))}${on ? U("added") : U("add")}</span>
         </button>
         ${reason ? `<p class="why">${reason}</p>` : ""}
         ${body}
@@ -2201,7 +2207,7 @@ const RANK = ["sea", "metalsea", "seaanimals", "small", "charms", "flowers", "dr
       `<button type="button" class="chip ${design.metal === v ? "on" : ""}" aria-pressed="${design.metal === v}" data-set="metal" data-value="${v}"><span class="dot" style="background:linear-gradient(135deg, ${METALS[v][0]}, ${METALS[v][1]})"></span>${lab("metal", v)}</button>`).join("")}</div>`)}
     ${field(U("type"), `<div class="cards">${["none", "ringchain"].map((v) => {
       return `<button type="button" class="card ${design.hardware === v ? "on" : ""}" aria-pressed="${design.hardware === v}" data-set="hardware" data-value="${v}">
-        <span class="card-name">${lab("hardware", v)}</span><span class="card-text">${lab("hardwareTip", v)}</span></button>`;
+        <span class="card-name">${lab("hardware", v)} ${plus(SH() && SH().hardware[v])}</span><span class="card-text">${lab("hardwareTip", v)}</span></button>`;
     }).join("")}</div>`)}`,
 
   // 10 Tassel
@@ -2211,7 +2217,7 @@ const RANK = ["sea", "metalsea", "seaanimals", "small", "charms", "flowers", "dr
     <h2>${U("s8h")}</h2>
     <p class="hint">${U("s8p")}</p>
     ${field(U("realTassels"), `<div class="gl-grid">${CONFIG.tassels.map((x) =>
-      `<button type="button" class="gl ${tt.photo === x.id && tt.type !== "none" ? "on" : ""}" aria-pressed="${tt.photo === x.id}" data-action="tassel" data-id="${x.id}"><span class="gl-img tas-img"><img src="images/tassels/${x.id}.png" alt=""></span><span class="gl-name">${x.name}</span></button>`).join("")}</div>`)}
+      `<button type="button" class="gl ${tt.photo === x.id && tt.type !== "none" ? "on" : ""}" aria-pressed="${tt.photo === x.id}" data-action="tassel" data-id="${x.id}"><span class="gl-img tas-img"><img src="images/tassels/${x.id}.png" alt=""></span><span class="gl-name">${x.name}${plus(SH() && (SH().tassel.silk || SH().tassel.cotton))}</span></button>`).join("")}</div>`)}
     ${tt.type !== "none" ? `<button type="button" class="btn btn-line small" data-action="notassel">${U("noTassel")}</button>` : ""}`;
   },
 
