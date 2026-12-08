@@ -105,8 +105,11 @@ KEYCH = {"pink-heartbeat", "golden-hour", "andaman-bloom", "froggy-pond", "phuke
 rows = []
 for it in SHOP:
     k = it["key"]; pr, sz = PRE.get(k, (150, "") if k in KEYCH else ("", ""))
-    rows.append((it["name"], k, it["sec"] if it["sec"] != "preset" else "Ready-made keychain", sz, pr))
-ws = sheet("Shop items", ["Item", "ID", "Section", "Size (shown in the shop)", "Price"], rows, [44, 24, 26, 24, 14], "The finished pieces for sale in the shop. Price and size are shown on the shop card. Leave the price empty to show no price. Type ASK to show Discuss with Anna instead of a price.")
-for r in range(3, ws.max_row + 1): ws.cell(r, 4).fill = Y
+    SOLD = {"g-gold-chess", "g-sea-wide", "g-canvas"}
+    rows.append((it["name"], k, it["sec"] if it["sec"] != "preset" else "Ready-made keychain", sz, pr, "Sold out" if k in SOLD else "Available"))
+ws = sheet("Shop items", ["Item", "ID", "Section", "Size (shown in the shop)", "Price", "Status"], rows, [44, 24, 26, 24, 14, 14], "The finished pieces for sale in the shop. Price and size are shown on the shop card. Leave the price empty to show no price. Type ASK to show Discuss with Anna instead of a price.")
+dvs = DataValidation(type="list", formula1='"Available,Sold out"', allow_blank=False); ws.add_data_validation(dvs)
+for r in range(3, ws.max_row + 1):
+    ws.cell(r, 4).fill = Y; ws.cell(r, 5).fill = Y; ws.cell(r, 6).fill = Y; ws.cell(r, 5).number_format = '#,##0" ฿"'; dvs.add(ws.cell(r, 6))
 wb.save(OUT)
 print("saved", OUT)

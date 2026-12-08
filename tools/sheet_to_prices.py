@@ -30,16 +30,18 @@ for r in range(3, ws.max_row + 1):
     k = ws.cell(r, 2).value
     if not k: continue
     raw = ws.cell(r, 5).value; ask = str(raw or "").strip().lower() in ("ask", "discuss", "contact")
+    sold = str(ws.cell(r, 6).value or "").strip().lower() in ("sold out", "sold", "unavailable")
     pr = 0 if ask else num(raw); sz = str(ws.cell(r, 4).value or "").strip()
-    if pr or sz or ask: shop[str(k)] = {"price": pr, "size": sz, "ask": ask}
+    if pr or sz or ask or sold: shop[str(k)] = {"price": pr, "size": sz, "ask": ask, "sold": sold}
 shop = {}
 ws = wb["Shop items"]
 for r in range(3, ws.max_row + 1):
     k = ws.cell(r, 2).value
     if not k: continue
     raw = ws.cell(r, 5).value; ask = str(raw or "").strip().lower() in ("ask", "discuss", "contact")
+    sold = str(ws.cell(r, 6).value or "").strip().lower() in ("sold out", "sold", "unavailable")
     pr = 0 if ask else num(raw); sz = str(ws.cell(r, 4).value or "").strip()
-    if pr or sz or ask: shop[str(k)] = {"price": pr, "size": sz, "ask": ask}
+    if pr or sz or ask or sold: shop[str(k)] = {"price": pr, "size": sz, "ask": ask, "sold": sold}
 P = {
   "show": show, "shape": shape, "style": style, "glitter": gl, "addin": ad,
   "hardware": hw, "tassel": {k: v for k, v in tas.items() if k != "ombre"}, "ombre": tas.get("ombre", 0),

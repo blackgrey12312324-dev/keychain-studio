@@ -219,232 +219,284 @@ CONFIG.priceSheet = {
   "g-fruit-bowl": {
    "price": 1000.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-tail": {
    "price": 1500.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-canvas": {
    "price": 7000.0,
    "size": "80 × 100 cm",
-   "ask": false
+   "ask": false,
+   "sold": true
   },
   "g-round": {
    "price": 700.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-coaster-sea": {
    "price": 150.0,
    "size": "1 cup stand",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-paddle": {
    "price": 300.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-bookmark": {
    "price": 150.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-platter": {
    "price": 1500.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-sea-shells": {
    "price": 500.0,
    "size": "30 × 40 cm",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "pink-heartbeat": {
    "price": 150.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "golden-hour": {
    "price": 150.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "andaman-bloom": {
    "price": 150.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "froggy-pond": {
    "price": 150.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "phuket-shoreline": {
    "price": 150.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-key-w": {
    "price": 150.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-round-pendant": {
    "price": 150.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-key-es": {
    "price": 150.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-key-e": {
    "price": 150.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-key-a-star": {
    "price": 150.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-key-k": {
    "price": 150.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-key-tail": {
    "price": 150.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-purple-pen": {
    "price": 250.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-pen-blue": {
    "price": 250.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-pen-ink": {
    "price": 250.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-pen": {
    "price": 250.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-domino": {
    "price": 750.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-chess-sand": {
    "price": 350.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-wood-ocean-stand": {
    "price": 450.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-coaster-ink": {
    "price": 200.0,
    "size": "per cup stand",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-coaster-stone": {
    "price": 200.0,
    "size": "per cup stand",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-paint1": {
    "price": 350.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-ruffle-bowl": {
    "price": 450.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-lychee-bowl": {
    "price": 450.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-nuts-dish": {
    "price": 450.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-tealight": {
    "price": 100.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-pinkboard": {
    "price": 2000.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-tree": {
    "price": 2700.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-sea-wide": {
    "price": 10000.0,
    "size": "100 × 80 cm",
-   "ask": false
+   "ask": false,
+   "sold": true
   },
   "g-beach-lounger": {
    "price": 250.0,
    "size": "15 × 15 cm",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-paint3": {
    "price": 500.0,
    "size": "30 × 40 cm",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-paint4": {
    "price": 500.0,
    "size": "30 × 40 cm",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-plum": {
    "price": 1500.0,
    "size": "⌀ 30 cm",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-feather-canvas": {
    "price": 500.0,
    "size": "100 × 40 cm",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-night-round": {
    "price": 750.0,
    "size": "⌀ 15 cm",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-night-coaster": {
    "price": 100.0,
    "size": "",
-   "ask": false
+   "ask": false,
+   "sold": false
   },
   "g-birthday-canvas": {
    "price": 0,
    "size": "Made to order",
-   "ask": true
+   "ask": true,
+   "sold": false
+  },
+  "g-gold-chess": {
+   "price": 0,
+   "size": "Made to order",
+   "ask": true,
+   "sold": true
   }
  },
  "shapeAsk": [

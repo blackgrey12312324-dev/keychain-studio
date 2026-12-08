@@ -53,6 +53,7 @@ function buyBtns(id, name, img, section) {
   const key = (img || "").split("/").pop().replace(/\.\w+$/, "");
   const dig = DIGITAL.includes(key) && section !== "preset" ? `<a class="dig-link" href="design.html?gallery=${key}">${t("shop.digital", null)}</a>` : "";
   const sp = (CONFIG.priceSheet && CONFIG.priceSheet.shop || {})[key];
+  if (sp && sp.sold) return `<div class="buy ask sold"><div class="shop-price"><b class="sold">${({ th: "ขายหมดแล้ว", ru: "Продано" }[ui.lang]) || "Sold out"}</b>${sp.size ? `<span>${esc(sp.size)}</span>` : ""}</div><a class="btn btn-line small" href="${igLink()}" target="_blank" rel="noopener" data-askmsg="${esc(name)} (sold out, can you make a similar one?)">${({ th: "ขอแบบคล้ายกัน", ru: "Заказать похожий" }[ui.lang]) || "Ask for a similar one"}</a></div>`;
   if (sp && sp.ask) return `<div class="buy ask"><div class="shop-price"><b class="ask">${({ th: "ปรึกษากับแอนนา", ru: "Обсудить с Анной" }[ui.lang]) || "Discuss with Anna"}</b>${sp.size ? `<span>${esc(sp.size)}</span>` : ""}</div><a class="btn btn-ink small" href="${igLink()}" target="_blank" rel="noopener" data-askmsg="${esc(name)}">${({ th: "ติดต่อแอนนา", ru: "Написать Анне" }[ui.lang]) || "Contact Anna"}</a></div>`;
   const tag = sp ? `<div class="shop-price">${sp.price ? `<b>${CONFIG.currency}${sp.price.toLocaleString("en-US")}</b>` : ""}${sp.size ? `<span>${esc(sp.size)}</span>` : ""}</div>` : "";
   const pr = sp && sp.price ? ` data-price="${sp.price}"` : "";

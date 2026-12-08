@@ -1617,3 +1617,4 @@ body[data-page="design"] .cards.presets, .cards:has(.rl-pair) { grid-template-co
 .price-hint { display: inline-flex; align-items: center; gap: 6px; margin: 4px 0 12px; padding: 8px 14px; border-radius: 999px; background: #FFF6EC; border: 1px solid #F2D2B0; color: #5a4632; font-size: .92rem; }
 .price-hint small { color: #8a755d; }
 .tick .plus { margin-right: 8px; }
+.shop-price b.sold { font-size: 1rem; color: #8A5A5A; background: #F3E4E4; border-radius: 999px; padding: 3px 12px; }
