@@ -2255,6 +2255,22 @@ function brushColor() {
   if (ui.brush.color) return ui.brush.color;
   return ui.brush.tool === "gold" ? "#D4AF37" : design.style === "clear" ? "#29B7A3" : design.colors[0];
 }
+// controls shown under the big piece while the colours, ink, gradient or sea are being set
+function detailTools() {
+  const L = (en, th, ru) => ({ th, ru }[ui.lang] || en);
+  const nextBtn = `<button type="button" class="btn btn-ink wide" data-fullnext>${L("Next step →", "ขั้นตอนถัดไป →", "Дальше →")}</button>`;
+  const k = design.ink, st = design.style;
+  const chipRow = (title, html) => `<div class="dt-row"><span class="dt-title">${title}</span>${html}</div>`;
+  if (st === "ink") {
+    const cols = design.picked.map((hex, i) => `<button type="button" class="slot ${ui.inkCol === i ? "on" : ""}" data-action="inkcol" data-i="${i}"><span class="blob" style="background:${hex}"></span>${esc(colorName(hex))}</button>`).join("");
+    const sizes = ["s", "m", "l"].map((v) => `<button type="button" class="chip brush ${design.inkSize === v ? "on" : ""}" data-set="inkSize" data-value="${v}"><span class="brush-dot" style="width:${{ s: 8, m: 16, l: 28 }[v]}px;height:${{ s: 8, m: 16, l: 28 }[v]}px"></span>${U("glSz")[v]}</button>`).join("");
+    const flow = ["spread", "tight"].map((v) => `<button type="button" class="chip ${k.flow === v ? "on" : ""}" data-set="ink.flow" data-value="${v}">${U(v === "spread" ? "inkFlowWide" : "inkFlowTight")}</button>`).join("");
+    return `<div class="detail-tools">${chipRow(L("Colour", "สี", "Цвет"), `<div class="slots ink-colours">${cols}</div>`)}${chipRow(L("Size", "ขนาด", "Размер"), `<div class="chips brush-sizes">${sizes}</div>`)}${chipRow(L("Flow", "การไหล", "Растекание"), `<div class="chips">${flow}</div>`)}<div class="dt-row"><button type="button" class="btn btn-line small" data-action="inkundo" ${design.inkDrops.length ? "" : "disabled"}>${U("glUndo")}</button><button type="button" class="btn btn-line small" data-action="inkclear" ${design.inkDrops.length ? "" : "disabled"}>${U("inkClear")}</button><span class="small-note">${U("inkDropNote")}</span></div>${nextBtn}</div>`;
+  }
+  if (st === "gradient") return `<div class="detail-tools">${chipRow(U("direction"), chips("gradient.direction", "direction", design.gradient.direction))}${nextBtn}</div>`;
+  if (st === "ocean") { const o = design.ocean; return `<div class="detail-tools">${chipRow(U("sand"), chips("ocean.sand", "sand", o.sand, ["low", "middle", "high"]))}${chipRow(U("waveSize"), chips("ocean.size", "waveSize", o.size))}${chipRow(U("waveDir"), chips("ocean.dir", "waveDir", o.dir))}${nextBtn}</div>`; }
+  return "";
+}
 function renderStudioTools() {
   const box = els.studioTools;
   if (!ui.full) { box.innerHTML = ""; return; }
@@ -2262,6 +2278,7 @@ function renderStudioTools() {
   const seg = (action, val, cur, label) => `<button type="button" class="chip ${cur === val ? "on" : ""}" aria-pressed="${cur === val}" data-tool="${action}" data-value="${val}">${label}</button>`;
   const cols = [...new Set([...design.colors, "#FFFFFF", "#D4AF37", ...CONFIG.colors.map((c) => c.hex)].map((c) => c.toUpperCase()))];
   const bc = brushColor().toUpperCase();
+  if (ui.step === DETAILS_STEP) { box.innerHTML = detailTools(); return; }
   const gl = ui.step === GLITTER_STEP && design.style !== "ocean";
   const zoom = `<label class="zoom"><span>${B("zoom")}</span><input type="range" min="1" max="4" step="0.25" value="${ui.zoom}" data-tool="zoom" aria-label="${B("zoom")}"></label>`;
   if (!gl) { box.innerHTML = `<div class="tool-row">${zoom}</div>`; return; }
@@ -2275,6 +2292,7 @@ function renderStudioTools() {
       <button type="button" class="btn btn-line small" data-action="glundo" ${ui.pourHistory.length ? "" : "disabled"}>${U("glUndo")}</button>
       <button type="button" class="btn btn-line small" data-action="glclear" ${design.crush.length ? "" : "disabled"}>${U("glClear")}</button>
     </div>
+    <button type="button" class="btn btn-ink wide" data-fullnext>${({ th: "ขั้นตอนถัดไป →", ru: "Дальше →" })[ui.lang] || "Next step →"}</button>
     ${zoom}`;
 }
 
@@ -2427,6 +2445,8 @@ function go(step) {
   if (ui.step > 1) ui.chosen = true;
   ui.visited.add(ui.step);
   render();
+  const wantFull = !ui.full && !contactOnly(design) && !isGame(design.shape) && ((ui.step === DETAILS_STEP && ((design.style === "ink" && design.picked.length > 0) || design.style === "gradient" || design.style === "ocean")) || (ui.step === GLITTER_STEP && design.style !== "ocean"));
+  if (wantFull) setFull(true);
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const top = document.querySelector(".studio").getBoundingClientRect().top + window.scrollY - (window.innerWidth < 900 ? els.stage.offsetHeight : 0) - 8;
   window.scrollTo({ top: Math.max(0, Math.min(window.scrollY, top)), behavior: reduce ? "auto" : "smooth" });
@@ -3030,6 +3050,12 @@ function setFull(on) {
   if (on) $("done").focus();
 }
 els.studioTools.addEventListener("click", (e) => {
+  if (e.target.closest("[data-fullnext]")) { setFull(false); go(neighbour(1)); e.stopPropagation(); return; }
+  const px = e.target.closest("[data-set], [data-action^='ink']");
+  if (px && ui.step === DETAILS_STEP && !px.disabled) {
+    const tmp = px.cloneNode(true); tmp.hidden = true; els.panel.appendChild(tmp); tmp.click(); tmp.remove();
+    renderPreview(); renderStudioTools(); e.stopPropagation(); return;
+  }
   const gb = e.target.closest("[data-glitter], [data-pour], [data-action]");
   if (gb && !gb.disabled) {
     if (gb.dataset.glitter) { ui.pour.id = ui.pour.id === gb.dataset.glitter ? "" : gb.dataset.glitter; }
