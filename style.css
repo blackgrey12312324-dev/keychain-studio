@@ -1635,3 +1635,5 @@ body[data-page="design"] .cards.presets, .cards:has(.rl-pair) { grid-template-co
 .stage.full .stage-tools { display: none !important; }
 body.locked .site-header, body.locked footer.bar, body.locked .nav-row { display: none !important; }
 .detail-tools .btn.wide { justify-self: stretch; }
+.no-call { display: block; color: #8a755d; font-size: .78rem; margin-top: 2px; }
+.contact-card .no-call { display: inline; margin-left: 6px; }

@@ -207,7 +207,7 @@ CONFIG.priceSheet = {
  "size": {
   "canvas-rect|30x40": 700.0,
   "canvas-rect|50x60": 2000.0,
-  "canvas-rect|60x90": 8000.0,
+  "canvas-rect|60x90": 9000.0,
   "canvas-rect|80x100": 11000.0,
   "canvas-rect|15x15r": 1200.0,
   "canvas-rect|30x30r": 3800.0,

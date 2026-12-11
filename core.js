@@ -215,7 +215,7 @@ function renderChrome() {
     const dr = document.createElement("aside");
     dr.id = "cart-drawer"; dr.className = "cart-drawer";
     dr.innerHTML = `<div class="cart-back" data-cart-close></div><div class="cart-panel"><div class="cart-head"><h2>Your cart</h2><button type="button" data-cart-close aria-label="Close">✕</button></div><ul class="cart-list"></ul>
-      <p class="pay-note" data-i18n-skip>💛 After you send your order, Anna confirms the price and sends payment details (PromptPay QR or bank transfer) in the chat. Your piece is started once the payment is received.${CONFIG.phone ? ` Questions? Call or text <a href="tel:${CONFIG.phone}">${CONFIG.phone}</a>.` : ""}</p><div class="cart-actions" hidden><a class="btn btn-ink wide" href="${igLink()}" target="_blank" rel="noopener" data-cart-dm>Send the order to Anna on Instagram</a><button type="button" class="btn btn-line wide" data-cart-copy>Copy the order text</button><button type="button" class="btn btn-line small" data-cart-clear>Empty the cart</button><p class="small-note">The order text is copied when you tap Send. Paste it into the chat.</p></div></div>`;
+      <p class="pay-note" data-i18n-skip>🚚 Delivery in Phuket is by Grab, please send your address with the order. Outside Phuket, contact Anna and we will agree how to send it.</p><p class="pay-note" data-i18n-skip>💛 After you send your order, Anna confirms the price and sends payment details (PromptPay QR or bank transfer) in the chat. Your piece is started once the payment is received.${CONFIG.phone ? ` Questions? Text <a href="tel:${CONFIG.phone}">${CONFIG.phone}</a> (no calls please, calls only if scheduled).` : ""}</p><div class="cart-actions" hidden><a class="btn btn-ink wide" href="${igLink()}" target="_blank" rel="noopener" data-cart-dm>Send the order to Anna on Instagram</a><button type="button" class="btn btn-line wide" data-cart-copy>Copy the order text</button><button type="button" class="btn btn-line small" data-cart-clear>Empty the cart</button><p class="small-note">The order text is copied when you tap Send. Paste it into the chat.</p></div></div>`;
     document.body.appendChild(dr);
   }
   renderCart();
@@ -239,7 +239,7 @@ function renderChrome() {
           <a href="https://www.instagram.com/${CONFIG.instagram}/" target="_blank" rel="noopener">Instagram</a>
           <a href="${CONFIG.facebook}" target="_blank" rel="noopener">Facebook</a>
           <a href="${igLink()}" target="_blank" rel="noopener">${H("contact")}</a>
-          ${CONFIG.phone ? `<a href="tel:${CONFIG.phone}">📞 ${CONFIG.phone.replace(/^\+66(\d)(\d{4})(\d{4})$/, "+66 $1$2 $3")}</a>` : ""}
+          ${CONFIG.phone ? `<a href="tel:${CONFIG.phone}">📞 ${CONFIG.phone.replace(/^\+66(\d)(\d{4})(\d{4})$/, "+66 $1$2 $3")}</a><small class="no-call">${({ th: "(ไม่รับสาย โทรเฉพาะที่นัดหมาย)", ru: "(без звонков, только по договорённости)" }[ui.lang]) || "(no calls, text only. Calls only if scheduled)"}</small>` : ""}
         </div>
       </div>
       <p class="foot-small">© ${new Date().getFullYear()} ${CONFIG.shopName}. Handmade in Phuket.</p>`;

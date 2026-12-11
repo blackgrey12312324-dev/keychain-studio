@@ -87,7 +87,7 @@ sheet("Extras", ["Extra", "ID", "Price"], ex, [34, 18, 14])
 # ---- sizes (fixed choices)
 SZ = [(30, 40), (50, 60), (60, 90), (80, 100)]
 RD = [15, 30]
-CP = {(30, 40): 700, (50, 60): 2000, (60, 90): 8000, (80, 100): 11000}
+CP = {(30, 40): 700, (50, 60): 2000, (60, 90): 9000, (80, 100): 11000}
 RP = {15: 1200, 30: 3800}
 rows = [(f"Canvas {w} × {h} cm", f"canvas-rect|{w}x{h}", CP.get((w, h), "")) for w, h in SZ] + [(f"Canvas ROUND ⌀ {w} cm", f"canvas-rect|{w}x{w}r", RP[w]) for w in RD] + [(f"Wooden cutting board {w} × {h} cm (fixed price, any design)", f"board-rect|{w}x{h}", {(30, 40): 500, (50, 60): 750}.get((w, h), "")) for w, h in [(30, 40), (50, 60), (80, 100)]]
 sheet("Sizes", ["Item", "ID", "Price"], rows, [36, 24, 14], "Canvases and wooden boards come in these fixed sizes only. The price here is ADDED to the base price. (Put the full price in this column and leave Base price empty, or the other way round.)")
