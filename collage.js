@@ -49,7 +49,7 @@ function chip(on, attr, label) { return `<button type="button" class="chip ${on 
 function render() {
   const it = S.items[S.sel];
   const root = document.getElementById("collage");
-  root.innerHTML = `<section class="section"><h1>${L("title")}</h1><p class="lead">${L("sub")}</p><div class="contact-card slim"><b>${({ th: "ปรึกษารายละเอียดกับแอนนา", ru: "Обсудите детали с Анной" }[ui.lang]) || "Discuss the details with Anna"}</b><span>${({ th: "แอนนาจะแนะนำขนาด สี และการจัดวางที่สวยที่สุดให้คุณ", ru: "Анна подскажет размер, цвета и расположение, которые будут смотреться лучше всего" }[ui.lang]) || "Anna will advise the size, colours and layout that look best."}</span><a class="btn btn-ink small" href="${igLink()}" target="_blank" rel="noopener">${({ th: "ติดต่อแอนนา", ru: "Написать Анне" }[ui.lang]) || "Contact Anna"}</a></div>
+  root.innerHTML = `<section class="section"><h1>${L("title")}</h1><p class="lead">${L("sub")}</p><div class="contact-card slim"><b>${({ th: "ปรึกษารายละเอียดกับแอนนา", ru: "Обсудите детали с Анной" }[ui.lang]) || "Discuss the details with Anna"}</b><span>${({ th: "แอนนาจะแนะนำขนาด สี และการจัดวางที่สวยที่สุดให้คุณ", ru: "Анна подскажет размер, цвета и расположение, которые будут смотреться лучше всего" }[ui.lang]) || "Anna will advise the size, colours and layout that look best."}</span><a class="btn btn-ink small" href="${igLink()}" target="_blank" rel="noopener">${({ th: "ติดต่อแอนนา", ru: "Написать Анне" }[ui.lang]) || "Contact Anna"}</a>${CONFIG.phone ? ` <a class="btn btn-line small" href="tel:${CONFIG.phone}">📞 ${CONFIG.phone}</a>` : ""}</div>
   <div class="cl-grid">
     <div class="cl-stage" id="cl-stage">${svg()}</div>
     <div class="cl-panel">

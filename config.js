@@ -9,6 +9,7 @@ const CONFIG = {
   /* ---- Shop details ---- */
   shopName: "Resincraftcode",
   instagram: "resincraftcode",
+  phone: "+66989937486",          // shown as a call / text link (Anna's shop phone)
   facebook: "https://www.facebook.com/search/top?q=Resincraftcode%20Anna",   // ✏️ paste your real Facebook page link
 
   readyTime: "about 5–7 days",
