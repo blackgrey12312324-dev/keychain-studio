@@ -385,13 +385,13 @@ CONFIG.priceSheet = {
    "sold": false
   },
   "g-coaster-ink": {
-   "price": 200.0,
+   "price": 150.0,
    "size": "per cup stand",
    "ask": false,
    "sold": false
   },
   "g-coaster-stone": {
-   "price": 200.0,
+   "price": 150.0,
    "size": "per cup stand",
    "ask": false,
    "sold": false
