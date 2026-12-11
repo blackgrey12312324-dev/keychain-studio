@@ -87,20 +87,20 @@ sheet("Extras", ["Extra", "ID", "Price"], ex, [34, 18, 14])
 # ---- sizes (fixed choices)
 SZ = [(30, 40), (50, 60), (60, 90), (80, 100)]
 RD = [15, 30]
-CP = {(30, 40): 500, (50, 60): 1000, (60, 90): 4000, (80, 100): 7000}
-RP = {15: 750, 30: 1500}
+CP = {(30, 40): 700, (50, 60): 2000, (60, 90): 8000, (80, 100): 11000}
+RP = {15: 1200, 30: 3800}
 rows = [(f"Canvas {w} × {h} cm", f"canvas-rect|{w}x{h}", CP.get((w, h), "")) for w, h in SZ] + [(f"Canvas ROUND ⌀ {w} cm", f"canvas-rect|{w}x{w}r", RP[w]) for w in RD] + [(f"Wooden cutting board {w} × {h} cm (fixed price, any design)", f"board-rect|{w}x{h}", {(30, 40): 500, (50, 60): 750}.get((w, h), "")) for w, h in [(30, 40), (50, 60), (80, 100)]]
 sheet("Sizes", ["Item", "ID", "Price"], rows, [36, 24, 14], "Canvases and wooden boards come in these fixed sizes only. The price here is ADDED to the base price. (Put the full price in this column and leave Base price empty, or the other way round.)")
 
 # ---- shop items (the finished pieces for sale in the shop)
 import os
 SHOP = json.load(open(os.environ["SHOP_JSON"])) if os.environ.get("SHOP_JSON") else []
-PRE = {"g-fruit-bowl": (1000, ""), "g-tail": (1500, ""), "g-canvas": (7000, "80 × 100 cm"), "g-round": (700, ""), "g-coaster-sea": (150, "1 cup stand"), "g-paddle": (300, ""), "g-bookmark": (150, ""), "g-platter": (1500, ""), "g-sea-shells": (500, "30 × 40 cm"),
+PRE = {"g-fruit-bowl": (1000, ""), "g-tail": (1500, ""), "g-canvas": (11000, "80 × 100 cm"), "g-round": (700, ""), "g-coaster-sea": (150, "1 cup stand"), "g-paddle": (300, ""), "g-bookmark": (150, ""), "g-platter": (1500, ""), "g-sea-shells": (700, "30 × 40 cm"),
  "g-purple-pen": (250, ""), "g-pen-blue": (250, ""), "g-pen-ink": (250, ""), "g-pen": (250, ""),
  "g-gold-chess": ("ASK", "Made to order"), "g-domino": (750, ""), "g-wood-ocean-stand": (450, ""), "g-chess-sand": (350, ""),
  "g-coaster-ink": (150, "per cup stand"), "g-coaster-stone": (150, "per cup stand"), "g-paint1": (350, ""), "g-ruffle-bowl": (450, ""), "g-lychee-bowl": (450, ""), "g-nuts-dish": (450, ""), "g-tealight": (100, ""),
  "g-pinkboard": (2000, ""), "g-tree": (2700, ""),
- "g-sea-wide": (10000, "100 × 80 cm"), "g-beach-lounger": (250, "15 × 15 cm"), "g-paint3": (500, "30 × 40 cm"), "g-paint4": (500, "30 × 40 cm"), "g-plum": (1500, "⌀ 30 cm"), "g-feather-canvas": (500, "100 × 40 cm"), "g-night-round": (750, "⌀ 15 cm"), "g-night-coaster": (100, ""), "g-birthday-canvas": ("ASK", "Made to order")}
+ "g-sea-wide": (10000, "100 × 80 cm"), "g-beach-lounger": (250, "15 × 15 cm"), "g-paint3": (700, "30 × 40 cm"), "g-paint4": (700, "30 × 40 cm"), "g-plum": (3800, "⌀ 30 cm"), "g-feather-canvas": (500, "100 × 40 cm"), "g-night-round": (1200, "⌀ 15 cm"), "g-night-coaster": (100, ""), "g-birthday-canvas": ("ASK", "Made to order")}
 KEYCH = {"pink-heartbeat", "golden-hour", "andaman-bloom", "froggy-pond", "phuket-shoreline", "g-key-w", "g-round-pendant", "g-key-es", "g-key-e", "g-key-a-star", "g-key-k", "g-key-tail"}
 rows = []
 for it in SHOP:

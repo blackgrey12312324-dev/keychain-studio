@@ -205,12 +205,12 @@ CONFIG.priceSheet = {
   "charm": 0
  },
  "size": {
-  "canvas-rect|30x40": 500.0,
-  "canvas-rect|50x60": 1000.0,
-  "canvas-rect|60x90": 4000.0,
-  "canvas-rect|80x100": 7000.0,
-  "canvas-rect|15x15r": 750.0,
-  "canvas-rect|30x30r": 1500.0,
+  "canvas-rect|30x40": 700.0,
+  "canvas-rect|50x60": 2000.0,
+  "canvas-rect|60x90": 8000.0,
+  "canvas-rect|80x100": 11000.0,
+  "canvas-rect|15x15r": 1200.0,
+  "canvas-rect|30x30r": 3800.0,
   "board-rect|30x40": 500.0,
   "board-rect|50x60": 750.0,
   "board-rect|80x100": 0
@@ -229,7 +229,7 @@ CONFIG.priceSheet = {
    "sold": false
   },
   "g-canvas": {
-   "price": 7000.0,
+   "price": 11000.0,
    "size": "80 × 100 cm",
    "ask": false,
    "sold": true
@@ -265,7 +265,7 @@ CONFIG.priceSheet = {
    "sold": false
   },
   "g-sea-shells": {
-   "price": 500.0,
+   "price": 700.0,
    "size": "30 × 40 cm",
    "ask": false,
    "sold": false
@@ -451,19 +451,19 @@ CONFIG.priceSheet = {
    "sold": false
   },
   "g-paint3": {
-   "price": 500.0,
+   "price": 700.0,
    "size": "30 × 40 cm",
    "ask": false,
    "sold": false
   },
   "g-paint4": {
-   "price": 500.0,
+   "price": 700.0,
    "size": "30 × 40 cm",
    "ask": false,
    "sold": false
   },
   "g-plum": {
-   "price": 1500.0,
+   "price": 3800.0,
    "size": "⌀ 30 cm",
    "ask": false,
    "sold": false
@@ -475,7 +475,7 @@ CONFIG.priceSheet = {
    "sold": false
   },
   "g-night-round": {
-   "price": 750.0,
+   "price": 1200.0,
    "size": "⌀ 15 cm",
    "ask": false,
    "sold": false
