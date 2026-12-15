@@ -16,7 +16,7 @@
 
   window.openCheckout = function (items) {
     if (!items || !items.length) return;
-    S = { step: 1, items: items.slice(), f: { name: "", email: "", contact: "", where: "phuket", address: "", note: "" }, no: "RC-" + new Date().toISOString().slice(2, 10).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase(), err: "" };
+    S = { step: 1, items: items.slice(), f: { name: "", email: "", contact: "", where: "phuket", address: "", pin: "", landmark: "", note: "" }, no: "RC-" + new Date().toISOString().slice(2, 10).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase(), err: "" };
     draw(); document.body.classList.add("locked");
   };
   function close() { const r = document.getElementById("checkout"); if (r) r.remove(); document.body.classList.remove("locked"); S = null; }
@@ -38,10 +38,17 @@
           <label class="co-radio"><input type="radio" name="where" value="phuket" ${f.where === "phuket" ? "checked" : ""}> ${L("Phuket, by Grab (you pay the Grab fare)", "ภูเก็ต ส่งด้วย Grab (ผู้ซื้อจ่ายค่า Grab)", "Пхукет, через Grab (проезд оплачивает покупатель)")}</label>
           <label class="co-radio"><input type="radio" name="where" value="other" ${f.where === "other" ? "checked" : ""}> ${L("Outside Phuket (Anna will contact you to agree how to send it)", "นอกภูเก็ต (แอนนาจะติดต่อเพื่อตกลงการส่ง)", "За пределами Пхукета (Анна свяжется, чтобы договориться)")}</label>
         </fieldset>
-        <label>${L("Address, map pin or landmark", "ที่อยู่ ปักหมุดแผนที่ หรือจุดสังเกต", "Адрес, геометка или ориентир")}<textarea name="address" rows="3">${esc2(f.address)}</textarea></label>
+        ${f.where === "phuket" ? `<fieldset class="co-sec"><legend>${L("Where should the Grab bring it?", "ให้ Grab ส่งไปที่ไหน", "Куда привезти Grab")}</legend>
+          <label>${L("Address (house or villa, street, area)", "ที่อยู่ (บ้านหรือวิลล่า ถนน พื้นที่)", "Адрес (дом или вилла, улица, район)")}<textarea name="address" rows="2">${esc2(f.address)}</textarea></label>
+          <label>${L("Map pin (paste a Google Maps link)", "ปักหมุดแผนที่ (วางลิงก์ Google Maps)", "Геометка (вставь ссылку Google Maps)")}<input name="pin" value="${esc2(f.pin)}" placeholder="https://maps.app.goo.gl/..."></label>
+          <label>${L("Landmark (for example, next to 7-Eleven, blue gate)", "จุดสังเกต (เช่น ข้าง 7-Eleven ประตูสีฟ้า)", "Ориентир (например, рядом с 7-Eleven, синие ворота)")}<input name="landmark" value="${esc2(f.landmark)}"></label>
+          <p class="small-note">${L("Add the address or the map pin, the landmark helps the driver.", "ใส่ที่อยู่หรือหมุดแผนที่ จุดสังเกตช่วยคนขับ", "Добавь адрес или геометку, ориентир поможет водителю.")}</p></fieldset>`
+        : `<div class="co-other"><p>${L("For delivery outside Phuket, Anna will agree with you how to send it and what it costs.", "การจัดส่งนอกภูเก็ต แอนนาจะตกลงวิธีส่งและค่าส่งกับคุณ", "Для доставки за пределами Пхукета Анна договорится с тобой о способе и стоимости.")}</p>
+          <a class="btn btn-line" href="${igLink()}" target="_blank" rel="noopener" data-co="ig2">${L("Contact Anna about delivery", "ติดต่อแอนนาเรื่องการจัดส่ง", "Написать Анне о доставке")}</a></div>`}
         <label>${L("Anything else we should know?", "มีอะไรอยากบอกเพิ่มไหม", "Что ещё нам нужно знать?")}<textarea name="note" rows="2">${esc2(f.note)}</textarea></label>
         ${S.err ? `<p class="co-err">${esc2(S.err)}</p>` : ""}
         <button type="submit" class="btn btn-ink wide">${L("Place order and pay", "สั่งซื้อและชำระเงิน", "Оформить и оплатить")}</button>
+        <p class="small-note co-contact">${L("Questions? Contact Anna:", "มีคำถามไหม ติดต่อแอนนา:", "Вопросы? Напиши Анне:")} Instagram <a href="https://www.instagram.com/${CONFIG.instagram}/" target="_blank" rel="noopener">@${CONFIG.instagram}</a> · <a href="mailto:${CONFIG.email}">${CONFIG.email}</a>${CONFIG.phone ? " · " + CONFIG.phone : ""} (${L("text only, no calls", "ข้อความเท่านั้น ไม่รับสาย", "только сообщения, без звонков")})</p>
         <p class="small-note">${L("Next you see the QR code to pay. Anna confirms once the money arrives.", "ขั้นต่อไปคุณจะเห็น QR สำหรับชำระเงิน แอนนาจะยืนยันเมื่อเงินเข้า", "Дальше ты увидишь QR для оплаты. Анна подтвердит, когда деньги придут.")}</p>
       </form>`;
     } else if (S.step === 2) {
@@ -64,9 +71,9 @@
     r.innerHTML = `<div class="co-back" data-co="close"></div><div class="co-panel" role="dialog" aria-modal="true"><button type="button" class="co-x" data-co="close" aria-label="Close">✕</button>${body}</div>`;
     const p = r.querySelector(".co-panel"); if (p) p.scrollTop = 0;
   }
-  function onInput(e) { const t = e.target; if (S && t.name && S.f.hasOwnProperty(t.name) && t.type !== "radio") S.f[t.name] = t.value; if (S && t.name === "where") S.f.where = t.value; }
+  function onInput(e) { const t = e.target; if (S && t.name && S.f.hasOwnProperty(t.name) && t.type !== "radio") S.f[t.name] = t.value; if (S && t.name === "where") { S.f.where = t.value; draw(); } }
   function orderMessage() {
-    const f = S.f, lines = [`New order ${S.no}`, "", `Name: ${f.name}`, `Email: ${f.email || "-"}`, `Phone / Instagram: ${f.contact}`, `Delivery: ${f.where === "phuket" ? "Phuket, by Grab (customer pays the fare)" : "Outside Phuket, contact the customer"}`, `Address: ${f.address || "-"}`, `Note: ${f.note || "-"}`, "", "Items:"];
+    const f = S.f, lines = [`New order ${S.no}`, "", `Name: ${f.name}`, `Email: ${f.email || "-"}`, `Phone / Instagram: ${f.contact}`, `Delivery: ${f.where === "phuket" ? "Phuket, by Grab (customer pays the fare)" : "Outside Phuket, contact the customer"}`, `Address: ${f.address || "-"}`, `Map pin: ${f.pin || "-"}`, `Landmark: ${f.landmark || "-"}`, `Note: ${f.note || "-"}`, "", "Items:"];
     S.items.forEach((it, i) => lines.push(`#${i + 1} ${it.title}${Number(it.price) > 0 ? " - " + money0(it.price) : ""}`, it.text || "", ""));
     lines.push(`Total: ${total() ? money0(total()) : "to confirm"}${unpriced() && total() ? " + items to confirm" : ""}`);
     return lines.join("\n");
@@ -76,7 +83,7 @@
     try {
       const E = CONFIG.emailjs;
       if (E && E.key && E.service && E.template) {
-        const r = await fetch("https://api.emailjs.com/api/v1.0/email/send", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ service_id: E.service, template_id: E.template, user_id: E.key, template_params: { order_no: S.no, name: f.name, email: f.email, contact: f.contact, delivery: f.where, address: f.address, note: f.note, total: total() ? money0(total()) : "to confirm", message: msg, to_email: CONFIG.email } }) });
+        const r = await fetch("https://api.emailjs.com/api/v1.0/email/send", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ service_id: E.service, template_id: E.template, user_id: E.key, template_params: { order_no: S.no, name: f.name, email: f.email, contact: f.contact, delivery: f.where, address: [f.address, f.pin, f.landmark].filter(Boolean).join(" | "), note: f.note, total: total() ? money0(total()) : "to confirm", message: msg, to_email: CONFIG.email } }) });
         if (r.ok) return "sent";
       }
       if (CONFIG.orderEndpoint) {
@@ -92,7 +99,7 @@
     e.preventDefault(); if (!S || S.step !== 1) return;
     const f = S.f;
     if (!f.name.trim() || !f.contact.trim()) { S.err = L("Please fill in your name and a phone or Instagram.", "กรุณากรอกชื่อและเบอร์โทรหรืออินสตาแกรม", "Укажи имя и телефон или Instagram."); draw(); return; }
-    if (f.where === "phuket" && !f.address.trim()) { S.err = L("Please add the delivery address for Grab.", "กรุณาใส่ที่อยู่จัดส่งสำหรับ Grab", "Добавь адрес доставки для Grab."); draw(); return; }
+    if (f.where === "phuket" && !f.address.trim() && !f.pin.trim()) { S.err = L("Please add the address or a map pin for Grab.", "กรุณาใส่ที่อยู่จัดส่งสำหรับ Grab", "Добавь адрес доставки для Grab."); draw(); return; }
     S.err = ""; const btn = e.target.querySelector("button[type=submit]"); if (btn) { btn.disabled = true; btn.textContent = "…"; }
     S.how = await send(); S.step = 2; draw();
   }
@@ -100,6 +107,7 @@
     const b = e.target.closest("[data-co]"); if (!b) return;
     const a = b.dataset.co;
     if (a === "close") { if (S && S.step === 3) { try { setCart([]); } catch (x) {} } close(); return; }
+    if (a === "ig2") { copyText("Hi Anna! I would like to arrange delivery outside Phuket for my order 💛").catch(() => {}); return; }
     if (a === "ig") { copyText("Hi Anna! Order " + S.no + ": here is my transfer screenshot 💛").catch(() => {}); return; }
     if (a === "paid") { S.step = 3; draw(); }
   }
