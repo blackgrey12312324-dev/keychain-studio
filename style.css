@@ -1662,3 +1662,4 @@ body.locked .site-header, body.locked footer.bar, body.locked .nav-row { display
 .co-done { text-align: center; display: grid; gap: 10px; justify-items: center; padding: 10px 0; }
 .co-check { width: 72px; height: 72px; border-radius: 50%; background: #2E8B6B; color: #fff; display: grid; place-items: center; font-size: 2.4rem; }
 .co .btn.wide { text-decoration: none; text-align: center; }
+.co-qr img { display: block; margin: 0 auto; }
