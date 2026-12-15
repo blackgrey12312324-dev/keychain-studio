@@ -312,7 +312,7 @@ function decodeDesign(s) {
 function shareLink() {
   const d = copy(design);
   delete d.note;
-  if (d.crush.length > 150) d.crush = [];   // too long for a link; Anna gets the colours in the message instead
+  if (d.crush.length > 300) d.crush = [];   // too long for a link; Anna gets the colours in the message instead
   return location.href.split("#")[0] + "#d=" + encodeURIComponent(encodeDesign(d));
 }
 
@@ -324,7 +324,7 @@ function orderText() {
   if (design.style === "ink") lines.push("Ink note: the ink spreads while it cures, so the finished piece will not look exactly like the preview.");
   if (design.note.trim()) lines.push("Note: " + design.note.trim());
   if (ui.photo) lines.push(catOf(design.shape) === "cutting" ? "(I'll send a photo of the custom shape I want in this chat 📷)" : "(I'll send my reference photo in this chat 📷)");
-  if (design.crush.length > 150) lines.push("(I'll send a screenshot of where my glitter goes 📷)");
+  if (design.crush.length > 300) lines.push("(I'll send a screenshot of where my glitter goes 📷)");
   if (ui.lang !== "en") lines.push("Language: " + { th: "Thai", ru: "Russian" }[ui.lang]);
   lines.push("", "Open my exact design: " + shareLink());
   return lines.join("\n");
