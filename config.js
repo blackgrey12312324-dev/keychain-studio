@@ -12,8 +12,8 @@ const CONFIG = {
   email: "resincraftcode@gmail.com",   // orders and questions
   orderEndpoint: "",               // optional: Formspree form address (https://formspree.io/f/xxxx)
   emailjs: { service: "", template: "", key: "" },   // optional: EmailJS ids, sends the order to Anna AND a confirmation with the QR to the customer
-  payQr: "images/pay/payment-qr.png",   // Anna's bank QR image (put the file in images/pay/)
-  payName: "",                     // account name shown under the QR
+  payQr: "images/pay/payment-qr.jpg",   // Anna's bank QR image (put the file in images/pay/)
+  payName: "Anna-Irina Konysheva",                     // account name shown under the QR
   payBank: "Krungsri",
   readyDays: "5 to 7",
   phone: "+66989937486",          // shown as a call / text link (Anna's shop phone)
