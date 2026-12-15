@@ -1668,3 +1668,7 @@ body.locked .site-header, body.locked footer.bar, body.locked .nav-row { display
 .co-other p { margin: 0; font-size: .9rem; color: #5a4632; }
 .co-contact { padding: 8px 10px; background: #F3F8F8; border-radius: 10px; }
 .co-form fieldset.co-sec { gap: 10px; }
+.co-form label.bad input, .co-form label.bad textarea { border-color: #C4475A !important; background: #FFF4F5; }
+.co-form label.bad { color: #C4475A; }
+.co-err { background: #FFF0F2; border: 1px solid #F1B8C0; padding: 8px 12px; border-radius: 10px; font-weight: 600; }
+.co-form small { color: #8a755d; font-weight: 400; }
