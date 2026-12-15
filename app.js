@@ -2511,11 +2511,11 @@ function startOver() {
 function addDesignToCart() {
   const d2 = copy(design); if (d2.crush.length > 500) d2.crush = d2.crush.slice(-500);
   const sub = summaryLines(design, "en").slice(0, 3).map(([k, v]) => v).join(" · ");
-  const ok = addToCart({ title: shapeName(design.shape, "en") + ((design.qty || 1) > 1 && CUP_SHAPES.includes(design.shape) ? " ×" + design.qty : "") + " – " + lab("style", design.style, "en"), sub, thumb: renderPiece(d2).replace(/<svg /, '<svg class="cart-svg" '), text: orderText().split("\n").slice(1).join("\n") });
+  const ok = addToCart({ title: shapeName(design.shape, "en") + ((design.qty || 1) > 1 && CUP_SHAPES.includes(design.shape) ? " ×" + design.qty : "") + " – " + lab("style", design.style, "en"), sub, thumb: renderPiece(d2).replace(/<svg /, '<svg class="cart-svg" '), text: orderText().split("\n").slice(1).join("\n"), price: SHOW_PRICES && priceOf(design, "en").total || 0 });
   toast(ok ? U("addedCart") : U("cartFail"));
 }
 $("bar-cart").addEventListener("click", addDesignToCart);
-$("bar-buy").addEventListener("click", () => { copyText(orderText()).catch(() => {}); window.open(igLink(), "_blank", "noopener"); });
+$("bar-buy").addEventListener("click", () => { const sub = summaryLines(design, "en").slice(0, 3).map(([k, v]) => v).join(" · "); openCheckout([{ title: shapeName(design.shape, "en") + " – " + lab("style", design.style, "en"), sub, text: orderText().split("\n").slice(1).join("\n"), price: SHOW_PRICES && priceOf(design, "en").total || 0 }]); });
 els.panel.addEventListener("click", (e) => {
   const gl = e.target.closest("[data-glitter]");
   if (gl) {

@@ -61,7 +61,7 @@ function buyBtns(id, name, img, section) {
 }
 function buyItem(el) {
   const link = el.dataset.sec === "preset" ? `\nOpen the design: ${location.href.split("#")[0].replace(/[^/]*$/, "")}design.html?preset=${el.dataset.id}` : "";
-  return { title: el.dataset.name, sub: el.dataset.sec === "preset" ? "Ready-made keychain" : el.dataset.sec, thumb: `<img src="${el.dataset.img}" alt="">`, text: `From the shop (${el.dataset.sec === "preset" ? "Keychains" : el.dataset.sec}): ${el.dataset.name}${el.dataset.price ? " — " + CONFIG.currency + Number(el.dataset.price).toLocaleString("en-US") : ""}${link}` };
+  return { price: Number(el.dataset.price) || 0, title: el.dataset.name, sub: el.dataset.sec === "preset" ? "Ready-made keychain" : el.dataset.sec, thumb: `<img src="${el.dataset.img}" alt="">`, text: `From the shop (${el.dataset.sec === "preset" ? "Keychains" : el.dataset.sec}): ${el.dataset.name}${el.dataset.price ? " — " + CONFIG.currency + Number(el.dataset.price).toLocaleString("en-US") : ""}${link}` };
 }
 document.addEventListener("click", (e) => {
   const ask = e.target.closest("[data-askmsg]");
@@ -76,9 +76,7 @@ document.addEventListener("click", (e) => {
     document.getElementById("cart-btn").classList.add("bump");
     setTimeout(() => document.getElementById("cart-btn").classList.remove("bump"), 700);
   } else {
-    const text = `Hi Anna! I'd like to order 1 piece 💛\n\n#1 ${item.title}\n${item.text}`;
-    copyText(text).catch(() => {});
-    window.open(igLink(), "_blank", "noopener");
+    openCheckout([item]);
   }
 });
 
