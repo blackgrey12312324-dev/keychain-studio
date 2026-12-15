@@ -11,7 +11,7 @@ const CONFIG = {
   instagram: "resincraftcode",
   email: "resincraftcode@gmail.com",   // orders and questions
   orderEndpoint: "",               // optional: Formspree form address (https://formspree.io/f/xxxx)
-  emailjs: { service: "service_xo64prs", template: "", key: "" },   // optional: EmailJS ids, sends the order to Anna AND a confirmation with the QR to the customer
+  emailjs: { service: "service_xo64prs", template: "template_1l4cpf6", key: "g5pEBK8Q5-dp3RSOr" },   // optional: EmailJS ids, sends the order to Anna AND a confirmation with the QR to the customer
   payQr: "images/pay/payment-qr.jpg",   // Anna's bank QR image (put the file in images/pay/)
   payName: "Anna-Irina Konysheva",                     // account name shown under the QR
   payBank: "Krungsri",
