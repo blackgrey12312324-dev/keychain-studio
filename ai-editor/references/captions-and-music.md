@@ -85,3 +85,76 @@ Feeling: Slow, Careful, Layered, Real
 - Put a clear first line in the caption, because Instagram shows only the first two lines.
 - End each caption with a question or an invitation to DM, so people reply.
 - Save these videos to your phone, then upload from the Instagram app.
+
+# More flows (reels 12 to 21)
+
+## Reel 12 - Ocean, Fast (fast cuts)
+File: final-results/12-ocean-fast-cuts-reel.mp4
+Mood board: references/moodboard-ocean-fast-cuts.png
+Caption: Twelve shores in twelve seconds. Which wave is your favourite? Handmade resin from Phuket.
+Tags: #resinart #oceanart #reels #beachvibes #handmade #resincraftcode #epoxyart
+Music search: energetic summer beat, 120 BPM, bright and clean
+
+## Reel 13 - Colour Rush (fast cuts)
+File: final-results/13-colour-rush-reel.mp4
+Mood board: references/moodboard-colour-rush.png
+Caption: A little burst of colour for your feed. Pick your favourite and tell us which one!
+Tags: #colourful #resinart #abstractart #handmade #resincraftcode #artreels #colorpop
+Music search: punchy upbeat pop beat, 124 BPM, fun
+
+## Reel 14 - The Keychain Wall (photo wall builds up)
+File: final-results/14-keychain-wall-reel.mp4
+Mood board: references/moodboard-keychain-wall.png
+Caption: Letters, charms and tassels. Which one would you pick? DM us your initial.
+Tags: #resinkeychain #personalisedgift #initialkeychain #keychainwall #handmade #resincraftcode
+Music search: playful light pop instrumental, claps, bright
+
+## Reel 15 - The Coaster Collection (photo wall builds up)
+File: final-results/15-coaster-collection-reel.mp4
+Mood board: references/moodboard-coaster-collection.png
+Caption: Sea, stone, ink and night sky. Which coaster is your style?
+Tags: #resincoasters #coasters #homedecor #handmade #resincraftcode #epoxyresin
+Music search: warm acoustic, relaxed, gentle claps
+
+## Reel 16 - Summer Souvenirs (polaroids drop onto a pile)
+File: final-results/16-summer-souvenirs-reel.mp4
+Mood board: references/moodboard-summer-souvenirs.png
+Caption: Little pieces of the shore to take home. Handmade in Phuket.
+Tags: #souvenir #phuket #summervibes #oceanresin #handmade #resincraftcode #thailand
+Music search: dreamy indie acoustic, nostalgic, soft
+
+## Reel 17 - Gift Ideas (polaroids drop onto a pile)
+File: final-results/17-gift-ideas-polaroid-reel.mp4
+Mood board: references/moodboard-gift-ideas-polaroid.png
+Caption: Small handmade gifts that feel personal. Which one would you give?
+Tags: #giftideas #handmadegifts #birthdaygift #personalisedgift #resincraftcode #smallgift
+Music search: gentle ukulele and glockenspiel, cute, warm
+
+## Reel 18 - 5 Ways To Bring The Sea Home (numbered list)
+File: final-results/18-five-ways-sea-home-reel.mp4
+Mood board: references/moodboard-five-ways-sea-home.png
+Caption: 5 ways to bring the sea home. Which one is going on your list? Save this for later!
+Tags: #homedecor #beachhouse #oceandecor #resinart #interiorideas #resincraftcode #decoratingideas
+Music search: calm acoustic with soft waves, hopeful
+
+## Reel 19 - 5 Gifts She Will Keep (numbered list)
+File: final-results/19-five-gifts-she-keeps-reel.mp4
+Mood board: references/moodboard-five-gifts-she-keeps.png
+Caption: 5 handmade gifts she will actually keep. Save this for the next birthday!
+Tags: #giftguide #birthdaygift #handmadegifts #giftforher #resincraftcode #giftideas
+Music search: warm piano and soft strings, sentimental
+
+## Reel 20 - Pick Your Keychain (A or B poll)
+File: final-results/20-pick-your-keychain-reel.mp4
+Mood board: references/moodboard-pick-your-keychain.png
+Caption: A or B? Three rounds, three choices. Tell us your picks in the comments!
+Tags: #thisorthat #resinkeychain #pickone #giftideas #resincraftcode #handmade
+Music search: snappy playful beat, game-show feel, light
+
+## Reel 21 - Which Colour Is You? (A or B poll)
+File: final-results/21-pick-your-colour-reel.mp4
+Mood board: references/moodboard-pick-your-colour.png
+Caption: Ocean blue or plum pink? Sunset or midnight? Pick your colour in the comments.
+Tags: #thisorthat #colorpalette #resinart #handmade #pickone #resincraftcode #artlovers
+Music search: upbeat modern beat, confident, fun
+
