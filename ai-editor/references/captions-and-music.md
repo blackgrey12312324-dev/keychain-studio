@@ -158,3 +158,100 @@ Caption: Ocean blue or plum pink? Sunset or midnight? Pick your colour in the co
 Tags: #thisorthat #colorpalette #resinart #handmade #pickone #resincraftcode #artlovers
 Music search: upbeat modern beat, confident, fun
 
+
+# Blend reels (similar looks flowing together, reels 22 to 28)
+
+## Reel 22 - Blue, eight ways
+File: final-results/22-blend-blue-bliss-reel.mp4
+Mood board: references/moodboard-blend-blue-bliss.png
+Caption: Blue, eight ways. Which wave pulls you in? Handmade resin from Phuket.
+Tags: #resinart #oceanresin #blueaesthetic #handmade #resincraftcode #oceandecor
+Music search: soft cinematic piano, airy pads, slow build
+
+## Reel 23 - Sunset tones, set in resin
+File: final-results/23-blend-warm-sunset-reel.mp4
+Mood board: references/moodboard-blend-warm-sunset.png
+Caption: Rose, copper and sand. Sunset tones set in resin. Which board is yours?
+Tags: #sunsettones #resinboard #copperdecor #handmade #resincraftcode #warmdecor
+Music search: warm lo-fi, soft keys, golden hour feeling
+
+## Reel 24 - Violet dreams
+File: final-results/24-blend-violet-dreams-reel.mp4
+Mood board: references/moodboard-blend-violet-dreams.png
+Caption: Violet dreams, midnight skies. Handmade resin pieces for the night owls.
+Tags: #purpleaesthetic #galaxyresin #nightsky #resinart #handmade #resincraftcode
+Music search: dreamy ambient synth, slow shimmer, night
+
+## Reel 25 - Autumn glow
+File: final-results/25-blend-autumn-glow-reel.mp4
+Mood board: references/moodboard-blend-autumn-glow.png
+Caption: Amber, rust and warm wood. Autumn glow, in resin.
+Tags: #autumnvibes #resinart #woodandresin #cozyhome #handmade #resincraftcode
+Music search: acoustic guitar and soft strings, cosy, warm
+
+## Reel 26 - Gold & black
+File: final-results/26-blend-gold-and-black-reel.mp4
+Mood board: references/moodboard-blend-gold-and-black.png
+Caption: Gold and black, handmade. Resin with real presence.
+Tags: #goldandblack #luxurydecor #resinart #chessboard #handmade #resincraftcode
+Music search: smooth jazz lo-fi, sleek, confident
+
+## Reel 27 - From sea to sunset
+File: final-results/27-blend-sea-to-sunset-reel.mp4
+Mood board: references/moodboard-blend-sea-to-sunset.png
+Caption: From sea to sunset. Two moods, one handmade collection.
+Tags: #seatosunset #resinart #oceanresin #sunsetvibes #handmade #resincraftcode
+Music search: dreamy indie, warm synth, slow sunset
+
+## Reel 28 - Day to night
+File: final-results/28-blend-day-to-night-reel.mp4
+Mood board: references/moodboard-blend-day-to-night.png
+Caption: Day to night, handmade. Bright beaches fade to midnight skies.
+Tags: #daytonight #resinart #oceanresin #nightsky #handmade #resincraftcode
+Music search: gentle piano turning to ambient synth, day into night
+
+# Tutorial reels (reels 29 to 32)
+
+The step text is general resin advice from public tutorials and manufacturer guides. Check it against YOUR resin and your own method before posting, because ratios and cure times differ by brand.
+
+Sources used:
+- https://www.artresin.com/blogs/artresin/how-to-resin-a-coaster
+- https://www.totalboat.com/pages/how-to-make-epoxy-resin-coasters
+- https://www.totalboat.com/pages/how-to-make-epoxy-waves
+- https://www.artresin.com/blogs/artresin/how-to-create-texture-in-ocean-resin-art
+- https://www.hometalk.com/44235715/diy/clean
+
+The photos behind each step are chosen for the look, not to show that exact step. Swap in your own process photos or clips when you have them.
+
+## Reel 29 - How To Make An Ocean Coaster
+File: final-results/29-tutorial-ocean-coaster-reel.mp4
+Caption: How to make an ocean resin coaster in 7 steps. Save this for your next project, and tell us what you want to see next!
+Tags: #resintutorial #resincoasters #oceanresin #resinforbeginners #diyresin #handmade #resincraftcode
+Music search: light acoustic, curious and calm
+
+## Reel 30 - The Wave Effect In 5 Steps
+File: final-results/30-tutorial-ocean-waves-reel.mp4
+Caption: The wave effect in 5 steps. Sand, blues, a clear line, white foam, gentle heat. Save it and try it!
+Tags: #resinwaves #oceanart #resintutorial #resinforbeginners #diyart #handmade #resincraftcode
+Music search: gentle cinematic piano, waves, uplifting
+
+## Reel 31 - Resin Safety 5 Rules
+File: final-results/31-tutorial-resin-safety-reel.mp4
+Caption: Resin safety in 5 rules. Great for beginners. Save this and send it to a friend who wants to start!
+Tags: #resinsafety #resintips #resinforbeginners #diyresin #resintutorial #resincraftcode
+Music search: calm modern instrumental, clear and friendly
+
+## Reel 32 - How To Look After Resin Pieces
+File: final-results/32-tutorial-resin-care-reel.mp4
+Caption: 5 simple habits to keep your resin pieces looking beautiful. Save this and share it with the person you gifted one to!
+Tags: #resincare #resincoasters #homedecor #handmade #careguide #resincraftcode
+Music search: soft acoustic, warm and relaxed
+
+# What current Reels advice says (sources disagree, so test it)
+
+- The first 1 to 3 seconds matter most: start mid-action or with a text hook.
+- Length advice conflicts (7 to 15 s vs 15 to 60 s). Check Instagram Insights retention for your own audience.
+- Saves and shares are weighted strongly, so tutorials, lists and A or B polls fit well.
+- A workable weekly mix from one guide: 3 to 4 reels, 2 to 3 carousels, 1 to 2 static posts.
+- Sources: https://metricool.com/instagram-reels-guide/ , https://www.opus.pro/blog/instagram-reels-hook-formulas , https://buffer.com/resources//instagram-reels-instructions-and-ideas-for-small-businesses/
+
