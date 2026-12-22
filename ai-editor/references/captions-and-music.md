@@ -309,3 +309,12 @@ Style notes from your reference clips (night car edit, candle ad, pasta macro, l
 Tags (all): #resinart #cinematic #handmade #darkaesthetic #phuket #resincraftcode
 
 No sound is baked in; add licensed music in Instagram. These grade the photos darker than reality, so keep the plain-light reels (01–38) for showing true colours.
+
+---
+
+## Reels 45–49 — creative transitions (inspired by your 3rd batch: "5 simple transitions", macro fly-through)
+
+**45 — 5 simple transitions** (~23 s) — a mini tutorial reel: the Twist, the Whip, Match Cut, Zoom Through, the Flash, each demonstrated on resin photos. Caption: 5 simple transitions for your next reel. Which one is your favourite? Music: upbeat, trending edit audio.
+**46 — The Twist** (~15 s): spin-and-zoom between pieces. **47 — The Whip** (~13 s): fast blur whip cuts. **48 — Match Cut** (~10 s): round pieces cut on the circle. **49 — Zoom Through** (~14 s): push into the centre of a piece, emerge in the next.
+Tags: #transitions #reeledit #resinart #handmade #resincraftcode
+Tip: to recreate these in your own video apps (CapCut/Instagram Edits) use the same moves on real footage — whip = quick pan with motion blur, twist = rotate + zoom, match cut = same shape in the same spot, zoom-through = push into a hole or dark centre and come out in the next clip. Reels have no sound; add music in Instagram.

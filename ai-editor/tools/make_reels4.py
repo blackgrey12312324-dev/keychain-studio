@@ -117,6 +117,10 @@ def zp(motion, F, size):
     elif motion == 'right': z, pos = '1.16', "x='(iw-iw/zoom)*%s':y='(ih-ih/zoom)/2'" % p
     elif motion == 'up': z, pos = '1.16', "x='(iw-iw/zoom)/2':y='(ih-ih/zoom)*(1-%s)'" % p
     elif motion == 'down': z, pos = '1.16', "x='(iw-iw/zoom)/2':y='(ih-ih/zoom)*%s'" % p
+    elif motion == 'pp':
+        q1, q2 = '(%s/0.35)' % p, '((%s-0.7)/0.3)' % p
+        z = ("if(lt(%s,0.35),2.4-1.35*(1-cos(PI*%s))/2,if(lt(%s,0.7),1.05+0.1*(%s-0.35)/0.35,1.15+2.1*(1-cos(PI*%s))/2))" % (p, q1, p, p, q2))
+        pos = c
     else:  # ('focus', fx, fy, zend)
         _, fx, fy, ze = motion
         z, pos = "1+%.2f*%s" % (ze - 1, e), "x='(iw-iw/zoom)*%.2f':y='(ih-ih/zoom)*%.2f'" % (fx, fy)
@@ -138,6 +142,11 @@ def make_clip(tmp, i, spec, length):
     else:
         fc.append('%scopy[base]' % outs[0])
     last = '[base]'
+    if spec.get('spin'):  # twist transition: rotate + zoom during the first/last D seconds
+        D = spec['spin']
+        expr = "-1.3*pow(max(0,1-t/%.2f),1.4)+1.3*pow(max(0,(t-%.2f)/%.2f),1.4)" % (D, length - D, D)
+        fc.append("%ssplit[sa][sb];[sb]scale=iw*2.0:-2,rotate=a='%s':ow=iw:oh=ih:c=black,crop=1080:1920[sp];"
+                  "[sa][sp]overlay=0:0:enable='lt(t,%.2f)+gt(t,%.2f)'[spn]" % (last, expr, D, length - D)); last = '[spn]'
     if spec.get('grade'):
         fc.append('%s%s[gr]' % (last, spec['grade'])); last = '[gr]'
     if spec.get('rack'):  # rack focus: starts blurred, sharpens
