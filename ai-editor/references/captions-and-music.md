@@ -255,3 +255,41 @@ Music search: soft acoustic, warm and relaxed
 - A workable weekly mix from one guide: 3 to 4 reels, 2 to 3 carousels, 1 to 2 static posts.
 - Sources: https://metricool.com/instagram-reels-guide/ , https://www.opus.pro/blog/instagram-reels-hook-formulas , https://buffer.com/resources//instagram-reels-instructions-and-ideas-for-small-businesses/
 
+
+---
+
+## Reels 33–38 — styles inspired by your reference clips
+
+Style notes taken from your 5 inspo videos: result shown first with elegant serif titles ("The result / The process"), bold how-to hook in the first second, fast variety showcase, white caption pills with a short story, warm light and macro close-ups. Only your own shop photos are used; the reference footage is not reused.
+
+**33 — Result first (serif titles)** · ~11 s
+Caption: The result first, then the details. Every piece is poured, cured and finished by hand in Phuket.
+Tags: #resinart #oceanresin #handmade #phuket #resincraftcode
+Music: soft cinematic piano / ambient, slow build.
+
+**34 — How to make an ocean coaster (hook)** · ~16 s
+Caption: How to make an ocean coaster, the short version. Save this for later! (General tips only: always follow your own resin's instructions.)
+Tags: #resintutorial #oceancoaster #resincoasters #diyresin #resincraftcode
+Music: upbeat lo-fi, light beat.
+
+**35 — Resin can be anything (showcase)** · ~15 s
+Caption: Coasters, keychains, pens, bookmarks, boards, chess sets and more. Which is your favourite? Tell us below!
+Tags: #resinart #handmadegifts #smallbusiness #phuket #resincraftcode
+Music: energetic pop / trending upbeat audio, cuts land on the beat.
+
+**36 — Story time (caption pills)** · ~15 s
+Caption: Slow mornings, careful hands, a little patience. Worth the wait.
+Tags: #handmade #slowmaking #behindthescenes #resinartist #resincraftcode
+Music: warm acoustic or soft indie.
+
+**37 — Golden glow** · ~13 s
+Caption: Made to catch the light. Gold, copper and shimmer, poured by hand.
+Tags: #goldresin #resinchess #copper #handmadeart #resincraftcode
+Music: dreamy, slow, shimmery.
+
+**38 — Dual split-screen** · ~14 s
+Caption: Two sides of handmade. Day and night, pink and purple. Which side are you?
+Tags: #resinart #splitscreen #colourplay #handmade #resincraftcode
+Music: modern chill beat.
+
+Note: the piece names on reel 35 (Coasters, Keychains, Pens, Bookmarks, Boards & trays, Chess sets, Wall art, Bowls, Hair pins, Pendants) are matched to the photos by file name, so check them before posting. Reels have no sound; add licensed music in Instagram.
