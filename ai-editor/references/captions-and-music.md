@@ -331,3 +331,15 @@ Tip: to recreate these in your own video apps (CapCut/Instagram Edits) use the s
 55 Hidden gems mix (~19 s, all transitions) — Caption: More than coasters. So many ways to use resin. Tags: #resinart #handmade #giftideas #phuket #resincraftcode
 Music: pick upbeat trending audio in Instagram (no sound baked in).
 Note: all six use your own photos only, with normal bright colours (no dark grading). Reel 54 shows a custom-name coaster, so check the customer is fine with it being public.
+
+---
+
+## Reels 56–60 — YOUR OWN process footage + finished photos
+
+56 Ocean board process (~18 s) — Caption: Watch it become a beach 🌊 Pour, paint, reveal. Tags: #resinart #oceanresin #servingboard #resinprocess #resincraftcode
+57 Coasters & beach canvas (~21 s) — Caption: One pour at a time. Tiny beach, painted in resin. Tags: #resincoasters #oceanart #handmade #phuket #resincraftcode
+58 Tiny pours, made by hand (~22 s) — Caption: Pens, pendants and bowls — all poured by hand. Tags: #resinpen #resinjewelry #handmade #resincraftcode
+59 Art in motion (~23 s) — Caption: Palm leaves, gold layers and your photos set in resin. Tags: #resinart #abstractart #personalisedgift #resincraftcode
+60 Heat gun magic (~20 s, process only) — Caption: The heat gun does the magic. Satisfying every time. Tags: #satisfying #resinprocess #heatgun #asmr #resincraftcode
+Music: upbeat/lo-fi trending audio in Instagram (no sound baked in; for 60 try an ASMR-style track).
+Note: clips come from the shared "Epoxy videos" Drive folder (raw files not committed - too big).
