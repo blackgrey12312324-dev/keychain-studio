@@ -318,3 +318,16 @@ No sound is baked in; add licensed music in Instagram. These grade the photos da
 **46 — The Twist** (~15 s): spin-and-zoom between pieces. **47 — The Whip** (~13 s): fast blur whip cuts. **48 — Match Cut** (~10 s): round pieces cut on the circle. **49 — Zoom Through** (~14 s): push into the centre of a piece, emerge in the next.
 Tags: #transitions #reeledit #resinart #handmade #resincraftcode
 Tip: to recreate these in your own video apps (CapCut/Instagram Edits) use the same moves on real footage — whip = quick pan with motion blur, twist = rotate + zoom, match cut = same shape in the same spot, zoom-through = push into a hole or dark centre and come out in the next clip. Reels have no sound; add music in Instagram.
+
+---
+
+## Reels 50–55 — true colours, one product family per reel (least-used photos)
+
+50 Keychains & charms (~17 s, twist transitions) — Caption: Little things, big personality. Pick your initial! Tags: #resinkeychain #initialkeychain #handmade #phuket #resincraftcode
+51 Pens, bookmarks & hair pins (~15 s, whip transitions) — Caption: Write it. Read it. Wear it. Tags: #resinpen #bookmark #handmadegifts #resincraftcode
+52 Colour explosion — abstract art (~17 s, flash cuts) — Caption: Colour you can feel. One of a kind art for your wall. Tags: #abstractart #resinart #wallart #resincraftcode
+53 Boards, bowls & dishes (~15 s, zoom-through) — Caption: Set the table. Handmade for your home. Tags: #resinboard #servingboard #homedecor #resincraftcode
+54 Rounds, match cut (~15 s) — Caption: Round and round. Every pour is unique. Tags: #resincoasters #customname #handmade #resincraftcode
+55 Hidden gems mix (~19 s, all transitions) — Caption: More than coasters. So many ways to use resin. Tags: #resinart #handmade #giftideas #phuket #resincraftcode
+Music: pick upbeat trending audio in Instagram (no sound baked in).
+Note: all six use your own photos only, with normal bright colours (no dark grading). Reel 54 shows a custom-name coaster, so check the customer is fine with it being public.
