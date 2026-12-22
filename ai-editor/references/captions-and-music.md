@@ -293,3 +293,19 @@ Tags: #resinart #splitscreen #colourplay #handmade #resincraftcode
 Music: modern chill beat.
 
 Note: the piece names on reel 35 (Coasters, Keychains, Pens, Bookmarks, Boards & trays, Chess sets, Wall art, Bowls, Hair pins, Pendants) are matched to the photos by file name, so check them before posting. Reels have no sound; add licensed music in Instagram.
+
+---
+
+## Reels 39–44 — dark, cinematic edits (inspired by your 2nd batch of inspo)
+
+Style notes from your reference clips (night car edit, candle ad, pasta macro, luxury black-and-white): low-key light, extreme macro detail cuts, slow focus pulls (rack focus), candle-style flicker, condensed title cards on smoky black, fast beat cuts, a hero reveal at the end. Only your own photos are used.
+
+**39 Night pour** (~11 s) — Caption: Poured by hand, after dark. Music: dark cinematic ambient / slow bass.
+**40 Gold hour** (~12 s) — Caption: Made to catch the light. Music: moody lo-fi with warm pads.
+**41 Candle glow** (~16 s) — Caption: Light it up. Music: soft ambient, quiet piano.
+**42 Macro slow** (~15 s) — Caption: Slow, careful, handmade. Music: calm cinematic, slow pulse.
+**43 Fast beat edit** (~13 s) — Caption: 14 pieces in 13 seconds. Music: trending phonk / dark beat; cut on the beat in Instagram.
+**44 Pour. Cure. Shine. Give.** (~15 s) — Caption: Pour. Cure. Shine. Give. Handmade in Phuket. Music: confident minimal beat.
+Tags (all): #resinart #cinematic #handmade #darkaesthetic #phuket #resincraftcode
+
+No sound is baked in; add licensed music in Instagram. These grade the photos darker than reality, so keep the plain-light reels (01–38) for showing true colours.

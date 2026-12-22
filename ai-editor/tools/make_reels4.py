@@ -24,6 +24,7 @@ def cover(im, size):
 
 
 def source(name, size, mode='auto'):
+    if name.endswith('!'): name, mode = name[:-1], 'cover'
     im = M.load(name); w, h = size
     if mode == 'auto': mode = 'cover' if im.width / im.height <= 0.8 else 'fit'
     sw, sh = int(w * S), int(h * S)
@@ -137,6 +138,13 @@ def make_clip(tmp, i, spec, length):
     else:
         fc.append('%scopy[base]' % outs[0])
     last = '[base]'
+    if spec.get('grade'):
+        fc.append('%s%s[gr]' % (last, spec['grade'])); last = '[gr]'
+    if spec.get('rack'):  # rack focus: starts blurred, sharpens
+        d = spec['rack']
+        fc.append('%ssplit[ra][rb];[rb]gblur=sigma=22[rbl];[ra][rbl]blend=all_expr=\'A*min(1,T/%.2f)+B*(1-min(1,T/%.2f))\'[rk]' % (last, d, d)); last = '[rk]'
+    if spec.get('flicker'):
+        fc.append("%seq=brightness='0.05*sin(t*23)+0.04*sin(t*9.7)+0.02*sin(t*41)':eval=frame[fl]" % last); last = '[fl]'
     if spec.get('layer') is not None:
         lp = os.path.join(tmp, 'c%d_l.png' % i); spec['layer'].save(lp)
         ins += ['-loop', '1', '-framerate', str(FPS), '-i', lp]
@@ -157,7 +165,7 @@ def make_clip(tmp, i, spec, length):
 SWEEP = os.path.join(tempfile.gettempdir(), 'sweep_r4.png')
 
 
-def render(slug, num, clips):
+def render(slug, num, clips, post=None):
     """clips: list of (spec, seconds, transition_after, T)"""
     if not os.path.exists(SWEEP): sweep_png(SWEEP)
     tmp = tempfile.mkdtemp(prefix='r4_'); files = []
@@ -170,7 +178,7 @@ def render(slug, num, clips):
         _, dur_prev, tr, T = clips[i - 1]
         off += dur_prev
         parts.append('%s[%d:v]xfade=transition=%s:duration=%.2f:offset=%.2f[x%d]' % (last, i, tr, T, off, i)); last = '[x%d]' % i
-    parts.append('%sunsharp=5:5:0.7,vignette=PI/6,noise=alls=5:allf=t,format=yuv420p[fin]' % last)
+    parts.append('%s%s[fin]' % (last, post or 'unsharp=5:5:0.7,vignette=PI/6,noise=alls=5:allf=t,format=yuv420p'))
     outp = os.path.join(OUT, '%02d-%s-reel.mp4' % (num, slug))
     cmd += ['-filter_complex', ';'.join(parts), '-map', '[fin]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
             '-r', str(FPS), '-movflags', '+faststart', '-an', outp]
