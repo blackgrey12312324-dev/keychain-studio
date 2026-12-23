@@ -343,3 +343,14 @@ Note: all six use your own photos only, with normal bright colours (no dark grad
 60 Heat gun magic (~20 s, process only) — Caption: The heat gun does the magic. Satisfying every time. Tags: #satisfying #resinprocess #heatgun #asmr #resincraftcode
 Music: upbeat/lo-fi trending audio in Instagram (no sound baked in; for 60 try an ASMR-style track).
 Note: clips come from the shared "Epoxy videos" Drive folder (raw files not committed - too big).
+
+---
+
+## Reels 61–65 — v2 of the process reels: new tape-style text + zoom in/out + slow/fast speed ramps
+
+61 Ocean board process v2 (~19 s) — Watch it become a beach. Tags: #resinart #oceanresin #servingboard #resincraftcode
+62 Coasters & beach canvas v2 (~26 s) — One pour at a time. Tags: #resincoasters #oceanart #handmade #phuket #resincraftcode
+63 Tiny pours v2 (~30 s) — Pens, pendants and bowls, all poured by hand. Tags: #resinpen #resinjewelry #handmade #resincraftcode
+64 Art in motion v2 (~29 s) — Palm leaves, gold layers and your photos in resin. Tags: #resinart #abstractart #personalisedgift #resincraftcode
+65 Heat gun magic v2 (~21 s) — The heat gun does the magic. Tags: #satisfying #resinprocess #heatgun #resincraftcode
+Music: pick a beat-driven track in Instagram and line the fast sections up with the beat.
