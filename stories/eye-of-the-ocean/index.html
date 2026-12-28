@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eye of the Ocean</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#071a33;--deep:#0b2a52;--ink:#eef6fb;--soft:#a9c6dc;--acc:#3fd0e6;--sand:#c9b08a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:var(--deep)}
+.hero img{display:block;width:100%;max-height:62vh;object-fit:cover}
+.hero .cap{background:linear-gradient(transparent,var(--bg) 70%);margin-top:-90px;position:relative;padding:60px 0 8px}
+.hero h1{font-size:clamp(40px,10vw,60px)}
+.by{color:var(--soft);font-size:15px;margin-top:10px}
+.by b{color:var(--sand);font-weight:600}
+</style>
+<header class="hero">
+  <img src="canvas.jpg" alt="Epoxy resin canvas: a deep blue ocean opening like an eye at the centre, white waves crashing in from both sides, and a shore of real sand, shells and starfish along the bottom">
+  <div class="cap"><div class="wrap">
+    <h1>Eye of the Ocean</h1>
+    <div class="by"><b>1 of 1</b> · Handmade by Anna, Phuket · Epoxy resin, sand and shells</div>
+  </div></div>
+</header>
+
+<style>
+.story{padding:28px 0 8px}
+.story p{margin:0 0 1.15em}
+.story p:first-child::first-letter{font-family:"Cormorant Garamond",serif;font-size:3.4em;float:left;line-height:.85;padding:6px 10px 0 0;color:var(--acc)}
+.story .turn{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:24px;line-height:1.35;color:var(--acc);border-left:2px solid var(--acc);padding-left:16px;margin:1.6em 0}
+.story .end{font-family:"Cormorant Garamond",serif;font-size:23px;line-height:1.4;color:#fff}
+</style>
+<main class="wrap story">
+  <p>Every grain of sand on this canvas was gathered by my own hands. Most of the shells I found on long walks by the sea: the walks you take when your thoughts are too heavy to carry anywhere else, and the waves are the only ones listening.</p>
+  <p>I didn't collect them for a reason. I collected them because some moments feel too important to leave behind.</p>
+  <p>They say the ocean has seen everything. Every storm, every shipwreck, every sunrise, every person who has stood at the shore with something they couldn't say out loud. If the ocean had an eye, I imagine it would look like this: deep, endless blue, holding more than it will ever tell.</p>
+  <p>Around it, the waves crash in from every side. But the eye stays still. It doesn't panic. It doesn't look away. It simply watches, the way someone who truly understands you would.</p>
+  <p>To me, that is what it feels like to be human. Life moves fast around us. Things change, people come and go, and we're not always sure where the current will take us. But somewhere inside each of us, there is a place like this. A quiet, deep place that sees clearly, even when everything else is moving.</p>
+  <p class="turn">I made this piece to hold that feeling. Now I hope it holds it for you.</p>
+  <p class="end">On the days when the world gets too loud, look into the eye. Let it remind you that you have weathered every storm so far, and the calm was always there, waiting underneath.</p>
+</main>
+
+<style>
+.made{background:var(--deep);padding:36px 0 40px;margin-top:28px}
+.made h2{font-size:34px;margin-bottom:6px}
+.made .sub{color:var(--soft);font-size:15px;margin:0 0 18px}
+.made video{display:block;width:100%;max-width:380px;margin:0 auto;border-radius:14px;background:#000;aspect-ratio:9/16}
+</style>
+<section class="made">
+  <div class="wrap">
+    <h2>A closer look</h2>
+    <p class="sub">The waves, the shore and every shell, up close.</p>
+    <video src="making-of.mp4" poster="poster.jpg" controls playsinline muted autoplay loop preload="metadata"></video>
+  </div>
+</section>
+
+<style>
+.links{padding:36px 0 20px;display:grid;gap:12px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;font-weight:600;text-decoration:none;font-size:16px}
+.btn.main{background:var(--acc);color:#04213a}
+.btn.alt{border:1.5px solid var(--soft);color:var(--ink)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.cert{text-align:center;color:var(--soft);font-size:14px;padding:28px 0 48px;border-top:1px solid rgba(169,198,220,.25);margin-top:24px}
+.cert strong{display:block;font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--sand);font-weight:600;margin-bottom:4px}
+</style>
+<footer class="wrap">
+  <div class="links">
+    <a class="btn main" href="https://www.instagram.com/resincraftcode/">Follow @resincraftcode on Instagram</a>
+    <a class="btn alt" href="https://ig.me/m/resincraftcode">Message me for a custom order</a>
+  </div>
+  <div class="cert">
+    <strong>Original artwork · 1 of 1</strong>
+    Eye of the Ocean · Handmade by Anna · Phuket, Thailand<br>
+    Real sand and shells collected by the artist
+  </div>
+</footer>
+
+</body>
+</html>
