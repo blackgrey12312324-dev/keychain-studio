@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>White Horses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#121314;--deep:#1d1f21;--ink:#f3f3f1;--soft:#b9bcbf;--acc:#e8e8e4;--sand:#c8c2b4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:var(--deep)}
+.hero img{display:block;width:100%;max-height:62vh;object-fit:cover}
+.hero .cap{background:linear-gradient(transparent,var(--bg) 70%);margin-top:-90px;position:relative;padding:60px 0 8px}
+.hero h1{font-size:clamp(40px,10vw,60px)}
+.by{color:var(--soft);font-size:15px;margin-top:10px}
+.by b{color:var(--sand);font-weight:600}
+</style>
+<header class="hero">
+  <img src="canvas.jpg" alt="Black and white epoxy resin canvas: a dark stormy sea with white foam, a small wooden sailing ship near the shore on the left, and a white horse standing on sparkling dark sand on the right">
+  <div class="cap"><div class="wrap">
+    <h1>White Horses</h1>
+    <div class="by"><b>1 of 1</b> · Handmade by Anna, Phuket · Epoxy resin and sand</div>
+  </div></div>
+</header>
+
+<style>
+.story{padding:28px 0 8px}
+.story p{margin:0 0 1.15em}
+.story p:first-child::first-letter{font-family:"Cormorant Garamond",serif;font-size:3.4em;float:left;line-height:.85;padding:6px 10px 0 0;color:var(--acc)}
+.story .turn{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:24px;line-height:1.35;color:var(--acc);border-left:2px solid var(--acc);padding-left:16px;margin:1.6em 0}
+.story .end{font-family:"Cormorant Garamond",serif;font-size:23px;line-height:1.4;color:#fff}
+</style>
+<main class="wrap story">
+  <p>Sailors have a name for the white foam that rises on the waves in a storm. They call them white horses: wild, restless, impossible to tame, racing towards the shore.</p>
+  <p>I made this piece in black and white because some moments don't need colour. A storm doesn't ask for permission. It arrives, loud and heavy, and everything that seemed certain starts to shake. Somewhere out there, a ship is still finding its way home through it.</p>
+  <p>I think every one of us has been that ship. Tired, far from shore, pushed around by things we can't control. And sometimes we have been the storm too: wild, untamed, too much for the world to hold.</p>
+  <p>But storms don't last forever. Eventually the sea lets go. The waves reach the sand, and the wildness that felt so frightening becomes something else: strength. Freedom. Proof that you made it through.</p>
+  <p class="turn">I made this for anyone who has weathered a storm, or is still in one. Now I hope it stands with you.</p>
+  <p class="end">On the nights when the sea feels darkest, remember the white horses. Even the wildest waves are always on their way to shore.</p>
+</main>
+
+<style>
+.made{background:var(--deep);padding:36px 0 40px;margin-top:28px}
+.made h2{font-size:34px;margin-bottom:6px}
+.made .sub{color:var(--soft);font-size:15px;margin:0 0 18px}
+.made video{display:block;width:100%;max-width:380px;margin:0 auto;border-radius:14px;background:#000;aspect-ratio:9/16}
+</style>
+<section class="made">
+  <div class="wrap">
+    <h2>A closer look</h2>
+    <p class="sub">The storm, the ship and the shore, up close.</p>
+    <video src="making-of.mp4" poster="poster.jpg" controls playsinline muted autoplay loop preload="metadata"></video>
+  </div>
+</section>
+
+<style>
+.links{padding:36px 0 20px;display:grid;gap:12px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;font-weight:600;text-decoration:none;font-size:16px}
+.btn.main{background:var(--acc);color:#121314}
+.btn.alt{border:1.5px solid var(--soft);color:var(--ink)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.cert{text-align:center;color:var(--soft);font-size:14px;padding:28px 0 48px;border-top:1px solid rgba(169,198,220,.25);margin-top:24px}
+.cert strong{display:block;font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--sand);font-weight:600;margin-bottom:4px}
+</style>
+<footer class="wrap">
+  <div class="links">
+    <a class="btn main" href="https://www.instagram.com/resincraftcode/">Follow @resincraftcode on Instagram</a>
+    <a class="btn alt" href="https://ig.me/m/resincraftcode">Message me for a custom order</a>
+  </div>
+  <div class="cert">
+    <strong>Original artwork · 1 of 1</strong>
+    White Horses · Handmade by Anna · Phuket, Thailand
+  </div>
+</footer>
+
+</body>
+</html>
