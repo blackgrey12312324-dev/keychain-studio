@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rising</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050f24;--deep:#0a1f45;--ink:#eef6fb;--soft:#a9c6dc;--acc:#3fd0e6;--sand:#c9b08a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:var(--deep)}
+.hero img{display:block;width:100%;max-height:78vh;object-fit:contain;background:var(--deep)}
+.hero .cap{background:linear-gradient(transparent,var(--bg) 70%);margin-top:-90px;position:relative;padding:60px 0 8px}
+.hero h1{font-size:clamp(40px,10vw,60px)}
+.by{color:var(--soft);font-size:15px;margin-top:10px}
+.by b{color:var(--sand);font-weight:600}
+</style>
+<header class="hero">
+  <img src="canvas.jpg" alt="Resin canvas: a humpback whale rising through deep blue water towards the light, with soft white currents swirling around it">
+  <div class="cap"><div class="wrap">
+    <h1>Rising</h1>
+    <div class="by"><b>1 of 1</b> · Handmade by Anna, Phuket · Resin and acrylic on canvas</div>
+  </div></div>
+</header>
+
+<style>
+.story{padding:28px 0 8px}
+.story p{margin:0 0 1.15em}
+.story p:first-child::first-letter{font-family:"Cormorant Garamond",serif;font-size:3.4em;float:left;line-height:.85;padding:6px 10px 0 0;color:var(--acc)}
+.story .turn{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:24px;line-height:1.35;color:var(--acc);border-left:2px solid var(--acc);padding-left:16px;margin:1.6em 0}
+.story .end{font-family:"Cormorant Garamond",serif;font-size:23px;line-height:1.4;color:#fff}
+</style>
+<main class="wrap story">
+  <p>The humpback whale can dive into the dark, cold depths, where no light reaches. But no matter how deep it goes, it always has to come back up. Even a giant needs to breathe.</p>
+  <p>I think we all have our own depths. Times when life pulls us down, when everything feels heavy and far from the sun. But something in us, like the whale, always knows the way back up.</p>
+  <p>And even in the deep, the whale is never truly alone. Its song travels for miles through the dark water. Someone, somewhere, is always listening.</p>
+  <p class="turn">I made this for anyone finding their way back to the light. Now I hope it rises with you.</p>
+  <p class="end">On the days when everything feels too deep, look at the whale. Remember that every dive has a surface, and the light is always waiting above.</p>
+</main>
+
+<style>
+.made{background:var(--deep);padding:36px 0 40px;margin-top:28px}
+.made h2{font-size:34px;margin-bottom:6px}
+.made .sub{color:var(--soft);font-size:15px;margin:0 0 18px}
+.made video{display:block;width:100%;max-width:380px;margin:0 auto;border-radius:14px;background:#000;aspect-ratio:9/16}
+</style>
+<section class="made">
+  <div class="wrap">
+    <h2>A closer look</h2>
+    <p class="sub">The whale, the deep and the light, up close.</p>
+    <video src="making-of.mp4" poster="poster.jpg" controls playsinline muted autoplay loop preload="metadata"></video>
+  </div>
+</section>
+
+<style>
+.links{padding:36px 0 20px;display:grid;gap:12px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;font-weight:600;text-decoration:none;font-size:16px}
+.btn.main{background:var(--acc);color:#04213a}
+.btn.alt{border:1.5px solid var(--soft);color:var(--ink)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.cert{text-align:center;color:var(--soft);font-size:14px;padding:28px 0 48px;border-top:1px solid rgba(169,198,220,.25);margin-top:24px}
+.cert strong{display:block;font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--sand);font-weight:600;margin-bottom:4px}
+</style>
+<footer class="wrap">
+  <div class="links">
+    <a class="btn main" href="https://www.instagram.com/resincraftcode/">Follow @resincraftcode on Instagram</a>
+    <a class="btn alt" href="https://ig.me/m/resincraftcode">Message me for a custom order</a>
+  </div>
+  <div class="cert">
+    <strong>Original artwork · 1 of 1</strong>
+    Rising · Handmade by Anna · Phuket, Thailand
+  </div>
+</footer>
+
+</body>
+</html>
